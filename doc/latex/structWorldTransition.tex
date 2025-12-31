@@ -1,0 +1,73 @@
+\doxysection{World\+Transition Struct Reference}
+\hypertarget{structWorldTransition}{}\label{structWorldTransition}\index{WorldTransition@{WorldTransition}}
+
+
+Gestion de l\textquotesingle{}animation de transition entre les mondes. Gère l\textquotesingle{}effet visuel "{}\+Warp Speed"{} ou changement de décor.  
+
+
+
+
+{\ttfamily \#include $<$adventure.\+h$>$}
+
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{structWorldTransition_a32447cba5fbafb4b861a11f21617df54}{active}}
+\item 
+\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}} \mbox{\hyperlink{structWorldTransition_a5fa8b23c52d98b11bed6f89d8f665078}{from\+\_\+world}}
+\item 
+\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}} \mbox{\hyperlink{structWorldTransition_a26b1f2549dc20bfdbca00fc673291c88}{to\+\_\+world}}
+\item 
+int \mbox{\hyperlink{structWorldTransition_ade9fa9463953374f2203a6045b104b61}{frame}}
+\item 
+int \mbox{\hyperlink{structWorldTransition_af0d9ed492d66be4d1706392fe9e9f616}{max\+\_\+frames}}
+\item 
+float \mbox{\hyperlink{structWorldTransition_a4321b7ac21b96a8a68303525a1f7fdd0}{progress}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Gestion de l\textquotesingle{}animation de transition entre les mondes. Gère l\textquotesingle{}effet visuel "{}\+Warp Speed"{} ou changement de décor. 
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structWorldTransition_a32447cba5fbafb4b861a11f21617df54}\label{structWorldTransition_a32447cba5fbafb4b861a11f21617df54} 
+\index{WorldTransition@{WorldTransition}!active@{active}}
+\index{active@{active}!WorldTransition@{WorldTransition}}
+\doxysubsubsection{\texorpdfstring{active}{active}}
+{\footnotesize\ttfamily bool World\+Transition\+::active}
+
+true si une transition est en cours. \Hypertarget{structWorldTransition_ade9fa9463953374f2203a6045b104b61}\label{structWorldTransition_ade9fa9463953374f2203a6045b104b61} 
+\index{WorldTransition@{WorldTransition}!frame@{frame}}
+\index{frame@{frame}!WorldTransition@{WorldTransition}}
+\doxysubsubsection{\texorpdfstring{frame}{frame}}
+{\footnotesize\ttfamily int World\+Transition\+::frame}
+
+Compteur de frames actuel de l\textquotesingle{}animation. \Hypertarget{structWorldTransition_a5fa8b23c52d98b11bed6f89d8f665078}\label{structWorldTransition_a5fa8b23c52d98b11bed6f89d8f665078} 
+\index{WorldTransition@{WorldTransition}!from\_world@{from\_world}}
+\index{from\_world@{from\_world}!WorldTransition@{WorldTransition}}
+\doxysubsubsection{\texorpdfstring{from\_world}{from\_world}}
+{\footnotesize\ttfamily \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}} World\+Transition\+::from\+\_\+world}
+
+Monde d\textquotesingle{}origine. \Hypertarget{structWorldTransition_af0d9ed492d66be4d1706392fe9e9f616}\label{structWorldTransition_af0d9ed492d66be4d1706392fe9e9f616} 
+\index{WorldTransition@{WorldTransition}!max\_frames@{max\_frames}}
+\index{max\_frames@{max\_frames}!WorldTransition@{WorldTransition}}
+\doxysubsubsection{\texorpdfstring{max\_frames}{max\_frames}}
+{\footnotesize\ttfamily int World\+Transition\+::max\+\_\+frames}
+
+Durée totale de l\textquotesingle{}animation en frames. \Hypertarget{structWorldTransition_a4321b7ac21b96a8a68303525a1f7fdd0}\label{structWorldTransition_a4321b7ac21b96a8a68303525a1f7fdd0} 
+\index{WorldTransition@{WorldTransition}!progress@{progress}}
+\index{progress@{progress}!WorldTransition@{WorldTransition}}
+\doxysubsubsection{\texorpdfstring{progress}{progress}}
+{\footnotesize\ttfamily float World\+Transition\+::progress}
+
+Progression normalisée (0.\+0 à 1.\+0). \Hypertarget{structWorldTransition_a26b1f2549dc20bfdbca00fc673291c88}\label{structWorldTransition_a26b1f2549dc20bfdbca00fc673291c88} 
+\index{WorldTransition@{WorldTransition}!to\_world@{to\_world}}
+\index{to\_world@{to\_world}!WorldTransition@{WorldTransition}}
+\doxysubsubsection{\texorpdfstring{to\_world}{to\_world}}
+{\footnotesize\ttfamily \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}} World\+Transition\+::to\+\_\+world}
+
+Monde de destination. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{adventure_8h}{adventure.\+h}}\end{DoxyCompactItemize}

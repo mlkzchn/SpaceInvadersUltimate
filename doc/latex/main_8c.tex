@@ -1,0 +1,103 @@
+\doxysection{src/main.c File Reference}
+\hypertarget{main_8c}{}\label{main_8c}\index{src/main.c@{src/main.c}}
+
+
+Point d\textquotesingle{}entrée du jeu Space Invaders Ultimate. Gère l\textquotesingle{}initialisation des composants MVC (Modèle, Vue, Contrôleur), l\textquotesingle{}injection des dépendances (callbacks), l\textquotesingle{}analyse des arguments et la boucle de jeu principale.  
+
+
+{\ttfamily \#include "{}model.\+h"{}}\newline
+{\ttfamily \#include "{}controller.\+h"{}}\newline
+{\ttfamily \#include "{}view.\+h"{}}\newline
+{\ttfamily \#include "{}utils.\+h"{}}\newline
+{\ttfamily \#include "{}config.\+h"{}}\newline
+{\ttfamily \#include "{}audio.\+h"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+Include dependency graph for main.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main_8c_a95dec0047e90c2a9313707762baa3556}{wrapper\+\_\+get\+\_\+key}} (void \texorpdfstring{$\ast$}{*}context)
+\begin{DoxyCompactList}\small\item\em Wrapper pour permettre au contrôleur de récupérer une touche pressée. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8c_a19c65b66a18d4d4385b60216901ba3f6}{wrapper\+\_\+set\+\_\+key}} (void \texorpdfstring{$\ast$}{*}context, int action, int key)
+\begin{DoxyCompactList}\small\item\em Wrapper pour permettre au contrôleur de définir un keybinding. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{main_8c_a0ddf1224851353fc92bfbff6f499fa97}{main}} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Fonction principale du programme. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Point d\textquotesingle{}entrée du jeu Space Invaders Ultimate. Gère l\textquotesingle{}initialisation des composants MVC (Modèle, Vue, Contrôleur), l\textquotesingle{}injection des dépendances (callbacks), l\textquotesingle{}analyse des arguments et la boucle de jeu principale. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8c_a0ddf1224851353fc92bfbff6f499fa97}\label{main_8c_a0ddf1224851353fc92bfbff6f499fa97} 
+\index{main.c@{main.c}!main@{main}}
+\index{main@{main}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char \texorpdfstring{$\ast$}{*}}]{argv\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Fonction principale du programme. 
+
+
+\begin{DoxyEnumerate}
+\item Analyse les arguments de ligne de commande.
+\item Initialise le Modèle, la Vue et le Contrôleur.
+\item Configure les liaisons (callbacks) entre Vue et Contrôleur.
+\item Exécute la boucle de jeu (Input -\/\texorpdfstring{$>$}{>} Update -\/\texorpdfstring{$>$}{>} Render).
+\item Nettoie la mémoire à la fermeture. 
+\end{DoxyEnumerate}\Hypertarget{main_8c_a95dec0047e90c2a9313707762baa3556}\label{main_8c_a95dec0047e90c2a9313707762baa3556} 
+\index{main.c@{main.c}!wrapper\_get\_key@{wrapper\_get\_key}}
+\index{wrapper\_get\_key@{wrapper\_get\_key}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{wrapper\_get\_key()}{wrapper\_get\_key()}}
+{\footnotesize\ttfamily int wrapper\+\_\+get\+\_\+key (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{context }\end{DoxyParamCaption})}
+
+
+
+Wrapper pour permettre au contrôleur de récupérer une touche pressée. 
+
+
+\begin{DoxyItemize}
+\item Adapte la signature générique (void\texorpdfstring{$\ast$}{*}) attendue par le contrôleur vers la signature spécifique (View\texorpdfstring{$\ast$}{*}) de la vue.
+\item 
+\begin{DoxyParams}{Parameters}
+{\em context} & Pointeur générique vers la vue (fourni par le contrôleur). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Le code de la touche (int). 
+\end{DoxyReturn}
+
+\end{DoxyItemize}\Hypertarget{main_8c_a19c65b66a18d4d4385b60216901ba3f6}\label{main_8c_a19c65b66a18d4d4385b60216901ba3f6} 
+\index{main.c@{main.c}!wrapper\_set\_key@{wrapper\_set\_key}}
+\index{wrapper\_set\_key@{wrapper\_set\_key}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{wrapper\_set\_key()}{wrapper\_set\_key()}}
+{\footnotesize\ttfamily void wrapper\+\_\+set\+\_\+key (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{context,  }\item[{int}]{action,  }\item[{int}]{key }\end{DoxyParamCaption})}
+
+
+
+Wrapper pour permettre au contrôleur de définir un keybinding. 
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em context} & Pointeur générique vers la vue. \\
+\hline
+{\em action} & L\textquotesingle{}action à remapper. \\
+\hline
+{\em key} & La nouvelle touche. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}

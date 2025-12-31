@@ -1,0 +1,34 @@
+\doxysection{include/keybindings.h File Reference}
+\hypertarget{keybindings_8h}{}\label{keybindings_8h}\index{include/keybindings.h@{include/keybindings.h}}
+
+
+Gestion de la configuration des touches (persistance et mapping). Définit les structures et fonctions pour gérer les contrôles SDL et Ncurses de manière indépendante.  
+
+
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+Include dependency graph for keybindings.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=202pt]{keybindings_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{keybindings_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structKeyBindings}{Key\+Bindings}}
+\begin{DoxyCompactList}\small\item\em Mapping des touches pour l\textquotesingle{}interface SDL. Stocke les Scancodes SDL sous forme d\textquotesingle{}entiers (int) pour éviter la dépendance directe au header SDL dans le Modèle. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structNCursesKeyBindings}{NCurses\+Key\+Bindings}}
+\begin{DoxyCompactList}\small\item\em Mapping des touches pour l\textquotesingle{}interface Ncurses (Codes ASCII/\+KEY\+\_\+\texorpdfstring{$\ast$}{*}). Structure séparée car les codes touches ne sont pas compatibles. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Gestion de la configuration des touches (persistance et mapping). Définit les structures et fonctions pour gérer les contrôles SDL et Ncurses de manière indépendante. 
+

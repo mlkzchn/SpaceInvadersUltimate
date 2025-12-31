@@ -1,0 +1,10 @@
+var searchData=
+[
+  ['r_0',['r',['../structTrail.html#a1e786f7dbd1d80aa57204c6976797610',1,'Trail::r'],['../structGlow.html#a924adf206af9c7d2dd69880fb7cda551',1,'Glow::r'],['../structMoonFeature.html#ad47e52159b4c8f193c46c13a3c7a5392',1,'MoonFeature::r'],['../structParticle.html#aa37d95166108af754c42a66c8126bebc',1,'Particle::r']]],
+  ['radius_1',['radius',['../structGlow.html#ac2b9f9e33ca335236b3676a3fbb41617',1,'Glow']]],
+  ['rapid_5ffire_5fend_2',['rapid_fire_end',['../structPlayer.html#af9eaf31304600b988d98fc0d4834bb37',1,'Player']]],
+  ['render_3',['render',['../structView.html#a134cd828d2882b13c3f850aadb39a6ed',1,'View']]],
+  ['renderer_4',['renderer',['../structSDLData.html#af81c9a896f756a50319bc5e2c07d222d',1,'SDLData']]],
+  ['restart_5',['restart',['../structKeyBindings.html#abe267138c032c9e4da8d5b7cc681fd0a',1,'KeyBindings::restart'],['../structNCursesKeyBindings.html#a5a6796fb794cf212ed67e733593a62f4',1,'NCursesKeyBindings::restart']]],
+  ['running_6',['running',['../structController.html#a4635785803aacea1c38cbbe91fc52da3',1,'Controller']]]
+];

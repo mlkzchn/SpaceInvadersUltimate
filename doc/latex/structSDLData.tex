@@ -1,0 +1,134 @@
+\doxysection{SDLData Struct Reference}
+\hypertarget{structSDLData}{}\label{structSDLData}\index{SDLData@{SDLData}}
+
+
+Structure principale contenant les données SDL. Stockée dans {\ttfamily view-\/\texorpdfstring{$>$}{>}data} pour accès persistant.  
+
+
+
+
+Collaboration diagram for SDLData\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=326pt]{structSDLData__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+SDL\+\_\+\+Window \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSDLData_aa557a3ecc435def4bdded89a0d8235b7}{window}}
+\item 
+SDL\+\_\+\+Renderer \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSDLData_af81c9a896f756a50319bc5e2c07d222d}{renderer}}
+\item 
+\mbox{\hyperlink{structStar}{Star}} \mbox{\hyperlink{structSDLData_ab2ce6561e47ed32db2519fb7cda3e188}{stars}} \mbox{[}\mbox{\hyperlink{view__sdl_8c_a3d64e02a909639b0d9d38b20f6ac45de}{NUM\+\_\+\+STARS}}\mbox{]}
+\item 
+\mbox{\hyperlink{structTrail}{Trail}} \mbox{\hyperlink{structSDLData_a62f164c710336d64f137a5ba668aafc9}{trails}} \mbox{[}\mbox{\hyperlink{view__sdl_8c_a4fc750d2070de67ed5d7262eaadf4c3a}{MAX\+\_\+\+TRAILS}}\mbox{]}
+\item 
+\mbox{\hyperlink{structGlow}{Glow}} \mbox{\hyperlink{structSDLData_a626f1e10ae310613a8c831c13a8ae6a0}{glows}} \mbox{[}\mbox{\hyperlink{view__sdl_8c_a6a422324575f083eb85642563d55b38e}{MAX\+\_\+\+GLOWS}}\mbox{]}
+\item 
+SDL\+\_\+\+Gamepad \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSDLData_a375d86d2b7a84f221445b2a8b34f1127}{gamepad1}}
+\item 
+SDL\+\_\+\+Gamepad \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSDLData_a44ef5befb7a54275b05966c4ae110382}{gamepad2}}
+\item 
+\mbox{\hyperlink{structKeyBindings}{Key\+Bindings}} \mbox{\hyperlink{structSDLData_a896bbc8c332bbc77684002a4b01febd4}{keybindings}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structSDLData_a71956af7afae68cac6731780ea4f4274}{menu\+\_\+animation\+\_\+time}}
+\item 
+float \mbox{\hyperlink{structSDLData_aa6ba5becf5f453fc7f5cc762f646a656}{menu\+\_\+pulse}}
+\item 
+bool \mbox{\hyperlink{structSDLData_a613511271648d2d59687791f299e2f48}{waiting\+\_\+for\+\_\+keybind}}
+\item 
+SDL\+\_\+\+Scancode \mbox{\hyperlink{structSDLData_a10ee231b310b5e4380ee2ee0d2962c47}{pending\+\_\+scancode}}
+\item 
+bool \mbox{\hyperlink{structSDLData_a3f7a489b12425c7a63dedc314b6c1263}{keybind\+\_\+ready}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Structure principale contenant les données SDL. Stockée dans {\ttfamily view-\/\texorpdfstring{$>$}{>}data} pour accès persistant. 
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structSDLData_a375d86d2b7a84f221445b2a8b34f1127}\label{structSDLData_a375d86d2b7a84f221445b2a8b34f1127} 
+\index{SDLData@{SDLData}!gamepad1@{gamepad1}}
+\index{gamepad1@{gamepad1}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{gamepad1}{gamepad1}}
+{\footnotesize\ttfamily SDL\+\_\+\+Gamepad\texorpdfstring{$\ast$}{*} SDLData\+::gamepad1}
+
+Manette Joueur 1 \Hypertarget{structSDLData_a44ef5befb7a54275b05966c4ae110382}\label{structSDLData_a44ef5befb7a54275b05966c4ae110382} 
+\index{SDLData@{SDLData}!gamepad2@{gamepad2}}
+\index{gamepad2@{gamepad2}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{gamepad2}{gamepad2}}
+{\footnotesize\ttfamily SDL\+\_\+\+Gamepad\texorpdfstring{$\ast$}{*} SDLData\+::gamepad2}
+
+Manette Joueur 2 \Hypertarget{structSDLData_a626f1e10ae310613a8c831c13a8ae6a0}\label{structSDLData_a626f1e10ae310613a8c831c13a8ae6a0} 
+\index{SDLData@{SDLData}!glows@{glows}}
+\index{glows@{glows}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{glows}{glows}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGlow}{Glow}} SDLData\+::glows\mbox{[}\mbox{\hyperlink{view__sdl_8c_a6a422324575f083eb85642563d55b38e}{MAX\+\_\+\+GLOWS}}\mbox{]}}
+
+Effets de lumière \Hypertarget{structSDLData_a3f7a489b12425c7a63dedc314b6c1263}\label{structSDLData_a3f7a489b12425c7a63dedc314b6c1263} 
+\index{SDLData@{SDLData}!keybind\_ready@{keybind\_ready}}
+\index{keybind\_ready@{keybind\_ready}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{keybind\_ready}{keybind\_ready}}
+{\footnotesize\ttfamily bool SDLData\+::keybind\+\_\+ready}
+
+\Hypertarget{structSDLData_a896bbc8c332bbc77684002a4b01febd4}\label{structSDLData_a896bbc8c332bbc77684002a4b01febd4} 
+\index{SDLData@{SDLData}!keybindings@{keybindings}}
+\index{keybindings@{keybindings}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{keybindings}{keybindings}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structKeyBindings}{Key\+Bindings}} SDLData\+::keybindings}
+
+Mapping des touches \Hypertarget{structSDLData_a71956af7afae68cac6731780ea4f4274}\label{structSDLData_a71956af7afae68cac6731780ea4f4274} 
+\index{SDLData@{SDLData}!menu\_animation\_time@{menu\_animation\_time}}
+\index{menu\_animation\_time@{menu\_animation\_time}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{menu\_animation\_time}{menu\_animation\_time}}
+{\footnotesize\ttfamily uint64\+\_\+t SDLData\+::menu\+\_\+animation\+\_\+time}
+
+\Hypertarget{structSDLData_aa6ba5becf5f453fc7f5cc762f646a656}\label{structSDLData_aa6ba5becf5f453fc7f5cc762f646a656} 
+\index{SDLData@{SDLData}!menu\_pulse@{menu\_pulse}}
+\index{menu\_pulse@{menu\_pulse}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{menu\_pulse}{menu\_pulse}}
+{\footnotesize\ttfamily float SDLData\+::menu\+\_\+pulse}
+
+\Hypertarget{structSDLData_a10ee231b310b5e4380ee2ee0d2962c47}\label{structSDLData_a10ee231b310b5e4380ee2ee0d2962c47} 
+\index{SDLData@{SDLData}!pending\_scancode@{pending\_scancode}}
+\index{pending\_scancode@{pending\_scancode}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{pending\_scancode}{pending\_scancode}}
+{\footnotesize\ttfamily SDL\+\_\+\+Scancode SDLData\+::pending\+\_\+scancode}
+
+\Hypertarget{structSDLData_af81c9a896f756a50319bc5e2c07d222d}\label{structSDLData_af81c9a896f756a50319bc5e2c07d222d} 
+\index{SDLData@{SDLData}!renderer@{renderer}}
+\index{renderer@{renderer}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{renderer}{renderer}}
+{\footnotesize\ttfamily SDL\+\_\+\+Renderer\texorpdfstring{$\ast$}{*} SDLData\+::renderer}
+
+\Hypertarget{structSDLData_ab2ce6561e47ed32db2519fb7cda3e188}\label{structSDLData_ab2ce6561e47ed32db2519fb7cda3e188} 
+\index{SDLData@{SDLData}!stars@{stars}}
+\index{stars@{stars}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{stars}{stars}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structStar}{Star}} SDLData\+::stars\mbox{[}\mbox{\hyperlink{view__sdl_8c_a3d64e02a909639b0d9d38b20f6ac45de}{NUM\+\_\+\+STARS}}\mbox{]}}
+
+Tableau d\textquotesingle{}étoiles pour le fond animé \Hypertarget{structSDLData_a62f164c710336d64f137a5ba668aafc9}\label{structSDLData_a62f164c710336d64f137a5ba668aafc9} 
+\index{SDLData@{SDLData}!trails@{trails}}
+\index{trails@{trails}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{trails}{trails}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTrail}{Trail}} SDLData\+::trails\mbox{[}\mbox{\hyperlink{view__sdl_8c_a4fc750d2070de67ed5d7262eaadf4c3a}{MAX\+\_\+\+TRAILS}}\mbox{]}}
+
+Particules de traînée \Hypertarget{structSDLData_a613511271648d2d59687791f299e2f48}\label{structSDLData_a613511271648d2d59687791f299e2f48} 
+\index{SDLData@{SDLData}!waiting\_for\_keybind@{waiting\_for\_keybind}}
+\index{waiting\_for\_keybind@{waiting\_for\_keybind}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{waiting\_for\_keybind}{waiting\_for\_keybind}}
+{\footnotesize\ttfamily bool SDLData\+::waiting\+\_\+for\+\_\+keybind}
+
+\Hypertarget{structSDLData_aa557a3ecc435def4bdded89a0d8235b7}\label{structSDLData_aa557a3ecc435def4bdded89a0d8235b7} 
+\index{SDLData@{SDLData}!window@{window}}
+\index{window@{window}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{window}{window}}
+{\footnotesize\ttfamily SDL\+\_\+\+Window\texorpdfstring{$\ast$}{*} SDLData\+::window}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/view/\mbox{\hyperlink{view__sdl_8c}{view\+\_\+sdl.\+c}}\end{DoxyCompactItemize}

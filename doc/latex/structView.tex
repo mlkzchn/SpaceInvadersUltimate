@@ -1,0 +1,154 @@
+\doxysection{View Struct Reference}
+\hypertarget{structView}{}\label{structView}\index{View@{View}}
+
+
+Structure définissant le contrat d\textquotesingle{}une Vue (Interface). Contient des pointeurs de fonctions pour simuler le polymorphisme en C.  
+
+
+
+
+{\ttfamily \#include $<$view.\+h$>$}
+
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+bool(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structView_a87e00d3b86b6d92e603972969f1afd54}{init}} )(\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view)
+\begin{DoxyCompactList}\small\item\em Initialise les ressources graphiques de la vue. \end{DoxyCompactList}\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structView_a134cd828d2882b13c3f850aadb39a6ed}{render}} )(\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view, const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model)
+\begin{DoxyCompactList}\small\item\em Dessine l\textquotesingle{}état actuel du jeu. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153}{Command}}(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structView_a83b5550ee3fd3257b12c1036125d679c}{get\+\_\+input}} )(\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view)
+\begin{DoxyCompactList}\small\item\em Récupère les entrées utilisateur non bloquantes. \end{DoxyCompactList}\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structView_aa4437f744e190a86512de63fc7fcf164}{cleanup}} )(\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view)
+\begin{DoxyCompactList}\small\item\em Libère toutes les ressources (fenêtres, textures). \end{DoxyCompactList}\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structView_a2741c6658528a88d73166f283c0f3236}{get\+\_\+pending\+\_\+key}} )(\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view)
+\begin{DoxyCompactList}\small\item\em Récupère la dernière touche brute pressée (pour le remapping). Appelée par le Contrôleur après réception de CMD\+\_\+\+KEYBIND\+\_\+\+INPUT. \end{DoxyCompactList}\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structView_ac089d82a34c46fb048ddad9236917be1}{set\+\_\+keybinding}} )(\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view, int binding\+\_\+index, int key\+\_\+value)
+\begin{DoxyCompactList}\small\item\em Applique une nouvelle configuration de touche. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structView_ab8a0de873dcdc8e18dda92d454e1a691}{data}}
+\begin{DoxyCompactList}\small\item\em Données internes spécifiques à l\textquotesingle{}implémentation (void\texorpdfstring{$\ast$}{*}). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Structure définissant le contrat d\textquotesingle{}une Vue (Interface). Contient des pointeurs de fonctions pour simuler le polymorphisme en C. 
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structView_aa4437f744e190a86512de63fc7fcf164}\label{structView_aa4437f744e190a86512de63fc7fcf164} 
+\index{View@{View}!cleanup@{cleanup}}
+\index{cleanup@{cleanup}!View@{View}}
+\doxysubsubsection{\texorpdfstring{cleanup}{cleanup}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*} View\+::cleanup) (\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view)}
+
+
+
+Libère toutes les ressources (fenêtres, textures). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em view} & Instance de la vue. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{structView_ab8a0de873dcdc8e18dda92d454e1a691}\label{structView_ab8a0de873dcdc8e18dda92d454e1a691} 
+\index{View@{View}!data@{data}}
+\index{data@{data}!View@{View}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily void\texorpdfstring{$\ast$}{*} View\+::data}
+
+
+
+Données internes spécifiques à l\textquotesingle{}implémentation (void\texorpdfstring{$\ast$}{*}). 
+
+\Hypertarget{structView_a83b5550ee3fd3257b12c1036125d679c}\label{structView_a83b5550ee3fd3257b12c1036125d679c} 
+\index{View@{View}!get\_input@{get\_input}}
+\index{get\_input@{get\_input}!View@{View}}
+\doxysubsubsection{\texorpdfstring{get\_input}{get\_input}}
+{\footnotesize\ttfamily \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153}{Command}}(\texorpdfstring{$\ast$}{*} View\+::get\+\_\+input) (\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view)}
+
+
+
+Récupère les entrées utilisateur non bloquantes. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em view} & Instance de la vue. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Une commande abstraite (CMD\+\_\+...) ou CMD\+\_\+\+NONE. 
+\end{DoxyReturn}
+\Hypertarget{structView_a2741c6658528a88d73166f283c0f3236}\label{structView_a2741c6658528a88d73166f283c0f3236} 
+\index{View@{View}!get\_pending\_key@{get\_pending\_key}}
+\index{get\_pending\_key@{get\_pending\_key}!View@{View}}
+\doxysubsubsection{\texorpdfstring{get\_pending\_key}{get\_pending\_key}}
+{\footnotesize\ttfamily int(\texorpdfstring{$\ast$}{*} View\+::get\+\_\+pending\+\_\+key) (\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view)}
+
+
+
+Récupère la dernière touche brute pressée (pour le remapping). Appelée par le Contrôleur après réception de CMD\+\_\+\+KEYBIND\+\_\+\+INPUT. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em view} & Instance de la vue. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Code de la touche brute. 
+\end{DoxyReturn}
+\Hypertarget{structView_a87e00d3b86b6d92e603972969f1afd54}\label{structView_a87e00d3b86b6d92e603972969f1afd54} 
+\index{View@{View}!init@{init}}
+\index{init@{init}!View@{View}}
+\doxysubsubsection{\texorpdfstring{init}{init}}
+{\footnotesize\ttfamily bool(\texorpdfstring{$\ast$}{*} View\+::init) (\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view)}
+
+
+
+Initialise les ressources graphiques de la vue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em view} & Instance de la vue. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si initialisation réussie. 
+\end{DoxyReturn}
+\Hypertarget{structView_a134cd828d2882b13c3f850aadb39a6ed}\label{structView_a134cd828d2882b13c3f850aadb39a6ed} 
+\index{View@{View}!render@{render}}
+\index{render@{render}!View@{View}}
+\doxysubsubsection{\texorpdfstring{render}{render}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*} View\+::render) (\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view, const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model)}
+
+
+
+Dessine l\textquotesingle{}état actuel du jeu. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em view} & Instance de la vue. \\
+\hline
+{\em model} & Le modèle à afficher (en lecture seule). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{structView_ac089d82a34c46fb048ddad9236917be1}\label{structView_ac089d82a34c46fb048ddad9236917be1} 
+\index{View@{View}!set\_keybinding@{set\_keybinding}}
+\index{set\_keybinding@{set\_keybinding}!View@{View}}
+\doxysubsubsection{\texorpdfstring{set\_keybinding}{set\_keybinding}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*} View\+::set\+\_\+keybinding) (\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view, int binding\+\_\+index, int key\+\_\+value)}
+
+
+
+Applique une nouvelle configuration de touche. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em view} & Instance de la vue. \\
+\hline
+{\em binding\+\_\+index} & Index de l\textquotesingle{}action à modifier. \\
+\hline
+{\em key\+\_\+value} & Nouvelle valeur de la touche. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{view_8h}{view.\+h}}\end{DoxyCompactItemize}

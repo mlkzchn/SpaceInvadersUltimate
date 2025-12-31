@@ -1,0 +1,79 @@
+\doxysection{src/utils.c File Reference}
+\hypertarget{utils_8c}{}\label{utils_8c}\index{src/utils.c@{src/utils.c}}
+
+
+Fonctions utilitaires pour la gestion du temps (Time/\+Sleep). Fournit une couche d\textquotesingle{}abstraction pour récupérer le temps système et mettre en pause l\textquotesingle{}exécution, nécessaire pour réguler la boucle de jeu (FPS).  
+
+
+{\ttfamily \#include "{}utils.\+h"{}}\newline
+{\ttfamily \#include $<$sys/time.\+h$>$}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+Include dependency graph for utils.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{utils_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{utils_8c_ad39dc53a1d3d9088fe74024c61bdbb63}{get\+\_\+time\+\_\+ms}} (void)
+\begin{DoxyCompactList}\small\item\em Récupère le temps système actuel en millisecondes. Utilise {\ttfamily gettimeofday} (POSIX) pour une précision à la microseconde, puis convertit le résultat en millisecondes. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{utils_8c_aee676a0db05f841af250fd890083775a}{sleep\+\_\+ms}} (uint64\+\_\+t ms)
+\begin{DoxyCompactList}\small\item\em Met le thread principal en pause pour une durée précise. Utilise {\ttfamily nanosleep} qui est plus précis que {\ttfamily usleep} ou {\ttfamily sleep} sur les systèmes POSIX. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Fonctions utilitaires pour la gestion du temps (Time/\+Sleep). Fournit une couche d\textquotesingle{}abstraction pour récupérer le temps système et mettre en pause l\textquotesingle{}exécution, nécessaire pour réguler la boucle de jeu (FPS). 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{utils_8c_ad39dc53a1d3d9088fe74024c61bdbb63}\label{utils_8c_ad39dc53a1d3d9088fe74024c61bdbb63} 
+\index{utils.c@{utils.c}!get\_time\_ms@{get\_time\_ms}}
+\index{get\_time\_ms@{get\_time\_ms}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{get\_time\_ms()}{get\_time\_ms()}}
+{\footnotesize\ttfamily uint64\+\_\+t get\+\_\+time\+\_\+ms (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Récupère le temps système actuel en millisecondes. Utilise {\ttfamily gettimeofday} (POSIX) pour une précision à la microseconde, puis convertit le résultat en millisecondes. 
+
+Récupère le temps système actuel en millisecondes.
+
+
+\begin{DoxyItemize}
+\item \texorpdfstring{$\ast$}{*} Utile pour \+:
+\item Calculer le delta time (temps écoulé entre deux frames).
+\item Gérer les cooldowns (tirs, bonus).
+\item Mesurer les durées.
+\item \begin{DoxyReturn}{Returns}
+uint64\+\_\+t Le temps actuel en ms (entier non signé 64 bits). 
+\end{DoxyReturn}
+
+\end{DoxyItemize}\Hypertarget{utils_8c_aee676a0db05f841af250fd890083775a}\label{utils_8c_aee676a0db05f841af250fd890083775a} 
+\index{utils.c@{utils.c}!sleep\_ms@{sleep\_ms}}
+\index{sleep\_ms@{sleep\_ms}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{sleep\_ms()}{sleep\_ms()}}
+{\footnotesize\ttfamily void sleep\+\_\+ms (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{ms }\end{DoxyParamCaption})}
+
+
+
+Met le thread principal en pause pour une durée précise. Utilise {\ttfamily nanosleep} qui est plus précis que {\ttfamily usleep} ou {\ttfamily sleep} sur les systèmes POSIX. 
+
+Met le thread en pause pendant une durée donnée.
+
+
+\begin{DoxyItemize}
+\item \texorpdfstring{$\ast$}{*} Utile pour \+:
+\item Limiter le framerate (FPS Cap).
+\item Libérer le CPU si la frame est calculée trop vite.
+\item 
+\begin{DoxyParams}{Parameters}
+{\em ms} & Durée de la pause en millisecondes. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}

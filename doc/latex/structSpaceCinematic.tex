@@ -1,0 +1,169 @@
+\doxysection{Space\+Cinematic Struct Reference}
+\hypertarget{structSpaceCinematic}{}\label{structSpaceCinematic}\index{SpaceCinematic@{SpaceCinematic}}
+
+
+Données pour le rendu des cinématiques. Structure intermédiaire passée à la Vue pour afficher les cutscenes.  
+
+
+
+
+{\ttfamily \#include $<$adventure.\+h$>$}
+
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{structSpaceCinematic_af8ab1e8c6250ab7adfc0f8321272c4de}{active}}
+\item 
+\mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524c}{Cinematic\+Type}} \mbox{\hyperlink{structSpaceCinematic_aa8f28fb3af1ab3e970170cba5cdea6f1}{type}}
+\item 
+int \mbox{\hyperlink{structSpaceCinematic_ae3bac1a61806136b8766b310b52666d0}{frame}}
+\item 
+int \mbox{\hyperlink{structSpaceCinematic_a9dc1d230e0562e1638458042cbed07bf}{max\+\_\+frames}}
+\item 
+float \mbox{\hyperlink{structSpaceCinematic_a2afdde90595bbbaa6f5ec8724073f7ee}{progress}}
+\item 
+float \mbox{\hyperlink{structSpaceCinematic_aaecf0dcdf433855b0b7e0fd2856c1c4f}{camera\+\_\+zoom}}
+\item 
+float \mbox{\hyperlink{structSpaceCinematic_ac59da4238e58d90563f45a442e23fdf0}{camera\+\_\+rotation}}
+\item 
+float \mbox{\hyperlink{structSpaceCinematic_a17e4040101dd3fc8a2ce072f624eae95}{camera\+\_\+x}}
+\item 
+float \mbox{\hyperlink{structSpaceCinematic_a07501f04eb6b0c89bd36227d681d2996}{camera\+\_\+y}}
+\item 
+float \mbox{\hyperlink{structSpaceCinematic_ac64f8a49de6d45218cc9d65386660368}{planet\+\_\+x}}
+\item 
+float \mbox{\hyperlink{structSpaceCinematic_a4eca4280a263a3bd2c535b7f59ae67f8}{planet\+\_\+y}}
+\item 
+float \mbox{\hyperlink{structSpaceCinematic_abc650dfebc995686222b0c3a7db26dd7}{planet\+\_\+rotation}}
+\item 
+float \mbox{\hyperlink{structSpaceCinematic_a30b6eca9a9c3612da301d4f33855f8fe}{planet\+\_\+scale}}
+\item 
+float \mbox{\hyperlink{structSpaceCinematic_aeb0ba25b333afa8d6ab1cefade651ca6}{particle\+\_\+density}}
+\item 
+float \mbox{\hyperlink{structSpaceCinematic_a19f96d0e0142b4387fd0c4e7aa9f3ed8}{warp\+\_\+effect}}
+\item 
+char \mbox{\hyperlink{structSpaceCinematic_abeb970372db7d09d5e74e6d4d223f447}{title}} \mbox{[}64\mbox{]}
+\item 
+char \mbox{\hyperlink{structSpaceCinematic_aef89c6a96b039d0bda56845e71fcfa06}{subtitle}} \mbox{[}128\mbox{]}
+\item 
+int \mbox{\hyperlink{structSpaceCinematic_a690dba07da603c38bf48c0ad263a474c}{text\+\_\+alpha}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Données pour le rendu des cinématiques. Structure intermédiaire passée à la Vue pour afficher les cutscenes. 
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structSpaceCinematic_af8ab1e8c6250ab7adfc0f8321272c4de}\label{structSpaceCinematic_af8ab1e8c6250ab7adfc0f8321272c4de} 
+\index{SpaceCinematic@{SpaceCinematic}!active@{active}}
+\index{active@{active}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{active}{active}}
+{\footnotesize\ttfamily bool Space\+Cinematic\+::active}
+
+true si une cinématique doit être affichée. \Hypertarget{structSpaceCinematic_ac59da4238e58d90563f45a442e23fdf0}\label{structSpaceCinematic_ac59da4238e58d90563f45a442e23fdf0} 
+\index{SpaceCinematic@{SpaceCinematic}!camera\_rotation@{camera\_rotation}}
+\index{camera\_rotation@{camera\_rotation}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{camera\_rotation}{camera\_rotation}}
+{\footnotesize\ttfamily float Space\+Cinematic\+::camera\+\_\+rotation}
+
+Rotation de la caméra. \Hypertarget{structSpaceCinematic_a17e4040101dd3fc8a2ce072f624eae95}\label{structSpaceCinematic_a17e4040101dd3fc8a2ce072f624eae95} 
+\index{SpaceCinematic@{SpaceCinematic}!camera\_x@{camera\_x}}
+\index{camera\_x@{camera\_x}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{camera\_x}{camera\_x}}
+{\footnotesize\ttfamily float Space\+Cinematic\+::camera\+\_\+x}
+
+\Hypertarget{structSpaceCinematic_a07501f04eb6b0c89bd36227d681d2996}\label{structSpaceCinematic_a07501f04eb6b0c89bd36227d681d2996} 
+\index{SpaceCinematic@{SpaceCinematic}!camera\_y@{camera\_y}}
+\index{camera\_y@{camera\_y}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{camera\_y}{camera\_y}}
+{\footnotesize\ttfamily float Space\+Cinematic\+::camera\+\_\+y}
+
+\doxylink{structPosition}{Position} de la caméra. \Hypertarget{structSpaceCinematic_aaecf0dcdf433855b0b7e0fd2856c1c4f}\label{structSpaceCinematic_aaecf0dcdf433855b0b7e0fd2856c1c4f} 
+\index{SpaceCinematic@{SpaceCinematic}!camera\_zoom@{camera\_zoom}}
+\index{camera\_zoom@{camera\_zoom}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{camera\_zoom}{camera\_zoom}}
+{\footnotesize\ttfamily float Space\+Cinematic\+::camera\+\_\+zoom}
+
+Niveau de zoom de la caméra virtuelle. \Hypertarget{structSpaceCinematic_ae3bac1a61806136b8766b310b52666d0}\label{structSpaceCinematic_ae3bac1a61806136b8766b310b52666d0} 
+\index{SpaceCinematic@{SpaceCinematic}!frame@{frame}}
+\index{frame@{frame}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{frame}{frame}}
+{\footnotesize\ttfamily int Space\+Cinematic\+::frame}
+
+Frame actuelle de la cinématique. \Hypertarget{structSpaceCinematic_a9dc1d230e0562e1638458042cbed07bf}\label{structSpaceCinematic_a9dc1d230e0562e1638458042cbed07bf} 
+\index{SpaceCinematic@{SpaceCinematic}!max\_frames@{max\_frames}}
+\index{max\_frames@{max\_frames}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{max\_frames}{max\_frames}}
+{\footnotesize\ttfamily int Space\+Cinematic\+::max\+\_\+frames}
+
+Durée totale. \Hypertarget{structSpaceCinematic_aeb0ba25b333afa8d6ab1cefade651ca6}\label{structSpaceCinematic_aeb0ba25b333afa8d6ab1cefade651ca6} 
+\index{SpaceCinematic@{SpaceCinematic}!particle\_density@{particle\_density}}
+\index{particle\_density@{particle\_density}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{particle\_density}{particle\_density}}
+{\footnotesize\ttfamily float Space\+Cinematic\+::particle\+\_\+density}
+
+Densité des étoiles/particules. \Hypertarget{structSpaceCinematic_abc650dfebc995686222b0c3a7db26dd7}\label{structSpaceCinematic_abc650dfebc995686222b0c3a7db26dd7} 
+\index{SpaceCinematic@{SpaceCinematic}!planet\_rotation@{planet\_rotation}}
+\index{planet\_rotation@{planet\_rotation}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{planet\_rotation}{planet\_rotation}}
+{\footnotesize\ttfamily float Space\+Cinematic\+::planet\+\_\+rotation}
+
+Rotation de la planète. \Hypertarget{structSpaceCinematic_a30b6eca9a9c3612da301d4f33855f8fe}\label{structSpaceCinematic_a30b6eca9a9c3612da301d4f33855f8fe} 
+\index{SpaceCinematic@{SpaceCinematic}!planet\_scale@{planet\_scale}}
+\index{planet\_scale@{planet\_scale}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{planet\_scale}{planet\_scale}}
+{\footnotesize\ttfamily float Space\+Cinematic\+::planet\+\_\+scale}
+
+Échelle de la planète. \Hypertarget{structSpaceCinematic_ac64f8a49de6d45218cc9d65386660368}\label{structSpaceCinematic_ac64f8a49de6d45218cc9d65386660368} 
+\index{SpaceCinematic@{SpaceCinematic}!planet\_x@{planet\_x}}
+\index{planet\_x@{planet\_x}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{planet\_x}{planet\_x}}
+{\footnotesize\ttfamily float Space\+Cinematic\+::planet\+\_\+x}
+
+\Hypertarget{structSpaceCinematic_a4eca4280a263a3bd2c535b7f59ae67f8}\label{structSpaceCinematic_a4eca4280a263a3bd2c535b7f59ae67f8} 
+\index{SpaceCinematic@{SpaceCinematic}!planet\_y@{planet\_y}}
+\index{planet\_y@{planet\_y}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{planet\_y}{planet\_y}}
+{\footnotesize\ttfamily float Space\+Cinematic\+::planet\+\_\+y}
+
+\doxylink{structPosition}{Position} de la planète dans la scène. \Hypertarget{structSpaceCinematic_a2afdde90595bbbaa6f5ec8724073f7ee}\label{structSpaceCinematic_a2afdde90595bbbaa6f5ec8724073f7ee} 
+\index{SpaceCinematic@{SpaceCinematic}!progress@{progress}}
+\index{progress@{progress}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{progress}{progress}}
+{\footnotesize\ttfamily float Space\+Cinematic\+::progress}
+
+Progression (0.\+0 à 1.\+0). \Hypertarget{structSpaceCinematic_aef89c6a96b039d0bda56845e71fcfa06}\label{structSpaceCinematic_aef89c6a96b039d0bda56845e71fcfa06} 
+\index{SpaceCinematic@{SpaceCinematic}!subtitle@{subtitle}}
+\index{subtitle@{subtitle}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{subtitle}{subtitle}}
+{\footnotesize\ttfamily char Space\+Cinematic\+::subtitle\mbox{[}128\mbox{]}}
+
+Sous-\/titre ou texte narratif. \Hypertarget{structSpaceCinematic_a690dba07da603c38bf48c0ad263a474c}\label{structSpaceCinematic_a690dba07da603c38bf48c0ad263a474c} 
+\index{SpaceCinematic@{SpaceCinematic}!text\_alpha@{text\_alpha}}
+\index{text\_alpha@{text\_alpha}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{text\_alpha}{text\_alpha}}
+{\footnotesize\ttfamily int Space\+Cinematic\+::text\+\_\+alpha}
+
+Transparence du texte (0-\/255). \Hypertarget{structSpaceCinematic_abeb970372db7d09d5e74e6d4d223f447}\label{structSpaceCinematic_abeb970372db7d09d5e74e6d4d223f447} 
+\index{SpaceCinematic@{SpaceCinematic}!title@{title}}
+\index{title@{title}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{title}{title}}
+{\footnotesize\ttfamily char Space\+Cinematic\+::title\mbox{[}64\mbox{]}}
+
+Titre principal affiché (ex\+: "{}\+THE MOON"{}). \Hypertarget{structSpaceCinematic_aa8f28fb3af1ab3e970170cba5cdea6f1}\label{structSpaceCinematic_aa8f28fb3af1ab3e970170cba5cdea6f1} 
+\index{SpaceCinematic@{SpaceCinematic}!type@{type}}
+\index{type@{type}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{type}{type}}
+{\footnotesize\ttfamily \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524c}{Cinematic\+Type}} Space\+Cinematic\+::type}
+
+Type de la cinématique. \Hypertarget{structSpaceCinematic_a19f96d0e0142b4387fd0c4e7aa9f3ed8}\label{structSpaceCinematic_a19f96d0e0142b4387fd0c4e7aa9f3ed8} 
+\index{SpaceCinematic@{SpaceCinematic}!warp\_effect@{warp\_effect}}
+\index{warp\_effect@{warp\_effect}!SpaceCinematic@{SpaceCinematic}}
+\doxysubsubsection{\texorpdfstring{warp\_effect}{warp\_effect}}
+{\footnotesize\ttfamily float Space\+Cinematic\+::warp\+\_\+effect}
+
+Intensité de l\textquotesingle{}effet de vitesse lumière. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{adventure_8h}{adventure.\+h}}\end{DoxyCompactItemize}

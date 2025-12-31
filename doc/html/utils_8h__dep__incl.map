@@ -1,0 +1,9 @@
+<map id="include/utils.h" name="include/utils.h">
+<area shape="rect" id="Node000001" title="Fonctions utilitaires génériques (temps, système)." alt="" coords="145,5,259,31"/>
+<area shape="rect" id="Node000002" href="$main_8c.html" title="Point d&#39;entrée du jeu Space Invaders Ultimate. Gère l&#39;initialisation des composants MVC (Modèle,..." alt="" coords="5,79,95,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,39,76,81,74,76,164,34"/>
+<area shape="rect" id="Node000003" href="$adventure_8c.html" title="Gestion du mode Aventure (Campagne, Niveaux, Boss, Cinématiques). Contient la logique de progression,..." alt="" coords="119,79,285,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,44,205,79,199,79,199,44"/>
+<area shape="rect" id="Node000004" href="$utils_8c.html" title="Fonctions utilitaires pour la gestion du temps (Time/Sleep). Fournit une couche d&#39;abstraction pour ré..." alt="" coords="309,79,393,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="239,34,328,76,326,81,237,39"/>
+</map>

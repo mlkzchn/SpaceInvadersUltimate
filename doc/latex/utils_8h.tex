@@ -1,0 +1,90 @@
+\doxysection{include/utils.h File Reference}
+\hypertarget{utils_8h}{}\label{utils_8h}\index{include/utils.h@{include/utils.h}}
+
+
+Fonctions utilitaires génériques (temps, système).  
+
+
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+Include dependency graph for utils.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=165pt]{utils_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{utils_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{utils_8h_ad39dc53a1d3d9088fe74024c61bdbb63}{get\+\_\+time\+\_\+ms}} (void)
+\begin{DoxyCompactList}\small\item\em Récupère le temps système actuel en millisecondes. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{utils_8h_aee676a0db05f841af250fd890083775a}{sleep\+\_\+ms}} (uint64\+\_\+t ms)
+\begin{DoxyCompactList}\small\item\em Met le thread en pause pendant une durée donnée. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Fonctions utilitaires génériques (temps, système). 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{utils_8h_ad39dc53a1d3d9088fe74024c61bdbb63}\label{utils_8h_ad39dc53a1d3d9088fe74024c61bdbb63} 
+\index{utils.h@{utils.h}!get\_time\_ms@{get\_time\_ms}}
+\index{get\_time\_ms@{get\_time\_ms}!utils.h@{utils.h}}
+\doxysubsubsection{\texorpdfstring{get\_time\_ms()}{get\_time\_ms()}}
+{\footnotesize\ttfamily uint64\+\_\+t get\+\_\+time\+\_\+ms (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Récupère le temps système actuel en millisecondes. 
+
+
+\begin{DoxyItemize}
+\item Utilisé pour la boucle de jeu et les mesures de temps.
+\item \begin{DoxyReturn}{Returns}
+uint64\+\_\+t Timestamp en ms.
+\end{DoxyReturn}
+Récupère le temps système actuel en millisecondes.
+\item \texorpdfstring{$\ast$}{*} Utile pour \+:
+\item Calculer le delta time (temps écoulé entre deux frames).
+\item Gérer les cooldowns (tirs, bonus).
+\item Mesurer les durées.
+\item \begin{DoxyReturn}{Returns}
+uint64\+\_\+t Le temps actuel en ms (entier non signé 64 bits). 
+\end{DoxyReturn}
+
+\end{DoxyItemize}\Hypertarget{utils_8h_aee676a0db05f841af250fd890083775a}\label{utils_8h_aee676a0db05f841af250fd890083775a} 
+\index{utils.h@{utils.h}!sleep\_ms@{sleep\_ms}}
+\index{sleep\_ms@{sleep\_ms}!utils.h@{utils.h}}
+\doxysubsubsection{\texorpdfstring{sleep\_ms()}{sleep\_ms()}}
+{\footnotesize\ttfamily void sleep\+\_\+ms (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{ms }\end{DoxyParamCaption})}
+
+
+
+Met le thread en pause pendant une durée donnée. 
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em ms} & Durée de la pause en millisecondes.\\
+\hline
+\end{DoxyParams}
+Met le thread en pause pendant une durée donnée.
+\item \texorpdfstring{$\ast$}{*} Utile pour \+:
+\item Limiter le framerate (FPS Cap).
+\item Libérer le CPU si la frame est calculée trop vite.
+\item 
+\begin{DoxyParams}{Parameters}
+{\em ms} & Durée de la pause en millisecondes. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}

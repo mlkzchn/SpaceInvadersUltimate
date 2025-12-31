@@ -1,0 +1,1360 @@
+\doxysection{src/model/model.c File Reference}
+\hypertarget{model_8c}{}\label{model_8c}\index{src/model/model.c@{src/model/model.c}}
+
+
+Implémentation du Modèle (Logique métier). Contient la physique des déplacements, la détection des collisions, la gestion des tirs et l\textquotesingle{}orchestration des états du jeu.  
+
+
+{\ttfamily \#include "{}model.\+h"{}}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}adventure.\+h"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+Include dependency graph for model.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{model_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{model_8c_a89e2ac9092225702ac543695d0771d38}{PLAYER\+\_\+\+WIDTH}}~3.\+0f
+\item 
+\#define \mbox{\hyperlink{model_8c_a2712b06fd52f25adca031d05c3e0c09b}{PLAYER\+\_\+\+HEIGHT}}~2.\+0f
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{model_8c_a9f54c06eacd7108b29ea238eee1de1f0}{model\+\_\+create}} (void)
+\begin{DoxyCompactList}\small\item\em Alloue et initialise la structure principale \doxylink{structGameModel}{Game\+Model}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_aa69938d7972c3a9662d1d6be102141d2}{model\+\_\+destroy}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Libère la mémoire allouée pour le modèle et ses sous-\/structures. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a0c68386e714b33b5b52251355a567996}{model\+\_\+init}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Initialise les valeurs par défaut pour une nouvelle session de jeu. Gère la réallocation propre du mode aventure et les paramètres par défaut (vies, position des joueurs, boucliers, état du menu). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a3824cd80f7d36ea1f7c4d71745bc5b82}{model\+\_\+reset\+\_\+level}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Réinitialise les entités pour le début d\textquotesingle{}un niveau. Place les ennemis ou le boss selon le numéro de niveau. Nettoie les projectiles et explosions restants. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a0c03191d4d08a584652e4bbb4d9c6918}{model\+\_\+move\+\_\+player}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float dx, float dy)
+\begin{DoxyCompactList}\small\item\em Déplace le joueur 1. Appelle le helper interne {\ttfamily move\+\_\+entity}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a781c1d68f8b5a31500e6997ce507f823}{model\+\_\+move\+\_\+player2}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float dx, float dy)
+\begin{DoxyCompactList}\small\item\em Déplace le joueur 2 (Coop). Appelle le helper interne {\ttfamily move\+\_\+entity}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_adf0fd24ad57733b9ad83934ee132dfc2}{model\+\_\+player\+\_\+shoot}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, uint64\+\_\+t current\+\_\+time)
+\begin{DoxyCompactList}\small\item\em Tente d\textquotesingle{}effectuer un tir pour le joueur 1. Appelle le helper interne {\ttfamily perform\+\_\+shoot}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_ae0dd9c31b00a167ede7176406677993a}{model\+\_\+player2\+\_\+shoot}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, uint64\+\_\+t current\+\_\+time)
+\begin{DoxyCompactList}\small\item\em Tente d\textquotesingle{}effectuer un tir pour le joueur 2. Appelle le helper interne {\ttfamily perform\+\_\+shoot}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_ace12752ec8bfe10eed548134842664cf}{model\+\_\+spawn\+\_\+particles}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y, int count, uint8\+\_\+t r, uint8\+\_\+t g, uint8\+\_\+t b)
+\begin{DoxyCompactList}\small\item\em Génère des particules visuelles. Cherche des slots libres dans le tableau de particules. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_aac6ab0ee1bd19f6652984707b419f271}{model\+\_\+spawn\+\_\+explosion}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y)
+\begin{DoxyCompactList}\small\item\em Crée une explosion visuelle à une position donnée. Combine un objet explosion (sprite) et des particules (éclats). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a3dc27316623d4064d8a168599d71a19a}{model\+\_\+spawn\+\_\+powerup}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y)
+\begin{DoxyCompactList}\small\item\em Tente de faire apparaître un bonus aléatoire. Appelé lorsqu\textquotesingle{}un ennemi meurt. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_ac75fdf8738896b9b030cc17536a6db18}{model\+\_\+set\+\_\+difficulty}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, \mbox{\hyperlink{model_8h_a43efb0a2e61815a66134dfa5ccea0a83}{Difficulty}} diff)
+\begin{DoxyCompactList}\small\item\em Applique un niveau de difficulté au modèle. Met à jour les statistiques globales et réinitialise les vies. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a6e328016f442d92fa9a9a7e73a3e9fa6}{model\+\_\+update}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, uint64\+\_\+t current\+\_\+time)
+\begin{DoxyCompactList}\small\item\em Boucle principale de mise à jour du modèle (appelée à chaque frame). Gère l\textquotesingle{}intégralité de la logique de jeu \+: physique, collisions, timers, mode aventure, changements d\textquotesingle{}état. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{model_8c_a829d7bb9c8c8f1668e663111836317d4}{model\+\_\+get\+\_\+volume}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Accesseur pour le volume global. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a3de62ef58358d2206a255c93d1d712cb}{model\+\_\+set\+\_\+volume}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float vol)
+\begin{DoxyCompactList}\small\item\em Mutateur pour le volume global avec sécurisation des bornes. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a13df085082cfb851389f7f1e34eecfe8}{model\+\_\+pause}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Met le jeu en pause. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_af31e4150a82abcc9a7d280e8bf9775a4}{model\+\_\+resume}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Reprend le jeu (enlève la pause). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a69350eae7282a2bbf5c1c4036e6e3797}{model\+\_\+restart}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Redémarre une partie complète (retour au niveau 1). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a88a8a2a4c7a2a60fc463e514086db752}{model\+\_\+menu\+\_\+navigate}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, int dir)
+\begin{DoxyCompactList}\small\item\em Navigation dans les menus (Déplacement du curseur). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_aaf5d4b769e2af13ca448734081e53478}{model\+\_\+menu\+\_\+select}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Validation d\textquotesingle{}une option de menu. Exécute l\textquotesingle{}action associée à la sélection courante. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{model_8c_a14fc6e9d8bbffecf7702b1966ab099c0}{model\+\_\+get\+\_\+score}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère le score actuel. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{model_8c_ab2c9a7253a21151bf3fa4cf3ca464421}{model\+\_\+get\+\_\+lives}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère le nombre de vies du joueur 1. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{model_8c_ae9ca5f6cb56f2104c18ad9955ce11a20}{model\+\_\+get\+\_\+level}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère le numéro du niveau actuel (Mode Arcade). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285}{Game\+State}} \mbox{\hyperlink{model_8c_a52e5bd7c6a5e1c22f7055691ac250551}{model\+\_\+get\+\_\+state}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère l\textquotesingle{}état global du jeu (Menu, Jeu, Pause, etc.). \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{structGameStats}{Game\+Stats}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{model_8c_a0b002f14c4c2f76f7bcfd247cbaf702a}{model\+\_\+get\+\_\+stats}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère les statistiques de la partie. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a5c3743dbf3c847cf992775e564d87c66}{model\+\_\+save\+\_\+score}} (int score)
+\begin{DoxyCompactList}\small\item\em Sauvegarde le score dans le fichier local. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{model_8c_adc6eb0d5108a53a7efc190dcc69c36a6}{model\+\_\+load\+\_\+high\+\_\+score}} (void)
+\begin{DoxyCompactList}\small\item\em Charge le meilleur score enregistré. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a7a6049b5fbdf58483bc0564fde70d8cc}{model\+\_\+spawn\+\_\+projectile}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y, bool from\+\_\+player, bool from\+\_\+boss)
+\begin{DoxyCompactList}\small\item\em Crée un projectile générique. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_aa0e82ca9247cfa87d960d75baf41be8a}{model\+\_\+get\+\_\+top\+\_\+scores}} (int \texorpdfstring{$\ast$}{*}scores)
+\begin{DoxyCompactList}\small\item\em Récupère les meilleurs scores triés. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_aa0d2f50e40417cfd6bff6771bc97a166}{model\+\_\+is\+\_\+waiting\+\_\+for\+\_\+key}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si le jeu attend une pression de touche pour le remapping. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{model_8c_afecdfb7a625bdcf293b0466043271ec0}{model\+\_\+get\+\_\+keybind\+\_\+selection}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère l\textquotesingle{}index de l\textquotesingle{}action actuellement sélectionnée dans le menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_a75306ad85ba1312cf5b5763c96ccd335}{model\+\_\+navigate\+\_\+keybinding}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, int direction)
+\begin{DoxyCompactList}\small\item\em Navigue dans la liste des actions à configurer. Gère le défilement cyclique (Haut/\+Bas) dans le menu des contrôles. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_ac5dbfab21d338a663ca83e1391b6b15e}{model\+\_\+select\+\_\+keybinding}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Sélectionne l\textquotesingle{}action en surbrillance. Si c\textquotesingle{}est une action de jeu, passe en mode "{}\+Attente de touche"{}. Si c\textquotesingle{}est "{}\+Retour"{}, revient au menu principal. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_acc144260eb2d38cbf500a632d4cf57a9}{model\+\_\+back\+\_\+from\+\_\+keybindings}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Annule la configuration et retourne au menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_ab0659c3c07907c7734ed709649519485}{model\+\_\+set\+\_\+waiting\+\_\+for\+\_\+key}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, bool waiting)
+\begin{DoxyCompactList}\small\item\em Définit manuellement l\textquotesingle{}état d\textquotesingle{}attente de touche. Utilisé par le contrôleur une fois la touche capturée pour débloquer le modèle. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a317e2e2b84a7f8bfedfa2c2e393ff72e}{model\+\_\+has\+\_\+event\+\_\+shoot\+\_\+player}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si le joueur a tiré durant cette frame. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_abd0d6b3499537540dc5b8acd371aad43}{model\+\_\+has\+\_\+event\+\_\+shoot\+\_\+alien}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si un ennemi a tiré durant cette frame. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a7ee0db472dd4ab2886c06da7d9eafddb}{model\+\_\+has\+\_\+event\+\_\+shoot\+\_\+boss}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si le boss a tiré durant cette frame. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a6b2a2a92a93a9dfd9799ed72502ba08b}{model\+\_\+has\+\_\+event\+\_\+alien\+\_\+dead}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si un alien est mort durant cette frame. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_ac9026b9235a882bb027980a81865d6db}{model\+\_\+has\+\_\+event\+\_\+boss\+\_\+dead}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si le boss est mort durant cette frame. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a69680b4e72522e1d39c7e89982750fff}{model\+\_\+has\+\_\+event\+\_\+player\+\_\+dead}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si un joueur est mort durant cette frame. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a5a325803dce4c3ab589b21d413fa7a17}{model\+\_\+has\+\_\+event\+\_\+level\+\_\+complete}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si le niveau vient d\textquotesingle{}être complété. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a61db52f82e5c9c59392ce8c21b53610a}{model\+\_\+has\+\_\+event\+\_\+game\+\_\+over}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si la partie est terminée (Game Over). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_acba026ea6870d5b94838d41332848fbb}{model\+\_\+has\+\_\+event\+\_\+spawn\+\_\+nuke}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si une bombe nucléaire est apparue. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a8efcd7fed8570444a630ad6bf2f7e6af}{model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+nuke}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si une bombe nucléaire a été ramassée. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a284a93999ca7ab7a0d6a710afafed36d}{model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+life}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si une vie supplémentaire a été ramassée. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_aed06fc662901a61983ecbfbbe0b55f3e}{model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+shield}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si un bouclier a été ramassé. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_ae20f09edb2b31109b33355ae30ee47f8}{model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+rapid}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si le tir rapide a été ramassé. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a2a9b98596b3b2c20ce6c864ab6d86b3e}{model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+multi}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si le tir multiple a été ramassé. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a6a255ae8e7efa0274bcfdb1b47968b58}{model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+repair}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si une réparation de bouclier a été ramassée. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_ac0b61b38d8298b7dff2b3394598c1864}{model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+speed}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si un boost de vitesse a été ramassé. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a914a09a0d6f4d1c54e7c83727e26c329}{model\+\_\+has\+\_\+event\+\_\+menu\+\_\+move}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si le curseur du menu a bougé. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_af36203db30cb48f98fe47d57089ae78f}{model\+\_\+has\+\_\+event\+\_\+menu\+\_\+select}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si une sélection de menu a été validée. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a2cda2364f049641b4d7cbc19c4a85d35}{model\+\_\+has\+\_\+event\+\_\+alien\+\_\+move}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si les aliens ont bougé (pour le son de marche). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{model_8c_a2e0f8cd9df2cb75c264a072bd8e48244}{model\+\_\+get\+\_\+num\+\_\+players}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère le nombre de joueurs actifs (1 ou 2). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a9d5d9f820891f17c71a1caf59b720ea1}{model\+\_\+is\+\_\+2d\+\_\+mode}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si le mode de déplacement libre 2D est activé. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{model_8c_a2c3a67279eeb8d63ba08284a2713ecd9}{model\+\_\+get\+\_\+skin\+\_\+selection}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère l\textquotesingle{}index du skin sélectionné dans le menu. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{model_8c_afe03bd0428d852ea3466babf5e76a999}{model\+\_\+get\+\_\+player\+\_\+lives}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère les vies du Joueur 1 (Alias explicite). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{model_8c_a7e09aea30be1a6b523e849090245ab09}{model\+\_\+get\+\_\+player2\+\_\+lives}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère les vies du Joueur 2. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a869b8e52f603d4820e1b235ea3029663}{model\+\_\+is\+\_\+adventure\+\_\+mode}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si le mode Aventure est activé. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{model_8c_ae795afcd6016298928a7d0c5b65cc2cf}{model\+\_\+get\+\_\+adventure\+\_\+current\+\_\+level}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère le niveau actuel dans la progression Aventure. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{model_8c_a7decb8ac674fc3c212f591b60fd45eb6}{model\+\_\+is\+\_\+adventure\+\_\+transitioning}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Vérifie si une transition entre deux mondes est en cours. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{model_8c_a70c138f618fe268743b066d26aa48df0}{model\+\_\+get\+\_\+adventure\+\_\+transition\+\_\+timer}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère le temps restant pour la transition de niveau. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{model_8c_afc7bbe884f1e202f64bcb42f8f0ec829}{model\+\_\+get\+\_\+adventure\+\_\+world\+\_\+offset}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère le décalage d\textquotesingle{}animation du monde (pour le scrolling). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{model_8c_ad3244e44ca06034107dca44b1ab1d595}{model\+\_\+get\+\_\+adventure\+\_\+current\+\_\+world}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Récupère l\textquotesingle{}identifiant du monde actuel (Terre, Lune, etc.). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_acd0a1bfafc6a911d5398bdbd87b60f7d}{model\+\_\+get\+\_\+adventure\+\_\+progress}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, void \texorpdfstring{$\ast$}{*}out)
+\begin{DoxyCompactList}\small\item\em Copie la progression actuelle vers une structure externe. Permet à la vue ou à la sauvegarde de lire les données sans accès direct. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_af0f0d8bda4000ad14217726fdb226153}{model\+\_\+clear\+\_\+events}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
+\begin{DoxyCompactList}\small\item\em Réinitialise tous les flags d\textquotesingle{}événements à false. Doit être appelé par le contrôleur à la toute fin de la boucle de jeu, une fois que l\textquotesingle{}audio et l\textquotesingle{}affichage ont traité les événements. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implémentation du Modèle (Logique métier). Contient la physique des déplacements, la détection des collisions, la gestion des tirs et l\textquotesingle{}orchestration des états du jeu. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{model_8c_a2712b06fd52f25adca031d05c3e0c09b}\label{model_8c_a2712b06fd52f25adca031d05c3e0c09b} 
+\index{model.c@{model.c}!PLAYER\_HEIGHT@{PLAYER\_HEIGHT}}
+\index{PLAYER\_HEIGHT@{PLAYER\_HEIGHT}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{PLAYER\_HEIGHT}{PLAYER\_HEIGHT}}
+{\footnotesize\ttfamily \#define PLAYER\+\_\+\+HEIGHT~2.\+0f}
+
+\Hypertarget{model_8c_a89e2ac9092225702ac543695d0771d38}\label{model_8c_a89e2ac9092225702ac543695d0771d38} 
+\index{model.c@{model.c}!PLAYER\_WIDTH@{PLAYER\_WIDTH}}
+\index{PLAYER\_WIDTH@{PLAYER\_WIDTH}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{PLAYER\_WIDTH}{PLAYER\_WIDTH}}
+{\footnotesize\ttfamily \#define PLAYER\+\_\+\+WIDTH~3.\+0f}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{model_8c_acc144260eb2d38cbf500a632d4cf57a9}\label{model_8c_acc144260eb2d38cbf500a632d4cf57a9} 
+\index{model.c@{model.c}!model\_back\_from\_keybindings@{model\_back\_from\_keybindings}}
+\index{model\_back\_from\_keybindings@{model\_back\_from\_keybindings}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_back\_from\_keybindings()}{model\_back\_from\_keybindings()}}
+{\footnotesize\ttfamily void model\+\_\+back\+\_\+from\+\_\+keybindings (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Annule la configuration et retourne au menu. 
+
+Quitte le menu de configuration des touches et revient au menu principal. \Hypertarget{model_8c_af0f0d8bda4000ad14217726fdb226153}\label{model_8c_af0f0d8bda4000ad14217726fdb226153} 
+\index{model.c@{model.c}!model\_clear\_events@{model\_clear\_events}}
+\index{model\_clear\_events@{model\_clear\_events}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_clear\_events()}{model\_clear\_events()}}
+{\footnotesize\ttfamily void model\+\_\+clear\+\_\+events (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Réinitialise tous les flags d\textquotesingle{}événements à false. Doit être appelé par le contrôleur à la toute fin de la boucle de jeu, une fois que l\textquotesingle{}audio et l\textquotesingle{}affichage ont traité les événements. 
+
+Efface les flags d\textquotesingle{}événements de la frame précédente. Cette fonction doit être appelée à la fin de chaque boucle de jeu.
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_a9f54c06eacd7108b29ea238eee1de1f0}\label{model_8c_a9f54c06eacd7108b29ea238eee1de1f0} 
+\index{model.c@{model.c}!model\_create@{model\_create}}
+\index{model\_create@{model\_create}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_create()}{model\_create()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*} model\+\_\+create (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Alloue et initialise la structure principale \doxylink{structGameModel}{Game\+Model}. 
+
+Alloue et initialise un nouveau modèle de jeu.
+
+\begin{DoxyReturn}{Returns}
+Pointeur vers la structure allouée, ou NULL si échec. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_aa69938d7972c3a9662d1d6be102141d2}\label{model_8c_aa69938d7972c3a9662d1d6be102141d2} 
+\index{model.c@{model.c}!model\_destroy@{model\_destroy}}
+\index{model\_destroy@{model\_destroy}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_destroy()}{model\_destroy()}}
+{\footnotesize\ttfamily void model\+\_\+destroy (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Libère la mémoire allouée pour le modèle et ses sous-\/structures. 
+
+Libère toute la mémoire associée au modèle.
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle à détruire. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_ae795afcd6016298928a7d0c5b65cc2cf}\label{model_8c_ae795afcd6016298928a7d0c5b65cc2cf} 
+\index{model.c@{model.c}!model\_get\_adventure\_current\_level@{model\_get\_adventure\_current\_level}}
+\index{model\_get\_adventure\_current\_level@{model\_get\_adventure\_current\_level}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_adventure\_current\_level()}{model\_get\_adventure\_current\_level()}}
+{\footnotesize\ttfamily int model\+\_\+get\+\_\+adventure\+\_\+current\+\_\+level (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Récupère le niveau actuel dans la progression Aventure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Le numéro de niveau aventure. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_ad3244e44ca06034107dca44b1ab1d595}\label{model_8c_ad3244e44ca06034107dca44b1ab1d595} 
+\index{model.c@{model.c}!model\_get\_adventure\_current\_world@{model\_get\_adventure\_current\_world}}
+\index{model\_get\_adventure\_current\_world@{model\_get\_adventure\_current\_world}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_adventure\_current\_world()}{model\_get\_adventure\_current\_world()}}
+{\footnotesize\ttfamily int model\+\_\+get\+\_\+adventure\+\_\+current\+\_\+world (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Récupère l\textquotesingle{}identifiant du monde actuel (Terre, Lune, etc.). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}entier correspondant à l\textquotesingle{}enum World\+Theme. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_acd0a1bfafc6a911d5398bdbd87b60f7d}\label{model_8c_acd0a1bfafc6a911d5398bdbd87b60f7d} 
+\index{model.c@{model.c}!model\_get\_adventure\_progress@{model\_get\_adventure\_progress}}
+\index{model\_get\_adventure\_progress@{model\_get\_adventure\_progress}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_adventure\_progress()}{model\_get\_adventure\_progress()}}
+{\footnotesize\ttfamily void model\+\_\+get\+\_\+adventure\+\_\+progress (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{void \texorpdfstring{$\ast$}{*}}]{out }\end{DoxyParamCaption})}
+
+
+
+Copie la progression actuelle vers une structure externe. Permet à la vue ou à la sauvegarde de lire les données sans accès direct. 
+
+Extrait la structure de progression aventure.
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+{\em out} & Pointeur générique (void\texorpdfstring{$\ast$}{*}) casté en Adventure\+Progress\texorpdfstring{$\ast$}{*}. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_a70c138f618fe268743b066d26aa48df0}\label{model_8c_a70c138f618fe268743b066d26aa48df0} 
+\index{model.c@{model.c}!model\_get\_adventure\_transition\_timer@{model\_get\_adventure\_transition\_timer}}
+\index{model\_get\_adventure\_transition\_timer@{model\_get\_adventure\_transition\_timer}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_adventure\_transition\_timer()}{model\_get\_adventure\_transition\_timer()}}
+{\footnotesize\ttfamily int model\+\_\+get\+\_\+adventure\+\_\+transition\+\_\+timer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Récupère le temps restant pour la transition de niveau. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Le timer en frames. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_afc7bbe884f1e202f64bcb42f8f0ec829}\label{model_8c_afc7bbe884f1e202f64bcb42f8f0ec829} 
+\index{model.c@{model.c}!model\_get\_adventure\_world\_offset@{model\_get\_adventure\_world\_offset}}
+\index{model\_get\_adventure\_world\_offset@{model\_get\_adventure\_world\_offset}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_adventure\_world\_offset()}{model\_get\_adventure\_world\_offset()}}
+{\footnotesize\ttfamily float model\+\_\+get\+\_\+adventure\+\_\+world\+\_\+offset (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Récupère le décalage d\textquotesingle{}animation du monde (pour le scrolling). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}offset float. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_afecdfb7a625bdcf293b0466043271ec0}\label{model_8c_afecdfb7a625bdcf293b0466043271ec0} 
+\index{model.c@{model.c}!model\_get\_keybind\_selection@{model\_get\_keybind\_selection}}
+\index{model\_get\_keybind\_selection@{model\_get\_keybind\_selection}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_keybind\_selection()}{model\_get\_keybind\_selection()}}
+{\footnotesize\ttfamily int model\+\_\+get\+\_\+keybind\+\_\+selection (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Récupère l\textquotesingle{}index de l\textquotesingle{}action actuellement sélectionnée dans le menu. 
+
+Récupère l\textquotesingle{}index de l\textquotesingle{}action sélectionnée dans le menu des contrôles.
+
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}index (voir les defines KB\+\_\+\texorpdfstring{$\ast$}{*}) ou 0 par défaut. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_ae9ca5f6cb56f2104c18ad9955ce11a20}\label{model_8c_ae9ca5f6cb56f2104c18ad9955ce11a20} 
+\index{model.c@{model.c}!model\_get\_level@{model\_get\_level}}
+\index{model\_get\_level@{model\_get\_level}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_level()}{model\_get\_level()}}
+{\footnotesize\ttfamily int model\+\_\+get\+\_\+level (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Récupère le numéro du niveau actuel (Mode Arcade). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Le niveau (1, 2, 3...). 
+\end{DoxyReturn}
+\Hypertarget{model_8c_ab2c9a7253a21151bf3fa4cf3ca464421}\label{model_8c_ab2c9a7253a21151bf3fa4cf3ca464421} 
+\index{model.c@{model.c}!model\_get\_lives@{model\_get\_lives}}
+\index{model\_get\_lives@{model\_get\_lives}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_lives()}{model\_get\_lives()}}
+{\footnotesize\ttfamily int model\+\_\+get\+\_\+lives (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Récupère le nombre de vies du joueur 1. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Le nombre de vies restantes. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a2e0f8cd9df2cb75c264a072bd8e48244}\label{model_8c_a2e0f8cd9df2cb75c264a072bd8e48244} 
+\index{model.c@{model.c}!model\_get\_num\_players@{model\_get\_num\_players}}
+\index{model\_get\_num\_players@{model\_get\_num\_players}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_num\_players()}{model\_get\_num\_players()}}
+{\footnotesize\ttfamily int model\+\_\+get\+\_\+num\+\_\+players (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Récupère le nombre de joueurs actifs (1 ou 2). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Le nombre de joueurs. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a7e09aea30be1a6b523e849090245ab09}\label{model_8c_a7e09aea30be1a6b523e849090245ab09} 
+\index{model.c@{model.c}!model\_get\_player2\_lives@{model\_get\_player2\_lives}}
+\index{model\_get\_player2\_lives@{model\_get\_player2\_lives}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_player2\_lives()}{model\_get\_player2\_lives()}}
+{\footnotesize\ttfamily int model\+\_\+get\+\_\+player2\+\_\+lives (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Récupère les vies du Joueur 2. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Vies restantes du J2. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_afe03bd0428d852ea3466babf5e76a999}\label{model_8c_afe03bd0428d852ea3466babf5e76a999} 
+\index{model.c@{model.c}!model\_get\_player\_lives@{model\_get\_player\_lives}}
+\index{model\_get\_player\_lives@{model\_get\_player\_lives}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_player\_lives()}{model\_get\_player\_lives()}}
+{\footnotesize\ttfamily int model\+\_\+get\+\_\+player\+\_\+lives (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Récupère les vies du Joueur 1 (Alias explicite). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Vies restantes du J1. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a14fc6e9d8bbffecf7702b1966ab099c0}\label{model_8c_a14fc6e9d8bbffecf7702b1966ab099c0} 
+\index{model.c@{model.c}!model\_get\_score@{model\_get\_score}}
+\index{model\_get\_score@{model\_get\_score}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_score()}{model\_get\_score()}}
+{\footnotesize\ttfamily int model\+\_\+get\+\_\+score (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Récupère le score actuel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Le score entier. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a2c3a67279eeb8d63ba08284a2713ecd9}\label{model_8c_a2c3a67279eeb8d63ba08284a2713ecd9} 
+\index{model.c@{model.c}!model\_get\_skin\_selection@{model\_get\_skin\_selection}}
+\index{model\_get\_skin\_selection@{model\_get\_skin\_selection}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_skin\_selection()}{model\_get\_skin\_selection()}}
+{\footnotesize\ttfamily int model\+\_\+get\+\_\+skin\+\_\+selection (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Récupère l\textquotesingle{}index du skin sélectionné dans le menu. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}index du skin. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a52e5bd7c6a5e1c22f7055691ac250551}\label{model_8c_a52e5bd7c6a5e1c22f7055691ac250551} 
+\index{model.c@{model.c}!model\_get\_state@{model\_get\_state}}
+\index{model\_get\_state@{model\_get\_state}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_state()}{model\_get\_state()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285}{Game\+State}} model\+\_\+get\+\_\+state (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Récupère l\textquotesingle{}état global du jeu (Menu, Jeu, Pause, etc.). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}état courant (Game\+State). 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a0b002f14c4c2f76f7bcfd247cbaf702a}\label{model_8c_a0b002f14c4c2f76f7bcfd247cbaf702a} 
+\index{model.c@{model.c}!model\_get\_stats@{model\_get\_stats}}
+\index{model\_get\_stats@{model\_get\_stats}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_stats()}{model\_get\_stats()}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{structGameStats}{Game\+Stats}} \texorpdfstring{$\ast$}{*} model\+\_\+get\+\_\+stats (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Récupère les statistiques de la partie. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Un pointeur constant vers la structure \doxylink{structGameStats}{Game\+Stats}. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_aa0e82ca9247cfa87d960d75baf41be8a}\label{model_8c_aa0e82ca9247cfa87d960d75baf41be8a} 
+\index{model.c@{model.c}!model\_get\_top\_scores@{model\_get\_top\_scores}}
+\index{model\_get\_top\_scores@{model\_get\_top\_scores}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_top\_scores()}{model\_get\_top\_scores()}}
+{\footnotesize\ttfamily void model\+\_\+get\+\_\+top\+\_\+scores (\begin{DoxyParamCaption}\item[{int \texorpdfstring{$\ast$}{*}}]{scores }\end{DoxyParamCaption})}
+
+
+
+Récupère les meilleurs scores triés. 
+
+Récupère la liste des meilleurs scores.
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em scores} & Tableau alloué (taille MAX\+\_\+\+HIGH\+\_\+\+SCORES) à remplir. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}\Hypertarget{model_8c_a829d7bb9c8c8f1668e663111836317d4}\label{model_8c_a829d7bb9c8c8f1668e663111836317d4} 
+\index{model.c@{model.c}!model\_get\_volume@{model\_get\_volume}}
+\index{model\_get\_volume@{model\_get\_volume}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_get\_volume()}{model\_get\_volume()}}
+{\footnotesize\ttfamily float model\+\_\+get\+\_\+volume (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Accesseur pour le volume global. 
+
+Récupère le volume global stocké dans le modèle.
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Le volume actuel (0.\+5f par défaut si le modèle est NULL). 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a6b2a2a92a93a9dfd9799ed72502ba08b}\label{model_8c_a6b2a2a92a93a9dfd9799ed72502ba08b} 
+\index{model.c@{model.c}!model\_has\_event\_alien\_dead@{model\_has\_event\_alien\_dead}}
+\index{model\_has\_event\_alien\_dead@{model\_has\_event\_alien\_dead}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_alien\_dead()}{model\_has\_event\_alien\_dead()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+alien\+\_\+dead (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si un alien est mort durant cette frame. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a2cda2364f049641b4d7cbc19c4a85d35}\label{model_8c_a2cda2364f049641b4d7cbc19c4a85d35} 
+\index{model.c@{model.c}!model\_has\_event\_alien\_move@{model\_has\_event\_alien\_move}}
+\index{model\_has\_event\_alien\_move@{model\_has\_event\_alien\_move}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_alien\_move()}{model\_has\_event\_alien\_move()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+alien\+\_\+move (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si les aliens ont bougé (pour le son de marche). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_ac9026b9235a882bb027980a81865d6db}\label{model_8c_ac9026b9235a882bb027980a81865d6db} 
+\index{model.c@{model.c}!model\_has\_event\_boss\_dead@{model\_has\_event\_boss\_dead}}
+\index{model\_has\_event\_boss\_dead@{model\_has\_event\_boss\_dead}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_boss\_dead()}{model\_has\_event\_boss\_dead()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+boss\+\_\+dead (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si le boss est mort durant cette frame. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a61db52f82e5c9c59392ce8c21b53610a}\label{model_8c_a61db52f82e5c9c59392ce8c21b53610a} 
+\index{model.c@{model.c}!model\_has\_event\_game\_over@{model\_has\_event\_game\_over}}
+\index{model\_has\_event\_game\_over@{model\_has\_event\_game\_over}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_game\_over()}{model\_has\_event\_game\_over()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+game\+\_\+over (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si la partie est terminée (Game Over). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a5a325803dce4c3ab589b21d413fa7a17}\label{model_8c_a5a325803dce4c3ab589b21d413fa7a17} 
+\index{model.c@{model.c}!model\_has\_event\_level\_complete@{model\_has\_event\_level\_complete}}
+\index{model\_has\_event\_level\_complete@{model\_has\_event\_level\_complete}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_level\_complete()}{model\_has\_event\_level\_complete()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+level\+\_\+complete (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si le niveau vient d\textquotesingle{}être complété. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a914a09a0d6f4d1c54e7c83727e26c329}\label{model_8c_a914a09a0d6f4d1c54e7c83727e26c329} 
+\index{model.c@{model.c}!model\_has\_event\_menu\_move@{model\_has\_event\_menu\_move}}
+\index{model\_has\_event\_menu\_move@{model\_has\_event\_menu\_move}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_menu\_move()}{model\_has\_event\_menu\_move()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+menu\+\_\+move (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si le curseur du menu a bougé. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_af36203db30cb48f98fe47d57089ae78f}\label{model_8c_af36203db30cb48f98fe47d57089ae78f} 
+\index{model.c@{model.c}!model\_has\_event\_menu\_select@{model\_has\_event\_menu\_select}}
+\index{model\_has\_event\_menu\_select@{model\_has\_event\_menu\_select}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_menu\_select()}{model\_has\_event\_menu\_select()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+menu\+\_\+select (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si une sélection de menu a été validée. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a284a93999ca7ab7a0d6a710afafed36d}\label{model_8c_a284a93999ca7ab7a0d6a710afafed36d} 
+\index{model.c@{model.c}!model\_has\_event\_pickup\_life@{model\_has\_event\_pickup\_life}}
+\index{model\_has\_event\_pickup\_life@{model\_has\_event\_pickup\_life}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_pickup\_life()}{model\_has\_event\_pickup\_life()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+life (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si une vie supplémentaire a été ramassée. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a2a9b98596b3b2c20ce6c864ab6d86b3e}\label{model_8c_a2a9b98596b3b2c20ce6c864ab6d86b3e} 
+\index{model.c@{model.c}!model\_has\_event\_pickup\_multi@{model\_has\_event\_pickup\_multi}}
+\index{model\_has\_event\_pickup\_multi@{model\_has\_event\_pickup\_multi}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_pickup\_multi()}{model\_has\_event\_pickup\_multi()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+multi (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si le tir multiple a été ramassé. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a8efcd7fed8570444a630ad6bf2f7e6af}\label{model_8c_a8efcd7fed8570444a630ad6bf2f7e6af} 
+\index{model.c@{model.c}!model\_has\_event\_pickup\_nuke@{model\_has\_event\_pickup\_nuke}}
+\index{model\_has\_event\_pickup\_nuke@{model\_has\_event\_pickup\_nuke}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_pickup\_nuke()}{model\_has\_event\_pickup\_nuke()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+nuke (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si une bombe nucléaire a été ramassée. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_ae20f09edb2b31109b33355ae30ee47f8}\label{model_8c_ae20f09edb2b31109b33355ae30ee47f8} 
+\index{model.c@{model.c}!model\_has\_event\_pickup\_rapid@{model\_has\_event\_pickup\_rapid}}
+\index{model\_has\_event\_pickup\_rapid@{model\_has\_event\_pickup\_rapid}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_pickup\_rapid()}{model\_has\_event\_pickup\_rapid()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+rapid (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si le tir rapide a été ramassé. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a6a255ae8e7efa0274bcfdb1b47968b58}\label{model_8c_a6a255ae8e7efa0274bcfdb1b47968b58} 
+\index{model.c@{model.c}!model\_has\_event\_pickup\_repair@{model\_has\_event\_pickup\_repair}}
+\index{model\_has\_event\_pickup\_repair@{model\_has\_event\_pickup\_repair}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_pickup\_repair()}{model\_has\_event\_pickup\_repair()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+repair (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si une réparation de bouclier a été ramassée. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_aed06fc662901a61983ecbfbbe0b55f3e}\label{model_8c_aed06fc662901a61983ecbfbbe0b55f3e} 
+\index{model.c@{model.c}!model\_has\_event\_pickup\_shield@{model\_has\_event\_pickup\_shield}}
+\index{model\_has\_event\_pickup\_shield@{model\_has\_event\_pickup\_shield}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_pickup\_shield()}{model\_has\_event\_pickup\_shield()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+shield (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si un bouclier a été ramassé. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_ac0b61b38d8298b7dff2b3394598c1864}\label{model_8c_ac0b61b38d8298b7dff2b3394598c1864} 
+\index{model.c@{model.c}!model\_has\_event\_pickup\_speed@{model\_has\_event\_pickup\_speed}}
+\index{model\_has\_event\_pickup\_speed@{model\_has\_event\_pickup\_speed}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_pickup\_speed()}{model\_has\_event\_pickup\_speed()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+pickup\+\_\+speed (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si un boost de vitesse a été ramassé. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a69680b4e72522e1d39c7e89982750fff}\label{model_8c_a69680b4e72522e1d39c7e89982750fff} 
+\index{model.c@{model.c}!model\_has\_event\_player\_dead@{model\_has\_event\_player\_dead}}
+\index{model\_has\_event\_player\_dead@{model\_has\_event\_player\_dead}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_player\_dead()}{model\_has\_event\_player\_dead()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+player\+\_\+dead (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si un joueur est mort durant cette frame. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_abd0d6b3499537540dc5b8acd371aad43}\label{model_8c_abd0d6b3499537540dc5b8acd371aad43} 
+\index{model.c@{model.c}!model\_has\_event\_shoot\_alien@{model\_has\_event\_shoot\_alien}}
+\index{model\_has\_event\_shoot\_alien@{model\_has\_event\_shoot\_alien}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_shoot\_alien()}{model\_has\_event\_shoot\_alien()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+shoot\+\_\+alien (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si un ennemi a tiré durant cette frame. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a7ee0db472dd4ab2886c06da7d9eafddb}\label{model_8c_a7ee0db472dd4ab2886c06da7d9eafddb} 
+\index{model.c@{model.c}!model\_has\_event\_shoot\_boss@{model\_has\_event\_shoot\_boss}}
+\index{model\_has\_event\_shoot\_boss@{model\_has\_event\_shoot\_boss}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_shoot\_boss()}{model\_has\_event\_shoot\_boss()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+shoot\+\_\+boss (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si le boss a tiré durant cette frame. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a317e2e2b84a7f8bfedfa2c2e393ff72e}\label{model_8c_a317e2e2b84a7f8bfedfa2c2e393ff72e} 
+\index{model.c@{model.c}!model\_has\_event\_shoot\_player@{model\_has\_event\_shoot\_player}}
+\index{model\_has\_event\_shoot\_player@{model\_has\_event\_shoot\_player}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_shoot\_player()}{model\_has\_event\_shoot\_player()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+shoot\+\_\+player (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si le joueur a tiré durant cette frame. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_acba026ea6870d5b94838d41332848fbb}\label{model_8c_acba026ea6870d5b94838d41332848fbb} 
+\index{model.c@{model.c}!model\_has\_event\_spawn\_nuke@{model\_has\_event\_spawn\_nuke}}
+\index{model\_has\_event\_spawn\_nuke@{model\_has\_event\_spawn\_nuke}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_has\_event\_spawn\_nuke()}{model\_has\_event\_spawn\_nuke()}}
+{\footnotesize\ttfamily bool model\+\_\+has\+\_\+event\+\_\+spawn\+\_\+nuke (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si une bombe nucléaire est apparue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si événement actif. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a0c68386e714b33b5b52251355a567996}\label{model_8c_a0c68386e714b33b5b52251355a567996} 
+\index{model.c@{model.c}!model\_init@{model\_init}}
+\index{model\_init@{model\_init}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_init()}{model\_init()}}
+{\footnotesize\ttfamily void model\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Initialise les valeurs par défaut pour une nouvelle session de jeu. Gère la réallocation propre du mode aventure et les paramètres par défaut (vies, position des joueurs, boucliers, état du menu). 
+
+Initialise (ou réinitialise) les données du jeu pour une nouvelle partie.
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle à initialiser. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_a9d5d9f820891f17c71a1caf59b720ea1}\label{model_8c_a9d5d9f820891f17c71a1caf59b720ea1} 
+\index{model.c@{model.c}!model\_is\_2d\_mode@{model\_is\_2d\_mode}}
+\index{model\_is\_2d\_mode@{model\_is\_2d\_mode}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_is\_2d\_mode()}{model\_is\_2d\_mode()}}
+{\footnotesize\ttfamily bool model\+\_\+is\+\_\+2d\+\_\+mode (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Vérifie si le mode de déplacement libre 2D est activé. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si mode 2D, false si mode classique (1D). 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a869b8e52f603d4820e1b235ea3029663}\label{model_8c_a869b8e52f603d4820e1b235ea3029663} 
+\index{model.c@{model.c}!model\_is\_adventure\_mode@{model\_is\_adventure\_mode}}
+\index{model\_is\_adventure\_mode@{model\_is\_adventure\_mode}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_is\_adventure\_mode()}{model\_is\_adventure\_mode()}}
+{\footnotesize\ttfamily bool model\+\_\+is\+\_\+adventure\+\_\+mode (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si le mode Aventure est activé. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si actif, false sinon. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a7decb8ac674fc3c212f591b60fd45eb6}\label{model_8c_a7decb8ac674fc3c212f591b60fd45eb6} 
+\index{model.c@{model.c}!model\_is\_adventure\_transitioning@{model\_is\_adventure\_transitioning}}
+\index{model\_is\_adventure\_transitioning@{model\_is\_adventure\_transitioning}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_is\_adventure\_transitioning()}{model\_is\_adventure\_transitioning()}}
+{\footnotesize\ttfamily bool model\+\_\+is\+\_\+adventure\+\_\+transitioning (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si une transition entre deux mondes est en cours. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si une transition est active. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_aa0d2f50e40417cfd6bff6771bc97a166}\label{model_8c_aa0d2f50e40417cfd6bff6771bc97a166} 
+\index{model.c@{model.c}!model\_is\_waiting\_for\_key@{model\_is\_waiting\_for\_key}}
+\index{model\_is\_waiting\_for\_key@{model\_is\_waiting\_for\_key}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_is\_waiting\_for\_key()}{model\_is\_waiting\_for\_key()}}
+{\footnotesize\ttfamily bool model\+\_\+is\+\_\+waiting\+\_\+for\+\_\+key (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Vérifie si le jeu attend une pression de touche pour le remapping. 
+
+Vérifie si le jeu attend une saisie de touche pour le remapping.
+
+\begin{DoxyReturn}{Returns}
+true si le contrôleur doit capturer la prochaine touche brute. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_adc6eb0d5108a53a7efc190dcc69c36a6}\label{model_8c_adc6eb0d5108a53a7efc190dcc69c36a6} 
+\index{model.c@{model.c}!model\_load\_high\_score@{model\_load\_high\_score}}
+\index{model\_load\_high\_score@{model\_load\_high\_score}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_load\_high\_score()}{model\_load\_high\_score()}}
+{\footnotesize\ttfamily int model\+\_\+load\+\_\+high\+\_\+score (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Charge le meilleur score enregistré. 
+
+\begin{DoxyReturn}{Returns}
+Le score le plus élevé trouvé. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a88a8a2a4c7a2a60fc463e514086db752}\label{model_8c_a88a8a2a4c7a2a60fc463e514086db752} 
+\index{model.c@{model.c}!model\_menu\_navigate@{model\_menu\_navigate}}
+\index{model\_menu\_navigate@{model\_menu\_navigate}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_menu\_navigate()}{model\_menu\_navigate()}}
+{\footnotesize\ttfamily void model\+\_\+menu\+\_\+navigate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{int}]{dir }\end{DoxyParamCaption})}
+
+
+
+Navigation dans les menus (Déplacement du curseur). 
+
+Déplace la sélection dans les menus.
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle du jeu. \\
+\hline
+{\em dir} & La direction (-\/1 pour Haut/\+Gauche, 1 pour Bas/\+Droite). \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}\Hypertarget{model_8c_aaf5d4b769e2af13ca448734081e53478}\label{model_8c_aaf5d4b769e2af13ca448734081e53478} 
+\index{model.c@{model.c}!model\_menu\_select@{model\_menu\_select}}
+\index{model\_menu\_select@{model\_menu\_select}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_menu\_select()}{model\_menu\_select()}}
+{\footnotesize\ttfamily void model\+\_\+menu\+\_\+select (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Validation d\textquotesingle{}une option de menu. Exécute l\textquotesingle{}action associée à la sélection courante. 
+
+Valide l\textquotesingle{}option sélectionnée dans le menu courant. Déclenche l\textquotesingle{}action associée à l\textquotesingle{}option (changement d\textquotesingle{}écran, etc.).
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle du jeu. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}\Hypertarget{model_8c_a0c03191d4d08a584652e4bbb4d9c6918}\label{model_8c_a0c03191d4d08a584652e4bbb4d9c6918} 
+\index{model.c@{model.c}!model\_move\_player@{model\_move\_player}}
+\index{model\_move\_player@{model\_move\_player}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_move\_player()}{model\_move\_player()}}
+{\footnotesize\ttfamily void model\+\_\+move\+\_\+player (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{dx,  }\item[{float}]{dy }\end{DoxyParamCaption})}
+
+
+
+Déplace le joueur 1. Appelle le helper interne {\ttfamily move\+\_\+entity}. 
+
+Déplace le joueur 1.
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+{\em dx} & Direction X. \\
+\hline
+{\em dy} & Direction Y. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_a781c1d68f8b5a31500e6997ce507f823}\label{model_8c_a781c1d68f8b5a31500e6997ce507f823} 
+\index{model.c@{model.c}!model\_move\_player2@{model\_move\_player2}}
+\index{model\_move\_player2@{model\_move\_player2}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_move\_player2()}{model\_move\_player2()}}
+{\footnotesize\ttfamily void model\+\_\+move\+\_\+player2 (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{dx,  }\item[{float}]{dy }\end{DoxyParamCaption})}
+
+
+
+Déplace le joueur 2 (Coop). Appelle le helper interne {\ttfamily move\+\_\+entity}. 
+
+Déplace le joueur 2.
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+{\em dx} & Direction X. \\
+\hline
+{\em dy} & Direction Y. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_a75306ad85ba1312cf5b5763c96ccd335}\label{model_8c_a75306ad85ba1312cf5b5763c96ccd335} 
+\index{model.c@{model.c}!model\_navigate\_keybinding@{model\_navigate\_keybinding}}
+\index{model\_navigate\_keybinding@{model\_navigate\_keybinding}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_navigate\_keybinding()}{model\_navigate\_keybinding()}}
+{\footnotesize\ttfamily void model\+\_\+navigate\+\_\+keybinding (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{int}]{direction }\end{DoxyParamCaption})}
+
+
+
+Navigue dans la liste des actions à configurer. Gère le défilement cyclique (Haut/\+Bas) dans le menu des contrôles. 
+
+Navigue dans le menu de configuration des touches.
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+{\em direction} & -\/1 pour monter, +1 pour descendre. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_a13df085082cfb851389f7f1e34eecfe8}\label{model_8c_a13df085082cfb851389f7f1e34eecfe8} 
+\index{model.c@{model.c}!model\_pause@{model\_pause}}
+\index{model\_pause@{model\_pause}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_pause()}{model\_pause()}}
+{\footnotesize\ttfamily void model\+\_\+pause (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Met le jeu en pause. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_ae0dd9c31b00a167ede7176406677993a}\label{model_8c_ae0dd9c31b00a167ede7176406677993a} 
+\index{model.c@{model.c}!model\_player2\_shoot@{model\_player2\_shoot}}
+\index{model\_player2\_shoot@{model\_player2\_shoot}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_player2\_shoot()}{model\_player2\_shoot()}}
+{\footnotesize\ttfamily bool model\+\_\+player2\+\_\+shoot (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{uint64\+\_\+t}]{current\+\_\+time }\end{DoxyParamCaption})}
+
+
+
+Tente d\textquotesingle{}effectuer un tir pour le joueur 2. Appelle le helper interne {\ttfamily perform\+\_\+shoot}. 
+
+Tente de faire tirer le joueur 2.
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle du jeu. \\
+\hline
+{\em current\+\_\+time} & Le temps actuel. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si le tir a réussi. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_adf0fd24ad57733b9ad83934ee132dfc2}\label{model_8c_adf0fd24ad57733b9ad83934ee132dfc2} 
+\index{model.c@{model.c}!model\_player\_shoot@{model\_player\_shoot}}
+\index{model\_player\_shoot@{model\_player\_shoot}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_player\_shoot()}{model\_player\_shoot()}}
+{\footnotesize\ttfamily bool model\+\_\+player\+\_\+shoot (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{uint64\+\_\+t}]{current\+\_\+time }\end{DoxyParamCaption})}
+
+
+
+Tente d\textquotesingle{}effectuer un tir pour le joueur 1. Appelle le helper interne {\ttfamily perform\+\_\+shoot}. 
+
+Tente de faire tirer le joueur 1.
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle du jeu. \\
+\hline
+{\em current\+\_\+time} & Le temps actuel. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si le tir a réussi. 
+\end{DoxyReturn}
+\Hypertarget{model_8c_a3824cd80f7d36ea1f7c4d71745bc5b82}\label{model_8c_a3824cd80f7d36ea1f7c4d71745bc5b82} 
+\index{model.c@{model.c}!model\_reset\_level@{model\_reset\_level}}
+\index{model\_reset\_level@{model\_reset\_level}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_reset\_level()}{model\_reset\_level()}}
+{\footnotesize\ttfamily void model\+\_\+reset\+\_\+level (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Réinitialise les entités pour le début d\textquotesingle{}un niveau. Place les ennemis ou le boss selon le numéro de niveau. Nettoie les projectiles et explosions restants. 
+
+Prépare le niveau suivant (réinitialise ennemis et projectiles, garde le score).
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle du jeu. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_a69350eae7282a2bbf5c1c4036e6e3797}\label{model_8c_a69350eae7282a2bbf5c1c4036e6e3797} 
+\index{model.c@{model.c}!model\_restart@{model\_restart}}
+\index{model\_restart@{model\_restart}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_restart()}{model\_restart()}}
+{\footnotesize\ttfamily void model\+\_\+restart (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Redémarre une partie complète (retour au niveau 1). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_af31e4150a82abcc9a7d280e8bf9775a4}\label{model_8c_af31e4150a82abcc9a7d280e8bf9775a4} 
+\index{model.c@{model.c}!model\_resume@{model\_resume}}
+\index{model\_resume@{model\_resume}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_resume()}{model\_resume()}}
+{\footnotesize\ttfamily void model\+\_\+resume (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Reprend le jeu (enlève la pause). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_a5c3743dbf3c847cf992775e564d87c66}\label{model_8c_a5c3743dbf3c847cf992775e564d87c66} 
+\index{model.c@{model.c}!model\_save\_score@{model\_save\_score}}
+\index{model\_save\_score@{model\_save\_score}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_save\_score()}{model\_save\_score()}}
+{\footnotesize\ttfamily void model\+\_\+save\+\_\+score (\begin{DoxyParamCaption}\item[{int}]{score }\end{DoxyParamCaption})}
+
+
+
+Sauvegarde le score dans le fichier local. 
+
+Sauvegarde un nouveau score dans le fichier de high scores.
+
+
+\begin{DoxyParams}{Parameters}
+{\em score} & Le score à sauvegarder. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_ac5dbfab21d338a663ca83e1391b6b15e}\label{model_8c_ac5dbfab21d338a663ca83e1391b6b15e} 
+\index{model.c@{model.c}!model\_select\_keybinding@{model\_select\_keybinding}}
+\index{model\_select\_keybinding@{model\_select\_keybinding}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_select\_keybinding()}{model\_select\_keybinding()}}
+{\footnotesize\ttfamily void model\+\_\+select\+\_\+keybinding (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m }\end{DoxyParamCaption})}
+
+
+
+Sélectionne l\textquotesingle{}action en surbrillance. Si c\textquotesingle{}est une action de jeu, passe en mode "{}\+Attente de touche"{}. Si c\textquotesingle{}est "{}\+Retour"{}, revient au menu principal. 
+
+Sélectionne l\textquotesingle{}action à reconfigurer. Passe le modèle en mode "{}attente de touche"{}. \Hypertarget{model_8c_ac75fdf8738896b9b030cc17536a6db18}\label{model_8c_ac75fdf8738896b9b030cc17536a6db18} 
+\index{model.c@{model.c}!model\_set\_difficulty@{model\_set\_difficulty}}
+\index{model\_set\_difficulty@{model\_set\_difficulty}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_set\_difficulty()}{model\_set\_difficulty()}}
+{\footnotesize\ttfamily void model\+\_\+set\+\_\+difficulty (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{\mbox{\hyperlink{model_8h_a43efb0a2e61815a66134dfa5ccea0a83}{Difficulty}}}]{diff }\end{DoxyParamCaption})}
+
+
+
+Applique un niveau de difficulté au modèle. Met à jour les statistiques globales et réinitialise les vies. 
+
+Change la difficulté et met à jour les paramètres associés. \Hypertarget{model_8c_a3de62ef58358d2206a255c93d1d712cb}\label{model_8c_a3de62ef58358d2206a255c93d1d712cb} 
+\index{model.c@{model.c}!model\_set\_volume@{model\_set\_volume}}
+\index{model\_set\_volume@{model\_set\_volume}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_set\_volume()}{model\_set\_volume()}}
+{\footnotesize\ttfamily void model\+\_\+set\+\_\+volume (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{vol }\end{DoxyParamCaption})}
+
+
+
+Mutateur pour le volume global avec sécurisation des bornes. 
+
+Définit le volume global dans le modèle avec bornage de sécurité.
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+{\em vol} & Nouvelle valeur de volume. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_ab0659c3c07907c7734ed709649519485}\label{model_8c_ab0659c3c07907c7734ed709649519485} 
+\index{model.c@{model.c}!model\_set\_waiting\_for\_key@{model\_set\_waiting\_for\_key}}
+\index{model\_set\_waiting\_for\_key@{model\_set\_waiting\_for\_key}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_set\_waiting\_for\_key()}{model\_set\_waiting\_for\_key()}}
+{\footnotesize\ttfamily void model\+\_\+set\+\_\+waiting\+\_\+for\+\_\+key (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{bool}]{waiting }\end{DoxyParamCaption})}
+
+
+
+Définit manuellement l\textquotesingle{}état d\textquotesingle{}attente de touche. Utilisé par le contrôleur une fois la touche capturée pour débloquer le modèle. 
+
+Définit l\textquotesingle{}état d\textquotesingle{}attente d\textquotesingle{}une touche (pour le remapping). \Hypertarget{model_8c_aac6ab0ee1bd19f6652984707b419f271}\label{model_8c_aac6ab0ee1bd19f6652984707b419f271} 
+\index{model.c@{model.c}!model\_spawn\_explosion@{model\_spawn\_explosion}}
+\index{model\_spawn\_explosion@{model\_spawn\_explosion}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_spawn\_explosion()}{model\_spawn\_explosion()}}
+{\footnotesize\ttfamily void model\+\_\+spawn\+\_\+explosion (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y }\end{DoxyParamCaption})}
+
+
+
+Crée une explosion visuelle à une position donnée. Combine un objet explosion (sprite) et des particules (éclats). 
+
+Crée une explosion visuelle à une position donnée. \Hypertarget{model_8c_ace12752ec8bfe10eed548134842664cf}\label{model_8c_ace12752ec8bfe10eed548134842664cf} 
+\index{model.c@{model.c}!model\_spawn\_particles@{model\_spawn\_particles}}
+\index{model\_spawn\_particles@{model\_spawn\_particles}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_spawn\_particles()}{model\_spawn\_particles()}}
+{\footnotesize\ttfamily void model\+\_\+spawn\+\_\+particles (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y,  }\item[{int}]{count,  }\item[{uint8\+\_\+t}]{r,  }\item[{uint8\+\_\+t}]{g,  }\item[{uint8\+\_\+t}]{b }\end{DoxyParamCaption})}
+
+
+
+Génère des particules visuelles. Cherche des slots libres dans le tableau de particules. 
+
+Génère un groupe de particules colorées.
+
+
+\begin{DoxyParams}{Parameters}
+{\em count} & Nombre de particules à émettre. \\
+\hline
+{\em r,g,b} & Couleur RGB. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{model_8c_a3dc27316623d4064d8a168599d71a19a}\label{model_8c_a3dc27316623d4064d8a168599d71a19a} 
+\index{model.c@{model.c}!model\_spawn\_powerup@{model\_spawn\_powerup}}
+\index{model\_spawn\_powerup@{model\_spawn\_powerup}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_spawn\_powerup()}{model\_spawn\_powerup()}}
+{\footnotesize\ttfamily void model\+\_\+spawn\+\_\+powerup (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y }\end{DoxyParamCaption})}
+
+
+
+Tente de faire apparaître un bonus aléatoire. Appelé lorsqu\textquotesingle{}un ennemi meurt. 
+
+Fait apparaître un bonus à la position donnée. \Hypertarget{model_8c_a7a6049b5fbdf58483bc0564fde70d8cc}\label{model_8c_a7a6049b5fbdf58483bc0564fde70d8cc} 
+\index{model.c@{model.c}!model\_spawn\_projectile@{model\_spawn\_projectile}}
+\index{model\_spawn\_projectile@{model\_spawn\_projectile}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_spawn\_projectile()}{model\_spawn\_projectile()}}
+{\footnotesize\ttfamily void model\+\_\+spawn\+\_\+projectile (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y,  }\item[{bool}]{from\+\_\+player,  }\item[{bool}]{from\+\_\+boss }\end{DoxyParamCaption})}
+
+
+
+Crée un projectile générique. 
+
+Crée un projectile.
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em m} & Le modèle. \\
+\hline
+{\em x} & \doxylink{structPosition}{Position} X. \\
+\hline
+{\em y} & \doxylink{structPosition}{Position} Y. \\
+\hline
+{\em from\+\_\+player} & true si tiré par un joueur. \\
+\hline
+{\em from\+\_\+boss} & true si tiré par un boss. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}\Hypertarget{model_8c_a6e328016f442d92fa9a9a7e73a3e9fa6}\label{model_8c_a6e328016f442d92fa9a9a7e73a3e9fa6} 
+\index{model.c@{model.c}!model\_update@{model\_update}}
+\index{model\_update@{model\_update}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_update()}{model\_update()}}
+{\footnotesize\ttfamily void model\+\_\+update (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{uint64\+\_\+t}]{current\+\_\+time }\end{DoxyParamCaption})}
+
+
+
+Boucle principale de mise à jour du modèle (appelée à chaque frame). Gère l\textquotesingle{}intégralité de la logique de jeu \+: physique, collisions, timers, mode aventure, changements d\textquotesingle{}état. 
+
+Met à jour la logique du jeu pour une frame.
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em m} & Pointeur vers le modèle de jeu à mettre à jour. \\
+\hline
+{\em current\+\_\+time} & Timestamp actuel en millisecondes (pour la gestion du temps). \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}

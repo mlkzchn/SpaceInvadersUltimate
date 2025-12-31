@@ -1,0 +1,154 @@
+\doxysection{Adventure\+Boss Struct Reference}
+\hypertarget{structAdventureBoss}{}\label{structAdventureBoss}\index{AdventureBoss@{AdventureBoss}}
+
+
+Données dynamiques d\textquotesingle{}un boss actif. Étend la structure \doxylink{structBoss}{Boss} standard avec des données spécifiques à l\textquotesingle{}aventure.  
+
+
+
+
+{\ttfamily \#include $<$adventure.\+h$>$}
+
+
+
+Collaboration diagram for Adventure\+Boss\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{structAdventureBoss__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structBoss}{Boss}} \mbox{\hyperlink{structAdventureBoss_ac22d75545e93df8be408910c20ddaae4}{base}}
+\item 
+\mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{Boss\+Type}} \mbox{\hyperlink{structAdventureBoss_ae6a7deae8fcaf245082cb4df512d713e}{type}}
+\item 
+int \mbox{\hyperlink{structAdventureBoss_aa1a1db418cb2a39551ada7fbd6f15cc6}{abilities}}
+\item 
+bool \mbox{\hyperlink{structAdventureBoss_a4d466784ea93037dc1cf21c8276fe488}{shield\+\_\+active}}
+\item 
+int \mbox{\hyperlink{structAdventureBoss_afe8bb3f1f01468a218049a68b908721a}{shield\+\_\+health}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structAdventureBoss_a33dc8941eaf227e13259811f060a4f78}{last\+\_\+teleport}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structAdventureBoss_ae23b14b61cd3e8d2277460c36660b7d0}{last\+\_\+summon}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structAdventureBoss_ac681be91913b5b8859fd405ca15cc071}{last\+\_\+laser}}
+\item 
+int \mbox{\hyperlink{structAdventureBoss_a796fd967b6af08217dabf9c87e7671d4}{active\+\_\+minions}}
+\item 
+\mbox{\hyperlink{structPosition}{Position}} \mbox{\hyperlink{structAdventureBoss_a6315dcdfe8b9b1e59f6bb35acc080824}{minion\+\_\+positions}} \mbox{[}10\mbox{]}
+\item 
+bool \mbox{\hyperlink{structAdventureBoss_a6639f50c01d42ebc62359890829b2920}{minion\+\_\+alive}} \mbox{[}10\mbox{]}
+\item 
+int \mbox{\hyperlink{structAdventureBoss_a17499a654b6a5adfd201f9ad85b2ba5b}{minion\+\_\+health}} \mbox{[}10\mbox{]}
+\item 
+int \mbox{\hyperlink{structAdventureBoss_a758b3490e6d8fd643047d28aad7e7124}{timer\+\_\+ability}}
+\item 
+int \mbox{\hyperlink{structAdventureBoss_a1c34a10a61707b5bea2945278e5fc04b}{attack\+\_\+pattern}}
+\item 
+int \mbox{\hyperlink{structAdventureBoss_aaf698856c2cd60f77ff8422cff9accb8}{pattern\+\_\+phase}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Données dynamiques d\textquotesingle{}un boss actif. Étend la structure \doxylink{structBoss}{Boss} standard avec des données spécifiques à l\textquotesingle{}aventure. 
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structAdventureBoss_aa1a1db418cb2a39551ada7fbd6f15cc6}\label{structAdventureBoss_aa1a1db418cb2a39551ada7fbd6f15cc6} 
+\index{AdventureBoss@{AdventureBoss}!abilities@{abilities}}
+\index{abilities@{abilities}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{abilities}{abilities}}
+{\footnotesize\ttfamily int Adventure\+Boss\+::abilities}
+
+Masque de bits des capacités actives. \Hypertarget{structAdventureBoss_a796fd967b6af08217dabf9c87e7671d4}\label{structAdventureBoss_a796fd967b6af08217dabf9c87e7671d4} 
+\index{AdventureBoss@{AdventureBoss}!active\_minions@{active\_minions}}
+\index{active\_minions@{active\_minions}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{active\_minions}{active\_minions}}
+{\footnotesize\ttfamily int Adventure\+Boss\+::active\+\_\+minions}
+
+Nombre de sbires actuellement en vie. \Hypertarget{structAdventureBoss_a1c34a10a61707b5bea2945278e5fc04b}\label{structAdventureBoss_a1c34a10a61707b5bea2945278e5fc04b} 
+\index{AdventureBoss@{AdventureBoss}!attack\_pattern@{attack\_pattern}}
+\index{attack\_pattern@{attack\_pattern}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{attack\_pattern}{attack\_pattern}}
+{\footnotesize\ttfamily int Adventure\+Boss\+::attack\+\_\+pattern}
+
+Index du pattern d\textquotesingle{}attaque en cours. \Hypertarget{structAdventureBoss_ac22d75545e93df8be408910c20ddaae4}\label{structAdventureBoss_ac22d75545e93df8be408910c20ddaae4} 
+\index{AdventureBoss@{AdventureBoss}!base@{base}}
+\index{base@{base}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{base}{base}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structBoss}{Boss}} Adventure\+Boss\+::base}
+
+Structure de base (position, vie) héritée de \doxylink{model_8h}{model.\+h}. \Hypertarget{structAdventureBoss_ac681be91913b5b8859fd405ca15cc071}\label{structAdventureBoss_ac681be91913b5b8859fd405ca15cc071} 
+\index{AdventureBoss@{AdventureBoss}!last\_laser@{last\_laser}}
+\index{last\_laser@{last\_laser}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{last\_laser}{last\_laser}}
+{\footnotesize\ttfamily uint64\+\_\+t Adventure\+Boss\+::last\+\_\+laser}
+
+Timestamp du dernier tir laser. \Hypertarget{structAdventureBoss_ae23b14b61cd3e8d2277460c36660b7d0}\label{structAdventureBoss_ae23b14b61cd3e8d2277460c36660b7d0} 
+\index{AdventureBoss@{AdventureBoss}!last\_summon@{last\_summon}}
+\index{last\_summon@{last\_summon}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{last\_summon}{last\_summon}}
+{\footnotesize\ttfamily uint64\+\_\+t Adventure\+Boss\+::last\+\_\+summon}
+
+Timestamp de la dernière invocation. \Hypertarget{structAdventureBoss_a33dc8941eaf227e13259811f060a4f78}\label{structAdventureBoss_a33dc8941eaf227e13259811f060a4f78} 
+\index{AdventureBoss@{AdventureBoss}!last\_teleport@{last\_teleport}}
+\index{last\_teleport@{last\_teleport}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{last\_teleport}{last\_teleport}}
+{\footnotesize\ttfamily uint64\+\_\+t Adventure\+Boss\+::last\+\_\+teleport}
+
+Timestamp de la dernière téléportation. \Hypertarget{structAdventureBoss_a6639f50c01d42ebc62359890829b2920}\label{structAdventureBoss_a6639f50c01d42ebc62359890829b2920} 
+\index{AdventureBoss@{AdventureBoss}!minion\_alive@{minion\_alive}}
+\index{minion\_alive@{minion\_alive}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{minion\_alive}{minion\_alive}}
+{\footnotesize\ttfamily bool Adventure\+Boss\+::minion\+\_\+alive\mbox{[}10\mbox{]}}
+
+État de vie des sbires. \Hypertarget{structAdventureBoss_a17499a654b6a5adfd201f9ad85b2ba5b}\label{structAdventureBoss_a17499a654b6a5adfd201f9ad85b2ba5b} 
+\index{AdventureBoss@{AdventureBoss}!minion\_health@{minion\_health}}
+\index{minion\_health@{minion\_health}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{minion\_health}{minion\_health}}
+{\footnotesize\ttfamily int Adventure\+Boss\+::minion\+\_\+health\mbox{[}10\mbox{]}}
+
+PV des sbires. \Hypertarget{structAdventureBoss_a6315dcdfe8b9b1e59f6bb35acc080824}\label{structAdventureBoss_a6315dcdfe8b9b1e59f6bb35acc080824} 
+\index{AdventureBoss@{AdventureBoss}!minion\_positions@{minion\_positions}}
+\index{minion\_positions@{minion\_positions}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{minion\_positions}{minion\_positions}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPosition}{Position}} Adventure\+Boss\+::minion\+\_\+positions\mbox{[}10\mbox{]}}
+
+Positions des sbires invoqués. \Hypertarget{structAdventureBoss_aaf698856c2cd60f77ff8422cff9accb8}\label{structAdventureBoss_aaf698856c2cd60f77ff8422cff9accb8} 
+\index{AdventureBoss@{AdventureBoss}!pattern\_phase@{pattern\_phase}}
+\index{pattern\_phase@{pattern\_phase}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{pattern\_phase}{pattern\_phase}}
+{\footnotesize\ttfamily int Adventure\+Boss\+::pattern\+\_\+phase}
+
+Phase dans le pattern actuel. \Hypertarget{structAdventureBoss_a4d466784ea93037dc1cf21c8276fe488}\label{structAdventureBoss_a4d466784ea93037dc1cf21c8276fe488} 
+\index{AdventureBoss@{AdventureBoss}!shield\_active@{shield\_active}}
+\index{shield\_active@{shield\_active}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{shield\_active}{shield\_active}}
+{\footnotesize\ttfamily bool Adventure\+Boss\+::shield\+\_\+active}
+
+true si le bouclier est actif. \Hypertarget{structAdventureBoss_afe8bb3f1f01468a218049a68b908721a}\label{structAdventureBoss_afe8bb3f1f01468a218049a68b908721a} 
+\index{AdventureBoss@{AdventureBoss}!shield\_health@{shield\_health}}
+\index{shield\_health@{shield\_health}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{shield\_health}{shield\_health}}
+{\footnotesize\ttfamily int Adventure\+Boss\+::shield\+\_\+health}
+
+Points de vie du bouclier. \Hypertarget{structAdventureBoss_a758b3490e6d8fd643047d28aad7e7124}\label{structAdventureBoss_a758b3490e6d8fd643047d28aad7e7124} 
+\index{AdventureBoss@{AdventureBoss}!timer\_ability@{timer\_ability}}
+\index{timer\_ability@{timer\_ability}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{timer\_ability}{timer\_ability}}
+{\footnotesize\ttfamily int Adventure\+Boss\+::timer\+\_\+ability}
+
+Timer général pour les compétences cycliques. \Hypertarget{structAdventureBoss_ae6a7deae8fcaf245082cb4df512d713e}\label{structAdventureBoss_ae6a7deae8fcaf245082cb4df512d713e} 
+\index{AdventureBoss@{AdventureBoss}!type@{type}}
+\index{type@{type}!AdventureBoss@{AdventureBoss}}
+\doxysubsubsection{\texorpdfstring{type}{type}}
+{\footnotesize\ttfamily \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{Boss\+Type}} Adventure\+Boss\+::type}
+
+Type du boss actuel. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{adventure_8h}{adventure.\+h}}\end{DoxyCompactItemize}

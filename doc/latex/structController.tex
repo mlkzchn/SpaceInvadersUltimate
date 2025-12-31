@@ -1,0 +1,98 @@
+\doxysection{Controller Struct Reference}
+\hypertarget{structController}{}\label{structController}\index{Controller@{Controller}}
+
+
+Structure interne représentant l\textquotesingle{}état du contrôleur.  
+
+
+
+
+{\ttfamily \#include $<$controller.\+h$>$}
+
+
+
+Collaboration diagram for Controller\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structController__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structController_a5b629327276443cd39ab44a7b5d8e542}{model}}
+\item 
+bool \mbox{\hyperlink{structController_a4635785803aacea1c38cbbe91fc52da3}{running}}
+\item 
+float \mbox{\hyperlink{structController_a8a696ea4e1450100b549a0b9bd86a504}{speed\+\_\+multiplier}}
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structController_a1a295a441eb94a67212948c3694a25b2}{view}}
+\item 
+\mbox{\hyperlink{controller_8h_a467386d41067b285e13551fd3becd60f}{View\+Type}} \mbox{\hyperlink{structController_aeb7284f5fd1add21b7dbaa9441a4bb36}{current\+\_\+view\+\_\+type}}
+\item 
+\mbox{\hyperlink{controller_8h_a3efd5598afded5d936f5f9027d0d801a}{Get\+Key\+Callback}} \mbox{\hyperlink{structController_ae674b794b1364adc68f767e289ff0341}{get\+\_\+pending\+\_\+key\+\_\+fn}}
+\item 
+\mbox{\hyperlink{controller_8h_a405cbc076f8bd1387dadfdab8e4da29a}{Set\+Key\+Callback}} \mbox{\hyperlink{structController_a3c8d89fce7caefdcccf7f58380018e97}{set\+\_\+keybinding\+\_\+fn}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Structure interne représentant l\textquotesingle{}état du contrôleur. 
+
+Structure opaque représentant le contrôleur.
+
+
+\begin{DoxyItemize}
+\item Cette structure encapsule toutes les données nécessaires au fonctionnement du contrôleur, y compris les références vers le modèle, la vue (opaque), et les callbacks pour l\textquotesingle{}interaction inversée.
+\item L\textquotesingle{}implémentation détaillée se trouve dans \doxylink{controller_8c}{controller.\+c} pour encapsuler les données et masquer les détails internes. 
+\end{DoxyItemize}
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structController_aeb7284f5fd1add21b7dbaa9441a4bb36}\label{structController_aeb7284f5fd1add21b7dbaa9441a4bb36} 
+\index{Controller@{Controller}!current\_view\_type@{current\_view\_type}}
+\index{current\_view\_type@{current\_view\_type}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{current\_view\_type}{current\_view\_type}}
+{\footnotesize\ttfamily \mbox{\hyperlink{controller_8h_a467386d41067b285e13551fd3becd60f}{View\+Type}} Controller\+::current\+\_\+view\+\_\+type}
+
+Identifiant du type de vue active (SDL ou NCURSES). \Hypertarget{structController_ae674b794b1364adc68f767e289ff0341}\label{structController_ae674b794b1364adc68f767e289ff0341} 
+\index{Controller@{Controller}!get\_pending\_key\_fn@{get\_pending\_key\_fn}}
+\index{get\_pending\_key\_fn@{get\_pending\_key\_fn}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{get\_pending\_key\_fn}{get\_pending\_key\_fn}}
+{\footnotesize\ttfamily \mbox{\hyperlink{controller_8h_a3efd5598afded5d936f5f9027d0d801a}{Get\+Key\+Callback}} Controller\+::get\+\_\+pending\+\_\+key\+\_\+fn}
+
+Pointeur de fonction pour lire une touche brute depuis la vue. \Hypertarget{structController_a5b629327276443cd39ab44a7b5d8e542}\label{structController_a5b629327276443cd39ab44a7b5d8e542} 
+\index{Controller@{Controller}!model@{model}}
+\index{model@{model}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{model}{model}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGameModel}{Game\+Model}}\texorpdfstring{$\ast$}{*} Controller\+::model}
+
+Pointeur vers le modèle de jeu (Logique métier). \Hypertarget{structController_a4635785803aacea1c38cbbe91fc52da3}\label{structController_a4635785803aacea1c38cbbe91fc52da3} 
+\index{Controller@{Controller}!running@{running}}
+\index{running@{running}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{running}{running}}
+{\footnotesize\ttfamily bool Controller\+::running}
+
+État d\textquotesingle{}exécution de la boucle de jeu (true = continue, false = quit). \Hypertarget{structController_a3c8d89fce7caefdcccf7f58380018e97}\label{structController_a3c8d89fce7caefdcccf7f58380018e97} 
+\index{Controller@{Controller}!set\_keybinding\_fn@{set\_keybinding\_fn}}
+\index{set\_keybinding\_fn@{set\_keybinding\_fn}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{set\_keybinding\_fn}{set\_keybinding\_fn}}
+{\footnotesize\ttfamily \mbox{\hyperlink{controller_8h_a405cbc076f8bd1387dadfdab8e4da29a}{Set\+Key\+Callback}} Controller\+::set\+\_\+keybinding\+\_\+fn}
+
+Pointeur de fonction pour appliquer un remapping de touche dans la vue. \Hypertarget{structController_a8a696ea4e1450100b549a0b9bd86a504}\label{structController_a8a696ea4e1450100b549a0b9bd86a504} 
+\index{Controller@{Controller}!speed\_multiplier@{speed\_multiplier}}
+\index{speed\_multiplier@{speed\_multiplier}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{speed\_multiplier}{speed\_multiplier}}
+{\footnotesize\ttfamily float Controller\+::speed\+\_\+multiplier}
+
+Facteur de vitesse pour normaliser le mouvement (indépendant du framerate/vue). \Hypertarget{structController_a1a295a441eb94a67212948c3694a25b2}\label{structController_a1a295a441eb94a67212948c3694a25b2} 
+\index{Controller@{Controller}!view@{view}}
+\index{view@{view}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{view}{view}}
+{\footnotesize\ttfamily void\texorpdfstring{$\ast$}{*} Controller\+::view}
+
+Pointeur générique (void\texorpdfstring{$\ast$}{*}) vers la Vue active (contexte pour les callbacks). 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/controller/\mbox{\hyperlink{controller_8c}{controller.\+c}}\end{DoxyCompactItemize}

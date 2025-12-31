@@ -1,0 +1,32 @@
+<map id="include/keybindings.h" name="include/keybindings.h">
+<area shape="rect" id="Node000001" title="Gestion de la configuration des touches (persistance et mapping). Définit les structures et fonctions..." alt="" coords="583,5,746,31"/>
+<area shape="rect" id="Node000002" href="$model_8h.html" title="Définition du Modèle (MVC) : Structures de données et logique métier du jeu." alt="" coords="326,79,453,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="608,37,435,81,433,76,606,32"/>
+<area shape="rect" id="Node000008" href="$view__ncurses_8c.html" title="Implémentation de la Vue pour terminaux (Ncurses). Gère l&#39;affichage en caractères ASCII,..." alt="" coords="495,299,674,324"/>
+<area shape="poly" id="edge16_Node000001_Node000008" title=" " alt="" coords="660,45,590,299,585,298,655,43"/>
+<area shape="rect" id="Node000009" href="$view__sdl_8c.html" title="Implémentation de la Vue graphique avec SDL3. Gère le rendu haute définition, les sprites en pixel ar..." alt="" coords="698,299,846,324"/>
+<area shape="poly" id="edge17_Node000001_Node000009" title=" " alt="" coords="676,43,770,297,765,299,671,44"/>
+<area shape="rect" id="Node000013" href="$keybindings_8c.html" title="Implémentation de la gestion des contrôles (Clavier/Manette). Gère la sauvegarde et le chargement des..." alt="" coords="727,79,927,104"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="704,34,801,76,799,81,702,39"/>
+<area shape="rect" id="Node000003" href="$controller_8h.html" title="Définition du Contrôleur (Logique d&#39;interaction)." alt="" coords="46,152,192,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="334,110,163,154,162,149,332,105"/>
+<area shape="rect" id="Node000004" href="$view_8h.html" title="Interface polymorphique pour les Vues (Ncurses / SDL)." alt="" coords="342,225,456,251"/>
+<area shape="poly" id="edge11_Node000002_Node000004" title=" " alt="" coords="467,96,494,104,521,114,545,130,565,151,572,167,570,182,560,195,545,205,503,221,457,231,456,226,501,216,542,200,556,191,565,180,567,168,561,153,542,134,519,119,493,109,466,102"/>
+<area shape="rect" id="Node000007" href="$main_8c.html" title="Point d&#39;entrée du jeu Space Invaders Ultimate. Gère l&#39;initialisation des composants MVC (Modèle,..." alt="" coords="16,299,105,324"/>
+<area shape="poly" id="edge12_Node000002_Node000007" title=" " alt="" coords="313,99,236,104,154,115,82,131,54,142,35,154,17,176,9,197,10,221,17,250,32,276,49,297,45,300,27,279,12,252,4,222,4,196,12,173,32,150,52,137,80,126,153,110,235,99,312,93"/>
+<area shape="rect" id="Node000011" href="$adventure_8c.html" title="Gestion du mode Aventure (Campagne, Niveaux, Boss, Cinématiques). Contient la logique de progression,..." alt="" coords="217,152,384,177"/>
+<area shape="poly" id="edge13_Node000002_Node000011" title=" " alt="" coords="366,115,316,154,313,150,363,110"/>
+<area shape="rect" id="Node000012" href="$model_8c.html" title="Implémentation du Modèle (Logique métier). Contient la physique des déplacements, la détection des co..." alt="" coords="408,152,550,177"/>
+<area shape="poly" id="edge14_Node000002_Node000012" title=" " alt="" coords="416,110,466,150,463,154,413,115"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="178,178,354,223,353,228,176,183"/>
+<area shape="poly" id="edge10_Node000003_Node000007" title=" " alt="" coords="168,180,195,193,218,209,230,229,230,241,225,252,206,267,176,281,106,302,104,297,174,276,203,263,221,249,225,239,225,231,214,213,192,198,166,185"/>
+<area shape="rect" id="Node000010" href="$controller_8c.html" title="Implémentation du Contrôleur (Logique d&#39;interaction)." alt="" coords="28,225,210,251"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="122,191,122,225,116,225,116,191"/>
+<area shape="rect" id="Node000005" href="$view__ncurses_8h.html" title="Constructeur pour l&#39;implémentation Ncurses de la Vue." alt="" coords="130,299,303,324"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="358,258,247,301,245,296,356,253"/>
+<area shape="rect" id="Node000006" href="$view__sdl_8h.html" title="Constructeur pour l&#39;implémentation SDL de la Vue." alt="" coords="328,299,470,324"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="402,264,402,299,396,299,396,264"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="332,256,106,303,105,298,331,251"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="442,253,555,296,553,301,440,258"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="470,250,713,296,712,301,469,255"/>
+</map>

@@ -1,0 +1,16 @@
+<map id="AdventureMode" name="AdventureMode">
+<area shape="rect" id="Node000001" title="État global du mode Aventure. Conteneur principal pour toutes les données du module Aventure." alt="" coords="257,269,382,295"/>
+<area shape="rect" id="Node000002" href="$structAdventureProgress.html" title="État de progression du joueur (sauvegardable). Structure sérialisée pour sauvegarder/charger la parti..." alt="" coords="5,181,151,207"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,212,162,243,210,258,257,269,256,274,208,264,160,248,104,217"/>
+<area shape="rect" id="Node000003" href="$structAdventureLevel.html" title="Configuration statique d&#39;un niveau. Contient toutes les constantes d&#39;équilibrage pour un niveau donné..." alt="" coords="175,181,299,207"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,220,231,233,235,244,248,257,265,267,263,272,245,262,230,247,226,234,226,220"/>
+<area shape="rect" id="Node000004" href="$structAdventureBoss.html" title="Données dynamiques d&#39;un boss actif. Étend la structure Boss standard avec des données spécifiques à l..." alt="" coords="333,181,453,207"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="389,221,376,247,362,261,346,271,343,267,358,257,372,244,385,219"/>
+<area shape="rect" id="Node000005" href="$structBoss.html" title="Représente un Boss." alt="" coords="479,93,533,119"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="482,129,410,183,406,179,478,125"/>
+<area shape="rect" id="Node000006" href="$structPosition.html" title="Représente une position 2D (x, y)." alt="" coords="323,5,398,31"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="356,45,351,80,354,118,368,152,386,179,381,182,364,155,349,119,346,80,351,44"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="393,35,488,91,485,95,391,40"/>
+<area shape="rect" id="Node000007" href="$structWorldTransition.html" title="Gestion de l&#39;animation de transition entre les mondes. Gère l&#39;effet visuel &quot;Warp Speed&quot; ou changement..." alt="" coords="477,181,599,207"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="501,215,423,248,356,272,354,267,421,243,499,210"/>
+</map>

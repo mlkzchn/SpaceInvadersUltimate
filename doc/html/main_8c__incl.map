@@ -1,0 +1,39 @@
+<map id="src/main.c" name="src/main.c">
+<area shape="rect" id="Node000001" title="Point d&#39;entrée du jeu Space Invaders Ultimate. Gère l&#39;initialisation des composants MVC (Modèle,..." alt="" coords="361,5,450,31"/>
+<area shape="rect" id="Node000002" href="$model_8h.html" title="Définition du Modèle (MVC) : Structures de données et logique métier du jeu." alt="" coords="172,225,247,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="397,33,231,216,227,213,393,29"/>
+<area shape="rect" id="Node000003" href="$config_8h.html" title="Fichier de configuration global du jeu. Contient les constantes, les dimensions, les paramètres de ga..." alt="" coords="41,299,114,324"/>
+<area shape="poly" id="edge17_Node000001_Node000003" title=" " alt="" coords="361,26,253,44,189,60,128,81,61,107,37,123,16,153,10,170,8,188,18,225,37,259,59,287,55,290,33,262,13,227,3,189,4,169,11,151,34,120,59,102,126,76,188,55,251,39,360,21"/>
+<area shape="rect" id="Node000007" href="$controller_8h.html" title="Définition du Contrôleur (Logique d&#39;interaction)." alt="" coords="26,152,121,177"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="361,26,268,43,216,59,167,81,126,111,94,143,90,139,122,107,164,76,214,54,267,38,360,21"/>
+<area shape="rect" id="Node000008" href="$view_8h.html" title="Interface polymorphique pour les Vues (Ncurses / SDL)." alt="" coords="177,79,241,104"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="375,33,255,76,253,71,373,28"/>
+<area shape="rect" id="Node000009" href="$utils_8h.html" title="Fonctions utilitaires génériques (temps, système)." alt="" coords="349,152,411,177"/>
+<area shape="poly" id="edge15_Node000001_Node000009" title=" " alt="" coords="406,32,387,139,382,138,401,31"/>
+<area shape="rect" id="Node000010" href="$audio_8h.html" title="Système audio : gestion des bruitages et musiques via SDL_Mixer." alt="" coords="413,225,483,251"/>
+<area shape="poly" id="edge18_Node000001_Node000010" title=" " alt="" coords="410,31,446,211,441,212,405,32"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="468,79,535,104"/>
+<area shape="poly" id="edge20_Node000001_Node000011" title=" " alt="" coords="422,29,476,68,473,72,419,33"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="559,79,630,104"/>
+<area shape="poly" id="edge21_Node000001_Node000012" title=" " alt="" coords="437,28,552,71,550,76,435,33"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="654,79,725,104"/>
+<area shape="poly" id="edge22_Node000001_Node000013" title=" " alt="" coords="451,28,642,75,640,81,450,33"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="749,79,813,104"/>
+<area shape="poly" id="edge23_Node000001_Node000014" title=" " alt="" coords="451,24,576,45,737,76,736,81,575,50,450,29"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="190,253,112,294,110,290,187,248"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="249,372,332,397"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="226,249,247,270,268,297,281,328,289,357,284,359,276,330,263,300,243,274,222,253"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="329,299,399,324"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="235,248,328,290,325,295,233,253"/>
+<area shape="rect" id="Node000006" href="$keybindings_8h.html" title="Gestion de la configuration des touches (persistance et mapping). Définit les structures et fonctions..." alt="" coords="141,299,253,324"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="210,251,204,286,199,285,205,251"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="214,322,266,361,263,366,211,326"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="97,175,177,217,174,221,94,180"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="76,178,79,285,74,285,71,178"/>
+<area shape="poly" id="edge11_Node000008_Node000002" title=" " alt="" coords="212,104,212,212,207,212,207,104"/>
+<area shape="poly" id="edge14_Node000008_Node000003" title=" " alt="" coords="205,106,94,288,89,285,200,103"/>
+<area shape="poly" id="edge13_Node000008_Node000005" title=" " alt="" coords="220,103,350,285,345,288,216,106"/>
+<area shape="poly" id="edge12_Node000008_Node000007" title=" " alt="" coords="189,106,109,148,106,143,186,102"/>
+<area shape="poly" id="edge16_Node000009_Node000005" title=" " alt="" coords="381,178,370,285,364,285,376,177"/>
+<area shape="poly" id="edge19_Node000010_Node000004" title=" " alt="" coords="448,252,437,287,426,308,413,326,380,352,343,369,341,365,377,347,409,322,422,305,432,285,443,250"/>
+</map>

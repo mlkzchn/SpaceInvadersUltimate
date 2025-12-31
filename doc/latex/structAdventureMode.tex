@@ -1,0 +1,106 @@
+\doxysection{Adventure\+Mode Struct Reference}
+\hypertarget{structAdventureMode}{}\label{structAdventureMode}\index{AdventureMode@{AdventureMode}}
+
+
+État global du mode Aventure. Conteneur principal pour toutes les données du module Aventure.  
+
+
+
+
+{\ttfamily \#include $<$adventure.\+h$>$}
+
+
+
+Collaboration diagram for Adventure\+Mode\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structAdventureMode__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{structAdventureMode_a25168657937a7204bd719772a43c3185}{enabled}}
+\item 
+\mbox{\hyperlink{structAdventureProgress}{Adventure\+Progress}} \mbox{\hyperlink{structAdventureMode_a16a0887b12c5f5f75ebf131745c5805e}{progress}}
+\item 
+\mbox{\hyperlink{structAdventureLevel}{Adventure\+Level}} \mbox{\hyperlink{structAdventureMode_a6e1f16aec0db34e977e6e6ed40a06ea6}{current\+\_\+level\+\_\+config}}
+\item 
+\mbox{\hyperlink{structAdventureBoss}{Adventure\+Boss}} \mbox{\hyperlink{structAdventureMode_afb10637b533b65d632c75047b1cc328d}{boss}}
+\item 
+\mbox{\hyperlink{structWorldTransition}{World\+Transition}} \mbox{\hyperlink{structAdventureMode_a2dfe3f8572f7104fc4c67720bddbd3c5}{transition}}
+\item 
+\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}} \mbox{\hyperlink{structAdventureMode_abb58706fb17e23f81fa01ce159cbc3da}{current\+\_\+world}}
+\item 
+float \mbox{\hyperlink{structAdventureMode_a209946fa7842a0f611f5a5dbdbd34e15}{world\+\_\+animation\+\_\+offset}}
+\item 
+int \mbox{\hyperlink{structAdventureMode_a3119d49e0ea1cfd013bbb43a91b8d891}{level\+\_\+transition\+\_\+timer}}
+\item 
+int \mbox{\hyperlink{structAdventureMode_a66e21c31d19655e66320ced7f126bb89}{next\+\_\+level}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+État global du mode Aventure. Conteneur principal pour toutes les données du module Aventure. 
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structAdventureMode_afb10637b533b65d632c75047b1cc328d}\label{structAdventureMode_afb10637b533b65d632c75047b1cc328d} 
+\index{AdventureMode@{AdventureMode}!boss@{boss}}
+\index{boss@{boss}!AdventureMode@{AdventureMode}}
+\doxysubsubsection{\texorpdfstring{boss}{boss}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAdventureBoss}{Adventure\+Boss}} Adventure\+Mode\+::boss}
+
+Données du boss (si niveau boss). \Hypertarget{structAdventureMode_a6e1f16aec0db34e977e6e6ed40a06ea6}\label{structAdventureMode_a6e1f16aec0db34e977e6e6ed40a06ea6} 
+\index{AdventureMode@{AdventureMode}!current\_level\_config@{current\_level\_config}}
+\index{current\_level\_config@{current\_level\_config}!AdventureMode@{AdventureMode}}
+\doxysubsubsection{\texorpdfstring{current\_level\_config}{current\_level\_config}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAdventureLevel}{Adventure\+Level}} Adventure\+Mode\+::current\+\_\+level\+\_\+config}
+
+Configuration du niveau en cours. \Hypertarget{structAdventureMode_abb58706fb17e23f81fa01ce159cbc3da}\label{structAdventureMode_abb58706fb17e23f81fa01ce159cbc3da} 
+\index{AdventureMode@{AdventureMode}!current\_world@{current\_world}}
+\index{current\_world@{current\_world}!AdventureMode@{AdventureMode}}
+\doxysubsubsection{\texorpdfstring{current\_world}{current\_world}}
+{\footnotesize\ttfamily \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}} Adventure\+Mode\+::current\+\_\+world}
+
+Thème du monde actuel. \Hypertarget{structAdventureMode_a25168657937a7204bd719772a43c3185}\label{structAdventureMode_a25168657937a7204bd719772a43c3185} 
+\index{AdventureMode@{AdventureMode}!enabled@{enabled}}
+\index{enabled@{enabled}!AdventureMode@{AdventureMode}}
+\doxysubsubsection{\texorpdfstring{enabled}{enabled}}
+{\footnotesize\ttfamily bool Adventure\+Mode\+::enabled}
+
+true si le jeu est en mode Aventure. \Hypertarget{structAdventureMode_a3119d49e0ea1cfd013bbb43a91b8d891}\label{structAdventureMode_a3119d49e0ea1cfd013bbb43a91b8d891} 
+\index{AdventureMode@{AdventureMode}!level\_transition\_timer@{level\_transition\_timer}}
+\index{level\_transition\_timer@{level\_transition\_timer}!AdventureMode@{AdventureMode}}
+\doxysubsubsection{\texorpdfstring{level\_transition\_timer}{level\_transition\_timer}}
+{\footnotesize\ttfamily int Adventure\+Mode\+::level\+\_\+transition\+\_\+timer}
+
+Timer avant de passer au niveau suivant. \Hypertarget{structAdventureMode_a66e21c31d19655e66320ced7f126bb89}\label{structAdventureMode_a66e21c31d19655e66320ced7f126bb89} 
+\index{AdventureMode@{AdventureMode}!next\_level@{next\_level}}
+\index{next\_level@{next\_level}!AdventureMode@{AdventureMode}}
+\doxysubsubsection{\texorpdfstring{next\_level}{next\_level}}
+{\footnotesize\ttfamily int Adventure\+Mode\+::next\+\_\+level}
+
+Numéro du prochain niveau à charger. \Hypertarget{structAdventureMode_a16a0887b12c5f5f75ebf131745c5805e}\label{structAdventureMode_a16a0887b12c5f5f75ebf131745c5805e} 
+\index{AdventureMode@{AdventureMode}!progress@{progress}}
+\index{progress@{progress}!AdventureMode@{AdventureMode}}
+\doxysubsubsection{\texorpdfstring{progress}{progress}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAdventureProgress}{Adventure\+Progress}} Adventure\+Mode\+::progress}
+
+Données de progression du joueur. \Hypertarget{structAdventureMode_a2dfe3f8572f7104fc4c67720bddbd3c5}\label{structAdventureMode_a2dfe3f8572f7104fc4c67720bddbd3c5} 
+\index{AdventureMode@{AdventureMode}!transition@{transition}}
+\index{transition@{transition}!AdventureMode@{AdventureMode}}
+\doxysubsubsection{\texorpdfstring{transition}{transition}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structWorldTransition}{World\+Transition}} Adventure\+Mode\+::transition}
+
+État de la transition de monde. \Hypertarget{structAdventureMode_a209946fa7842a0f611f5a5dbdbd34e15}\label{structAdventureMode_a209946fa7842a0f611f5a5dbdbd34e15} 
+\index{AdventureMode@{AdventureMode}!world\_animation\_offset@{world\_animation\_offset}}
+\index{world\_animation\_offset@{world\_animation\_offset}!AdventureMode@{AdventureMode}}
+\doxysubsubsection{\texorpdfstring{world\_animation\_offset}{world\_animation\_offset}}
+{\footnotesize\ttfamily float Adventure\+Mode\+::world\+\_\+animation\+\_\+offset}
+
+Décalage pour le scrolling du fond. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{adventure_8h}{adventure.\+h}}\end{DoxyCompactItemize}

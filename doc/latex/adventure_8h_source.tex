@@ -1,0 +1,189 @@
+\doxysection{adventure.\+h}
+\hypertarget{adventure_8h_source}{}\label{adventure_8h_source}\index{include/adventure.h@{include/adventure.h}}
+\mbox{\hyperlink{adventure_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ADVENTURE\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ADVENTURE\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ -\/-\/-\/\ CONSTANTES\ -\/-\/-\/}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ MAX\_ADVENTURE\_LEVELS\ 15\ \ }}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ WORLDS\_COUNT\ 5\ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ LEVELS\_PER\_WORLD\ 3\ \ \ \ \ \ \ }}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ -\/-\/-\/\ DÉCLARATIONS\ ANTICIPÉES\ -\/-\/-\/}}
+\DoxyCodeLine{00020\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structGameModel}{GameModel}}\ \mbox{\hyperlink{structGameModel}{GameModel}};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ -\/-\/-\/\ ENUMS\ -\/-\/-\/}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569a67bcc720866cca856529cd1567c54037}{WORLD\_EARTH}},\ \ \ \ }
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569a88dbe227b7014bebf3561bfa66a8cbef}{WORLD\_MOON}},\ \ \ \ \ }
+\DoxyCodeLine{00031\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569ac8d4c3ec33b44b268a1a36c55d20449e}{WORLD\_ASTEROID}},\ }
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569adc6b88892bcdadd5b2f81c25ad9f376f}{WORLD\_PORTAL}},\ \ \ }
+\DoxyCodeLine{00033\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569a53c58c2d3fbac878f619b32029122f4e}{WORLD\_VOID}}\ \ \ \ \ \ }
+\DoxyCodeLine{00034\ \}\ \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{WorldTheme}};}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96affc25443400e451d4ea6b435440b668a}{BOSS\_COMMANDER}},\ }
+\DoxyCodeLine{00042\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96acecf0fc0d02c7c3781cf107684e16934}{BOSS\_EXTRACTOR}},\ }
+\DoxyCodeLine{00043\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96a03561876aeb029b175f3eb95b8f202e7}{BOSS\_DESTROYER}},\ }
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96a7df678b834c949ee081c46fd6f2ff41d}{BOSS\_GUARDIAN}},\ \ }
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96ab7e84e7d24d5b72d3ddb5d3ef1157b04}{BOSS\_EMPEROR}}\ \ \ \ }
+\DoxyCodeLine{00046\ \}\ \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{BossType}};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00052\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27af2beeb26d8600833bb0dd25e3349f069}{BOSS\_ABILITY\_NONE}}\ =\ 0,\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00054\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27add0e3b0aa9252ebba5a327ddb8caed71}{BOSS\_ABILITY\_RAPID\_FIRE}}\ =\ 1\ <<\ 0,\ }
+\DoxyCodeLine{00055\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a559940731a9a6ecc737644d6e40cc7f0}{BOSS\_ABILITY\_SHIELD}}\ =\ 1\ <<\ 1,\ \ \ \ \ }
+\DoxyCodeLine{00056\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a38679e6243db03c40dd2a7dc5eb1cf3a}{BOSS\_ABILITY\_TELEPORT}}\ =\ 1\ <<\ 2,\ \ \ }
+\DoxyCodeLine{00057\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a7c648b95944e0fe0c3caa3a39dfc3ff8}{BOSS\_ABILITY\_SUMMON}}\ =\ 1\ <<\ 3,\ \ \ \ \ }
+\DoxyCodeLine{00058\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a049e7d6a265c920868d5f9293d7848c4}{BOSS\_ABILITY\_LASER}}\ =\ 1\ <<\ 4,\ \ \ \ \ \ }
+\DoxyCodeLine{00059\ \}\ \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27}{BossAbility}};}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00065\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00066\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524cabe6dbc79de15a909f91b6dc24e705d14}{CINEMATIC\_NONE}},\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00067\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca0191d329a0b3fcd225b082ddb97f931d}{CINEMATIC\_OPENING}},\ \ \ \ \ }
+\DoxyCodeLine{00068\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca356fca4e55ba95bac0cf5f3286a4cde0}{CINEMATIC\_TO\_MOON}},\ \ \ \ \ }
+\DoxyCodeLine{00069\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca9ae211bd68c91293278a7a17da359ebd}{CINEMATIC\_TO\_ASTEROID}},\ }
+\DoxyCodeLine{00070\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca8dbdb8b98598a01b9ff25fb5f8668a24}{CINEMATIC\_TO\_PORTAL}},\ \ \ }
+\DoxyCodeLine{00071\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca285aa342a673c6c481ccdbfdc3cdc1ec}{CINEMATIC\_TO\_VOID}},\ \ \ \ \ }
+\DoxyCodeLine{00072\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524cae96d6819c839fd916df0b351bfde58ca}{CINEMATIC\_VICTORY}}\ \ \ \ \ \ }
+\DoxyCodeLine{00073\ \}\ \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524c}{CinematicType}};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{comment}{//\ -\/-\/-\/\ STRUCTURES\ -\/-\/-\/}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00081\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structAdventureLevel}{AdventureLevel}}\ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureLevel_afd439eef1390e518b907c849900bab28}{level\_number}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00083\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{WorldTheme}}\ \mbox{\hyperlink{structAdventureLevel_a646217a16e89c9d84e8c63c2bb37f689}{world}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structAdventureLevel_a52c36f746d6ef7612cc9a70446e0a1bc}{is\_boss\_level}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00085\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{BossType}}\ \mbox{\hyperlink{structAdventureLevel_a80c45092006532fb257a7f120e822d1a}{boss\_type}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureLevel_a5ba44d2e77ad537295a96ce62ab6019e}{boss\_abilities}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureLevel_a32a2a00661b6bcf166b4f9de60d89003}{enemy\_rows}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureLevel_a190ea149809cec2e27b5e2e42222221e}{enemy\_cols}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structAdventureLevel_a7cf20973cdd21f27c4d7f6b8aabe0ddf}{enemy\_speed\_mult}};\ \ \ \ \ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structAdventureLevel_adeff09c3e98e9fe9db068ec298c94c7e}{enemy\_fire\_rate\_mult}};\ }
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureLevel_a139ec08069e2fa7fce1145ff7b3711e6}{score\_multiplier}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structAdventureLevel_a0ab18372115f4d16d350560a9e3a993a}{powerup\_chance\_mult}};\ \ }
+\DoxyCodeLine{00093\ \}\ \mbox{\hyperlink{structAdventureLevel}{AdventureLevel}};}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00099\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structAdventureProgress}{AdventureProgress}}\ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureProgress_a21cf302fc6455ad70aac5a67dda770e3}{current\_level}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureProgress_a3dd2ae0dbc46bc30d0f3078378e32352}{highest\_level\_reached}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureProgress_a1a817426601d36a2a8403deb83b867a5}{total\_score}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structAdventureProgress_ae6de4e324418275e3f0f149cefb7142f}{level\_completed}}[\mbox{\hyperlink{adventure_8h_ae576bbb2d4e234164e73c1aae117ea20}{MAX\_ADVENTURE\_LEVELS}}];\ }
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureProgress_a8fff5d16e15f9f856eda78b5d1f0cea5}{total\_enemies\_killed}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureProgress_a5955b9d4329974a2bbdc4b255d8b7abf}{total\_bosses\_defeated}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureProgress_a1837868e50669289ab98b0dedc9bda51}{total\_deaths}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureProgress_ac0ed1d48f8ab9f783f1564119d3c94a6}{score}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureProgress_a547c75c77a7a58e18998b5dfdbd30209}{lives}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structAdventureProgress_aa65245fca5de155d93ac2e59eec2667c}{game\_completed}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00110\ \}\ \mbox{\hyperlink{structAdventureProgress}{AdventureProgress}};}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00116\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structWorldTransition}{WorldTransition}}\ \{}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structWorldTransition_a32447cba5fbafb4b861a11f21617df54}{active}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00118\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{WorldTheme}}\ \mbox{\hyperlink{structWorldTransition_a5fa8b23c52d98b11bed6f89d8f665078}{from\_world}};\ }
+\DoxyCodeLine{00119\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{WorldTheme}}\ \mbox{\hyperlink{structWorldTransition_a26b1f2549dc20bfdbca00fc673291c88}{to\_world}};\ \ \ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structWorldTransition_ade9fa9463953374f2203a6045b104b61}{frame}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structWorldTransition_af0d9ed492d66be4d1706392fe9e9f616}{max\_frames}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structWorldTransition_a4321b7ac21b96a8a68303525a1f7fdd0}{progress}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00123\ \}\ \mbox{\hyperlink{structWorldTransition}{WorldTransition}};}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00129\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structAdventureBoss}{AdventureBoss}}\ \{}
+\DoxyCodeLine{00130\ \ \ \ \ \mbox{\hyperlink{structBoss}{Boss}}\ \mbox{\hyperlink{structAdventureBoss_ac22d75545e93df8be408910c20ddaae4}{base}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00131\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{BossType}}\ \mbox{\hyperlink{structAdventureBoss_ae6a7deae8fcaf245082cb4df512d713e}{type}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureBoss_aa1a1db418cb2a39551ada7fbd6f15cc6}{abilities}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structAdventureBoss_a4d466784ea93037dc1cf21c8276fe488}{shield\_active}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureBoss_afe8bb3f1f01468a218049a68b908721a}{shield\_health}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00135\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structAdventureBoss_a33dc8941eaf227e13259811f060a4f78}{last\_teleport}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00136\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structAdventureBoss_ae23b14b61cd3e8d2277460c36660b7d0}{last\_summon}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00137\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structAdventureBoss_ac681be91913b5b8859fd405ca15cc071}{last\_laser}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureBoss_a796fd967b6af08217dabf9c87e7671d4}{active\_minions}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00139\ \ \ \ \ \mbox{\hyperlink{structPosition}{Position}}\ \mbox{\hyperlink{structAdventureBoss_a6315dcdfe8b9b1e59f6bb35acc080824}{minion\_positions}}[10];}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structAdventureBoss_a6639f50c01d42ebc62359890829b2920}{minion\_alive}}[10];\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureBoss_a17499a654b6a5adfd201f9ad85b2ba5b}{minion\_health}}[10];\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureBoss_a758b3490e6d8fd643047d28aad7e7124}{timer\_ability}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureBoss_a1c34a10a61707b5bea2945278e5fc04b}{attack\_pattern}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureBoss_aaf698856c2cd60f77ff8422cff9accb8}{pattern\_phase}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00145\ \}\ \mbox{\hyperlink{structAdventureBoss}{AdventureBoss}};}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00151\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structAdventureMode}{AdventureMode}}\ \{}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structAdventureMode_a25168657937a7204bd719772a43c3185}{enabled}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00153\ \ \ \ \ \mbox{\hyperlink{structAdventureProgress}{AdventureProgress}}\ \mbox{\hyperlink{structAdventureMode_a16a0887b12c5f5f75ebf131745c5805e}{progress}};\ \ \ \ \ \ }
+\DoxyCodeLine{00154\ \ \ \ \ \mbox{\hyperlink{structAdventureLevel}{AdventureLevel}}\ \mbox{\hyperlink{structAdventureMode_a6e1f16aec0db34e977e6e6ed40a06ea6}{current\_level\_config}};\ }
+\DoxyCodeLine{00155\ \ \ \ \ \mbox{\hyperlink{structAdventureBoss}{AdventureBoss}}\ \mbox{\hyperlink{structAdventureMode_afb10637b533b65d632c75047b1cc328d}{boss}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00156\ \ \ \ \ \mbox{\hyperlink{structWorldTransition}{WorldTransition}}\ \mbox{\hyperlink{structAdventureMode_a2dfe3f8572f7104fc4c67720bddbd3c5}{transition}};\ \ \ \ \ \ }
+\DoxyCodeLine{00157\ \ \ \ \ \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{WorldTheme}}\ \mbox{\hyperlink{structAdventureMode_abb58706fb17e23f81fa01ce159cbc3da}{current\_world}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structAdventureMode_a209946fa7842a0f611f5a5dbdbd34e15}{world\_animation\_offset}};\ \ \ \ }
+\DoxyCodeLine{00159\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureMode_a3119d49e0ea1cfd013bbb43a91b8d891}{level\_transition\_timer}};\ \ \ \ \ \ }
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structAdventureMode_a66e21c31d19655e66320ced7f126bb89}{next\_level}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00161\ \}\ \mbox{\hyperlink{structAdventureMode}{AdventureMode}};}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00167\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structSpaceCinematic}{SpaceCinematic}}\{}
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structSpaceCinematic_af8ab1e8c6250ab7adfc0f8321272c4de}{active}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00169\ \ \ \ \ \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524c}{CinematicType}}\ \mbox{\hyperlink{structSpaceCinematic_aa8f28fb3af1ab3e970170cba5cdea6f1}{type}};\ \ \ \ \ }
+\DoxyCodeLine{00170\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structSpaceCinematic_ae3bac1a61806136b8766b310b52666d0}{frame}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structSpaceCinematic_a9dc1d230e0562e1638458042cbed07bf}{max\_frames}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structSpaceCinematic_a2afdde90595bbbaa6f5ec8724073f7ee}{progress}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structSpaceCinematic_aaecf0dcdf433855b0b7e0fd2856c1c4f}{camera\_zoom}};\ \ \ \ \ \ }
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structSpaceCinematic_ac59da4238e58d90563f45a442e23fdf0}{camera\_rotation}};\ \ }
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structSpaceCinematic_a17e4040101dd3fc8a2ce072f624eae95}{camera\_x}},\ \mbox{\hyperlink{structSpaceCinematic_a07501f04eb6b0c89bd36227d681d2996}{camera\_y}};\ }
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structSpaceCinematic_ac64f8a49de6d45218cc9d65386660368}{planet\_x}},\ \mbox{\hyperlink{structSpaceCinematic_a4eca4280a263a3bd2c535b7f59ae67f8}{planet\_y}};\ }
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structSpaceCinematic_abc650dfebc995686222b0c3a7db26dd7}{planet\_rotation}};\ \ }
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structSpaceCinematic_a30b6eca9a9c3612da301d4f33855f8fe}{planet\_scale}};\ \ \ \ \ }
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structSpaceCinematic_aeb0ba25b333afa8d6ab1cefade651ca6}{particle\_density}};\ }
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structSpaceCinematic_a19f96d0e0142b4387fd0c4e7aa9f3ed8}{warp\_effect}};\ \ \ \ \ \ }
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structSpaceCinematic_abeb970372db7d09d5e74e6d4d223f447}{title}}[64];\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00182\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structSpaceCinematic_aef89c6a96b039d0bda56845e71fcfa06}{subtitle}}[128];\ \ \ \ \ }
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structSpaceCinematic_a690dba07da603c38bf48c0ad263a474c}{text\_alpha}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00184\ \}\ \mbox{\hyperlink{structSpaceCinematic}{SpaceCinematic}};}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \textcolor{comment}{//\ -\/-\/-\/\ FONCTIONS\ -\/-\/-\/}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00193\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_ab32fbd4e0400ad931a80daf92c2c9ac7}{adventure\_init}}(\mbox{\hyperlink{structAdventureMode}{AdventureMode}}\ *adv);}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00199\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_ad9ffb6e46d0808fece8cd441a0629cef}{adventure\_load\_progress}}(\mbox{\hyperlink{structAdventureProgress}{AdventureProgress}}\ *progress);}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00206\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_aacb4c3a58e608bb9e4592ef6aeef5454}{adventure\_save\_progress}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structAdventureProgress}{AdventureProgress}}\ *progress);}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00213\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structAdventureLevel}{AdventureLevel}}*\ \mbox{\hyperlink{adventure_8h_a535aa63a0b029ec376391a52db644654}{adventure\_get\_level\_config}}(\textcolor{keywordtype}{int}\ level);}
+\DoxyCodeLine{00214\ }
+\DoxyCodeLine{00220\ \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{WorldTheme}}\ \mbox{\hyperlink{adventure_8h_a2956afed66844992ec3948fb6beaa820}{adventure\_get\_world\_for\_level}}(\textcolor{keywordtype}{int}\ level);}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00227\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{adventure_8h_a40ed41e4af3e15305b64505916827192}{adventure\_is\_boss\_level}}(\textcolor{keywordtype}{int}\ level);}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00235\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_af1afa602cd01ae8523e1be089ae99228}{adventure\_start\_level}}(\mbox{\hyperlink{structGameModel}{GameModel}}\ *model,\ \textcolor{keywordtype}{int}\ level);}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00242\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_abdcabe0ee24951109a2e05f6c02a55eb}{adventure\_complete\_level}}(\mbox{\hyperlink{structGameModel}{GameModel}}\ *model);}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00250\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_a824c14badd3175b4b5f3a935662cf4af}{adventure\_boss\_init}}(\mbox{\hyperlink{structAdventureBoss}{AdventureBoss}}\ *boss,\ \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{BossType}}\ type,\ \textcolor{keywordtype}{int}\ level);}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00258\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_a9d8a2017cb8a4060f4d93762f1fa7f89}{adventure\_boss\_update}}(\mbox{\hyperlink{structGameModel}{GameModel}}\ *model,\ uint64\_t\ current\_time);}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00265\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_a864a9118015c78fb5f381f64d11eb43a}{adventure\_boss\_take\_damage}}(\mbox{\hyperlink{structGameModel}{GameModel}}\ *model,\ \textcolor{keywordtype}{int}\ damage);}
+\DoxyCodeLine{00266\ }
+\DoxyCodeLine{00272\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_a17549a226c83153a538745369593d06f}{adventure\_start\_transition}}(\mbox{\hyperlink{structGameModel}{GameModel}}\ *model,\ \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{WorldTheme}}\ to\_world);}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00279\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_adb1b2d93384960e231feeabcda070bf4}{adventure\_update\_transition}}(\mbox{\hyperlink{structGameModel}{GameModel}}\ *model);}
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00286\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{adventure_8h_ae9a7a61c4a33ae9f4dde7a788864ebb6}{adventure\_is\_transitioning}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structGameModel}{GameModel}}\ *model);}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00294\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_ae2d9bcc0afa3364a748323bb1f2a98a3}{adventure\_update}}(\mbox{\hyperlink{structGameModel}{GameModel}}\ *model,\ uint64\_t\ current\_time);}
+\DoxyCodeLine{00295\ }
+\DoxyCodeLine{00304\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_a8b5e38b0275c5091e99b4814b528944d}{adventure\_get\_world\_colors}}(\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{WorldTheme}}\ world,\ \textcolor{keywordtype}{int}\ *r,\ \textcolor{keywordtype}{int}\ *g,\ \textcolor{keywordtype}{int}\ *b);}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00311\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{adventure_8h_a5e4440375eebc1caeb9293253302d76c}{adventure\_get\_world\_name}}(\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{WorldTheme}}\ world);}
+\DoxyCodeLine{00312\ }
+\DoxyCodeLine{00318\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{adventure_8h_a32e06db393506e69eda3fd80532e404f}{adventure\_get\_boss\_name}}(\mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{BossType}}\ type);}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00324\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{adventure_8h_a56604dfbadcc05bc90f8149ed6c919a2}{adventure\_trigger\_opening\_cinematic}}(\mbox{\hyperlink{structGameModel}{GameModel}}\ *model);}
+\DoxyCodeLine{00325\ }
+\DoxyCodeLine{00331\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{adventure_8h_a63790bdeec3453fccd3e878f0d1e6d89}{adventure\_is\_cinematic\_active}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00332\ }
+\DoxyCodeLine{00338\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{adventure_8h_a80240fd33034f2fe6fc2aed069933979}{adventure\_get\_cinematic\_data}}(\mbox{\hyperlink{structSpaceCinematic}{SpaceCinematic}}\ *out);}
+\DoxyCodeLine{00339\ }
+\DoxyCodeLine{00340\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ ADVENTURE\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,32 @@
+<map id="src/model/adventure.c" name="src/model/adventure.c">
+<area shape="rect" id="Node000001" title="Gestion du mode Aventure (Campagne, Niveaux, Boss, Cinématiques). Contient la logique de progression,..." alt="" coords="241,5,408,31"/>
+<area shape="rect" id="Node000002" href="$model_8h.html" title="Définition du Modèle (MVC) : Structures de données et logique métier du jeu." alt="" coords="610,79,685,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="379,28,597,76,596,81,377,33"/>
+<area shape="rect" id="Node000007" href="$audio_8h.html" title="Système audio : gestion des bruitages et musiques via SDL_Mixer." alt="" coords="100,152,171,177"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="241,26,175,32,107,43,50,59,29,69,15,80,9,91,9,101,15,110,24,119,54,135,88,148,86,153,52,140,21,124,10,114,4,102,4,90,11,77,26,64,48,54,106,38,174,27,241,21"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="149,79,220,104"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="303,33,221,75,218,70,301,28"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="245,79,311,104"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="319,32,295,69,291,66,315,30"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="336,79,407,104"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="335,30,358,66,354,69,330,32"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="431,79,499,104"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="348,28,431,70,429,75,346,33"/>
+<area shape="rect" id="Node000012" href="$utils_8h.html" title="Fonctions utilitaires génériques (temps, système)." alt="" coords="523,79,585,104"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="362,28,510,74,508,79,361,33"/>
+<area shape="rect" id="Node000013" href="$adventure_8h.html" title="Gestion du mode Aventure, de la progression, des niveaux et des boss. Ce module gère la logique spéci..." alt="" coords="25,79,125,104"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="285,33,130,77,128,72,284,28"/>
+<area shape="rect" id="Node000003" href="$config_8h.html" title="Fichier de configuration global du jeu. Contient les constantes, les dimensions, les paramètres de ga..." alt="" coords="489,152,563,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="629,106,559,147,556,143,626,102"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="413,225,495,251"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="642,106,615,141,577,179,539,204,500,222,497,218,536,199,574,175,611,138,638,103"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="395,152,465,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="613,107,479,150,477,145,612,101"/>
+<area shape="rect" id="Node000006" href="$keybindings_8h.html" title="Gestion de la configuration des touches (persistance et mapping). Définit les structures et fonctions..." alt="" coords="638,152,750,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="657,103,681,139,677,142,653,106"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="656,180,507,224,505,219,655,175"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="172,171,399,222,398,227,171,177"/>
+<area shape="poly" id="edge14_Node000012_Node000005" title=" " alt="" coords="535,106,463,147,461,143,533,102"/>
+<area shape="poly" id="edge16_Node000013_Node000004" title=" " alt="" coords="107,102,412,218,410,223,105,107"/>
+<area shape="poly" id="edge17_Node000013_Node000005" title=" " alt="" coords="126,100,381,151,380,156,125,105"/>
+</map>

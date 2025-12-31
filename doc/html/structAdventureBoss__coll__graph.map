@@ -1,0 +1,8 @@
+<map id="AdventureBoss" name="AdventureBoss">
+<area shape="rect" id="Node000001" title="Données dynamiques d&#39;un boss actif. Étend la structure Boss standard avec des données spécifiques à l..." alt="" coords="13,181,133,207"/>
+<area shape="rect" id="Node000002" href="$structBoss.html" title="Représente un Boss." alt="" coords="161,93,215,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,129,91,183,87,179,160,125"/>
+<area shape="rect" id="Node000003" href="$structPosition.html" title="Représente une position 2D (x, y)." alt="" coords="5,5,80,31"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="38,45,33,80,36,118,50,152,67,179,62,182,45,155,31,119,28,80,33,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,35,170,91,167,95,73,40"/>
+</map>

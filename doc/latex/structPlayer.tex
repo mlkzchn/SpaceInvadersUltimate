@@ -1,0 +1,130 @@
+\doxysection{Player Struct Reference}
+\hypertarget{structPlayer}{}\label{structPlayer}\index{Player@{Player}}
+
+
+Structure complète d\textquotesingle{}un joueur.  
+
+
+
+
+{\ttfamily \#include $<$model.\+h$>$}
+
+
+
+Collaboration diagram for Player\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=136pt]{structPlayer__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPosition}{Position}} \mbox{\hyperlink{structPlayer_a98003c68a7d91ade8af724a0c49dd02f}{pos}}
+\item 
+int \mbox{\hyperlink{structPlayer_ab3300fa23175647f3ff50311dd2a7e04}{lives}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structPlayer_a1ac3acf0c82c1f7a28f35fb1a7045ee1}{last\+\_\+shot\+\_\+time}}
+\item 
+bool \mbox{\hyperlink{structPlayer_a0990dd312364cf7cac9f97bfb0ad40c4}{has\+\_\+rapid\+\_\+fire}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structPlayer_af9eaf31304600b988d98fc0d4834bb37}{rapid\+\_\+fire\+\_\+end}}
+\item 
+bool \mbox{\hyperlink{structPlayer_ac7c948e21ba744cc973879f8ca679f10}{has\+\_\+shield}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structPlayer_a0fdf2f71f3a2041050e6179eefe00b7d}{shield\+\_\+end}}
+\item 
+bool \mbox{\hyperlink{structPlayer_ad15efc7bf33ef7ced713e7cee25cc3fb}{has\+\_\+multi\+\_\+shot}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structPlayer_a8c78bbce46e722b68943071ccc44261e}{multi\+\_\+shot\+\_\+end}}
+\item 
+bool \mbox{\hyperlink{structPlayer_aa59c1409117fb34ca409254c88a484ff}{has\+\_\+speed\+\_\+boost}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structPlayer_a55168369126e91827ce661073091633e}{speed\+\_\+boost\+\_\+end}}
+\item 
+\mbox{\hyperlink{config_8h_a132f797212c3cb97adedc86763d9c9e8}{Player\+Skin}} \mbox{\hyperlink{structPlayer_a5cbb9796651e832c2844cf59cf0a6823}{skin}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Structure complète d\textquotesingle{}un joueur. 
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structPlayer_ad15efc7bf33ef7ced713e7cee25cc3fb}\label{structPlayer_ad15efc7bf33ef7ced713e7cee25cc3fb} 
+\index{Player@{Player}!has\_multi\_shot@{has\_multi\_shot}}
+\index{has\_multi\_shot@{has\_multi\_shot}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{has\_multi\_shot}{has\_multi\_shot}}
+{\footnotesize\ttfamily bool Player\+::has\+\_\+multi\+\_\+shot}
+
+\Hypertarget{structPlayer_a0990dd312364cf7cac9f97bfb0ad40c4}\label{structPlayer_a0990dd312364cf7cac9f97bfb0ad40c4} 
+\index{Player@{Player}!has\_rapid\_fire@{has\_rapid\_fire}}
+\index{has\_rapid\_fire@{has\_rapid\_fire}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{has\_rapid\_fire}{has\_rapid\_fire}}
+{\footnotesize\ttfamily bool Player\+::has\+\_\+rapid\+\_\+fire}
+
+\Hypertarget{structPlayer_ac7c948e21ba744cc973879f8ca679f10}\label{structPlayer_ac7c948e21ba744cc973879f8ca679f10} 
+\index{Player@{Player}!has\_shield@{has\_shield}}
+\index{has\_shield@{has\_shield}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{has\_shield}{has\_shield}}
+{\footnotesize\ttfamily bool Player\+::has\+\_\+shield}
+
+\Hypertarget{structPlayer_aa59c1409117fb34ca409254c88a484ff}\label{structPlayer_aa59c1409117fb34ca409254c88a484ff} 
+\index{Player@{Player}!has\_speed\_boost@{has\_speed\_boost}}
+\index{has\_speed\_boost@{has\_speed\_boost}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{has\_speed\_boost}{has\_speed\_boost}}
+{\footnotesize\ttfamily bool Player\+::has\+\_\+speed\+\_\+boost}
+
+\Hypertarget{structPlayer_a1ac3acf0c82c1f7a28f35fb1a7045ee1}\label{structPlayer_a1ac3acf0c82c1f7a28f35fb1a7045ee1} 
+\index{Player@{Player}!last\_shot\_time@{last\_shot\_time}}
+\index{last\_shot\_time@{last\_shot\_time}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{last\_shot\_time}{last\_shot\_time}}
+{\footnotesize\ttfamily uint64\+\_\+t Player\+::last\+\_\+shot\+\_\+time}
+
+Timestamp du dernier tir (cooldown) \Hypertarget{structPlayer_ab3300fa23175647f3ff50311dd2a7e04}\label{structPlayer_ab3300fa23175647f3ff50311dd2a7e04} 
+\index{Player@{Player}!lives@{lives}}
+\index{lives@{lives}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{lives}{lives}}
+{\footnotesize\ttfamily int Player\+::lives}
+
+Vies restantes \Hypertarget{structPlayer_a8c78bbce46e722b68943071ccc44261e}\label{structPlayer_a8c78bbce46e722b68943071ccc44261e} 
+\index{Player@{Player}!multi\_shot\_end@{multi\_shot\_end}}
+\index{multi\_shot\_end@{multi\_shot\_end}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{multi\_shot\_end}{multi\_shot\_end}}
+{\footnotesize\ttfamily uint64\+\_\+t Player\+::multi\+\_\+shot\+\_\+end}
+
+\Hypertarget{structPlayer_a98003c68a7d91ade8af724a0c49dd02f}\label{structPlayer_a98003c68a7d91ade8af724a0c49dd02f} 
+\index{Player@{Player}!pos@{pos}}
+\index{pos@{pos}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{pos}{pos}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPosition}{Position}} Player\+::pos}
+
+\Hypertarget{structPlayer_af9eaf31304600b988d98fc0d4834bb37}\label{structPlayer_af9eaf31304600b988d98fc0d4834bb37} 
+\index{Player@{Player}!rapid\_fire\_end@{rapid\_fire\_end}}
+\index{rapid\_fire\_end@{rapid\_fire\_end}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{rapid\_fire\_end}{rapid\_fire\_end}}
+{\footnotesize\ttfamily uint64\+\_\+t Player\+::rapid\+\_\+fire\+\_\+end}
+
+\Hypertarget{structPlayer_a0fdf2f71f3a2041050e6179eefe00b7d}\label{structPlayer_a0fdf2f71f3a2041050e6179eefe00b7d} 
+\index{Player@{Player}!shield\_end@{shield\_end}}
+\index{shield\_end@{shield\_end}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{shield\_end}{shield\_end}}
+{\footnotesize\ttfamily uint64\+\_\+t Player\+::shield\+\_\+end}
+
+\Hypertarget{structPlayer_a5cbb9796651e832c2844cf59cf0a6823}\label{structPlayer_a5cbb9796651e832c2844cf59cf0a6823} 
+\index{Player@{Player}!skin@{skin}}
+\index{skin@{skin}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{skin}{skin}}
+{\footnotesize\ttfamily \mbox{\hyperlink{config_8h_a132f797212c3cb97adedc86763d9c9e8}{Player\+Skin}} Player\+::skin}
+
+Apparence visuelle sélectionnée \Hypertarget{structPlayer_a55168369126e91827ce661073091633e}\label{structPlayer_a55168369126e91827ce661073091633e} 
+\index{Player@{Player}!speed\_boost\_end@{speed\_boost\_end}}
+\index{speed\_boost\_end@{speed\_boost\_end}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{speed\_boost\_end}{speed\_boost\_end}}
+{\footnotesize\ttfamily uint64\+\_\+t Player\+::speed\+\_\+boost\+\_\+end}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{model_8h}{model.\+h}}\end{DoxyCompactItemize}

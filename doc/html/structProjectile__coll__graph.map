@@ -1,0 +1,5 @@
+<map id="Projectile" name="Projectile">
+<area shape="rect" id="Node000001" title="Représente un projectile (Laser)." alt="" coords="5,93,88,119"/>
+<area shape="rect" id="Node000002" href="$structPosition.html" title="Représente une position 2D (x, y)." alt="" coords="9,5,84,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="49,45,49,93,44,93,44,45"/>
+</map>

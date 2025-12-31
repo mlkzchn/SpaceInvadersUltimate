@@ -1,0 +1,105 @@
+\doxysection{Adventure\+Progress Struct Reference}
+\hypertarget{structAdventureProgress}{}\label{structAdventureProgress}\index{AdventureProgress@{AdventureProgress}}
+
+
+État de progression du joueur (sauvegardable). Structure sérialisée pour sauvegarder/charger la partie.  
+
+
+
+
+{\ttfamily \#include $<$adventure.\+h$>$}
+
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{structAdventureProgress_a21cf302fc6455ad70aac5a67dda770e3}{current\+\_\+level}}
+\item 
+int \mbox{\hyperlink{structAdventureProgress_a3dd2ae0dbc46bc30d0f3078378e32352}{highest\+\_\+level\+\_\+reached}}
+\item 
+int \mbox{\hyperlink{structAdventureProgress_a1a817426601d36a2a8403deb83b867a5}{total\+\_\+score}}
+\item 
+bool \mbox{\hyperlink{structAdventureProgress_ae6de4e324418275e3f0f149cefb7142f}{level\+\_\+completed}} \mbox{[}\mbox{\hyperlink{adventure_8h_ae576bbb2d4e234164e73c1aae117ea20}{MAX\+\_\+\+ADVENTURE\+\_\+\+LEVELS}}\mbox{]}
+\item 
+int \mbox{\hyperlink{structAdventureProgress_a8fff5d16e15f9f856eda78b5d1f0cea5}{total\+\_\+enemies\+\_\+killed}}
+\item 
+int \mbox{\hyperlink{structAdventureProgress_a5955b9d4329974a2bbdc4b255d8b7abf}{total\+\_\+bosses\+\_\+defeated}}
+\item 
+int \mbox{\hyperlink{structAdventureProgress_a1837868e50669289ab98b0dedc9bda51}{total\+\_\+deaths}}
+\item 
+int \mbox{\hyperlink{structAdventureProgress_ac0ed1d48f8ab9f783f1564119d3c94a6}{score}}
+\item 
+int \mbox{\hyperlink{structAdventureProgress_a547c75c77a7a58e18998b5dfdbd30209}{lives}}
+\item 
+bool \mbox{\hyperlink{structAdventureProgress_aa65245fca5de155d93ac2e59eec2667c}{game\+\_\+completed}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+État de progression du joueur (sauvegardable). Structure sérialisée pour sauvegarder/charger la partie. 
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structAdventureProgress_a21cf302fc6455ad70aac5a67dda770e3}\label{structAdventureProgress_a21cf302fc6455ad70aac5a67dda770e3} 
+\index{AdventureProgress@{AdventureProgress}!current\_level@{current\_level}}
+\index{current\_level@{current\_level}!AdventureProgress@{AdventureProgress}}
+\doxysubsubsection{\texorpdfstring{current\_level}{current\_level}}
+{\footnotesize\ttfamily int Adventure\+Progress\+::current\+\_\+level}
+
+Niveau actuel (bloqué à MAX\+\_\+\+ADVENTURE\+\_\+\+LEVELS). \Hypertarget{structAdventureProgress_aa65245fca5de155d93ac2e59eec2667c}\label{structAdventureProgress_aa65245fca5de155d93ac2e59eec2667c} 
+\index{AdventureProgress@{AdventureProgress}!game\_completed@{game\_completed}}
+\index{game\_completed@{game\_completed}!AdventureProgress@{AdventureProgress}}
+\doxysubsubsection{\texorpdfstring{game\_completed}{game\_completed}}
+{\footnotesize\ttfamily bool Adventure\+Progress\+::game\+\_\+completed}
+
+true si le jeu a été fini une fois. \Hypertarget{structAdventureProgress_a3dd2ae0dbc46bc30d0f3078378e32352}\label{structAdventureProgress_a3dd2ae0dbc46bc30d0f3078378e32352} 
+\index{AdventureProgress@{AdventureProgress}!highest\_level\_reached@{highest\_level\_reached}}
+\index{highest\_level\_reached@{highest\_level\_reached}!AdventureProgress@{AdventureProgress}}
+\doxysubsubsection{\texorpdfstring{highest\_level\_reached}{highest\_level\_reached}}
+{\footnotesize\ttfamily int Adventure\+Progress\+::highest\+\_\+level\+\_\+reached}
+
+Niveau max atteint dans cette sauvegarde. \Hypertarget{structAdventureProgress_ae6de4e324418275e3f0f149cefb7142f}\label{structAdventureProgress_ae6de4e324418275e3f0f149cefb7142f} 
+\index{AdventureProgress@{AdventureProgress}!level\_completed@{level\_completed}}
+\index{level\_completed@{level\_completed}!AdventureProgress@{AdventureProgress}}
+\doxysubsubsection{\texorpdfstring{level\_completed}{level\_completed}}
+{\footnotesize\ttfamily bool Adventure\+Progress\+::level\+\_\+completed\mbox{[}\mbox{\hyperlink{adventure_8h_ae576bbb2d4e234164e73c1aae117ea20}{MAX\+\_\+\+ADVENTURE\+\_\+\+LEVELS}}\mbox{]}}
+
+Tableau des niveaux terminés. \Hypertarget{structAdventureProgress_a547c75c77a7a58e18998b5dfdbd30209}\label{structAdventureProgress_a547c75c77a7a58e18998b5dfdbd30209} 
+\index{AdventureProgress@{AdventureProgress}!lives@{lives}}
+\index{lives@{lives}!AdventureProgress@{AdventureProgress}}
+\doxysubsubsection{\texorpdfstring{lives}{lives}}
+{\footnotesize\ttfamily int Adventure\+Progress\+::lives}
+
+Vies restantes. \Hypertarget{structAdventureProgress_ac0ed1d48f8ab9f783f1564119d3c94a6}\label{structAdventureProgress_ac0ed1d48f8ab9f783f1564119d3c94a6} 
+\index{AdventureProgress@{AdventureProgress}!score@{score}}
+\index{score@{score}!AdventureProgress@{AdventureProgress}}
+\doxysubsubsection{\texorpdfstring{score}{score}}
+{\footnotesize\ttfamily int Adventure\+Progress\+::score}
+
+Score de la session courante. \Hypertarget{structAdventureProgress_a5955b9d4329974a2bbdc4b255d8b7abf}\label{structAdventureProgress_a5955b9d4329974a2bbdc4b255d8b7abf} 
+\index{AdventureProgress@{AdventureProgress}!total\_bosses\_defeated@{total\_bosses\_defeated}}
+\index{total\_bosses\_defeated@{total\_bosses\_defeated}!AdventureProgress@{AdventureProgress}}
+\doxysubsubsection{\texorpdfstring{total\_bosses\_defeated}{total\_bosses\_defeated}}
+{\footnotesize\ttfamily int Adventure\+Progress\+::total\+\_\+bosses\+\_\+defeated}
+
+Statistique \+: total boss vaincus. \Hypertarget{structAdventureProgress_a1837868e50669289ab98b0dedc9bda51}\label{structAdventureProgress_a1837868e50669289ab98b0dedc9bda51} 
+\index{AdventureProgress@{AdventureProgress}!total\_deaths@{total\_deaths}}
+\index{total\_deaths@{total\_deaths}!AdventureProgress@{AdventureProgress}}
+\doxysubsubsection{\texorpdfstring{total\_deaths}{total\_deaths}}
+{\footnotesize\ttfamily int Adventure\+Progress\+::total\+\_\+deaths}
+
+Statistique \+: nombre de morts. \Hypertarget{structAdventureProgress_a8fff5d16e15f9f856eda78b5d1f0cea5}\label{structAdventureProgress_a8fff5d16e15f9f856eda78b5d1f0cea5} 
+\index{AdventureProgress@{AdventureProgress}!total\_enemies\_killed@{total\_enemies\_killed}}
+\index{total\_enemies\_killed@{total\_enemies\_killed}!AdventureProgress@{AdventureProgress}}
+\doxysubsubsection{\texorpdfstring{total\_enemies\_killed}{total\_enemies\_killed}}
+{\footnotesize\ttfamily int Adventure\+Progress\+::total\+\_\+enemies\+\_\+killed}
+
+Statistique \+: total ennemis tués. \Hypertarget{structAdventureProgress_a1a817426601d36a2a8403deb83b867a5}\label{structAdventureProgress_a1a817426601d36a2a8403deb83b867a5} 
+\index{AdventureProgress@{AdventureProgress}!total\_score@{total\_score}}
+\index{total\_score@{total\_score}!AdventureProgress@{AdventureProgress}}
+\doxysubsubsection{\texorpdfstring{total\_score}{total\_score}}
+{\footnotesize\ttfamily int Adventure\+Progress\+::total\+\_\+score}
+
+Score cumulé sur l\textquotesingle{}aventure. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{adventure_8h}{adventure.\+h}}\end{DoxyCompactItemize}

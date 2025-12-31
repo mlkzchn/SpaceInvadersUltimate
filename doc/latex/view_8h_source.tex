@@ -1,0 +1,37 @@
+\doxysection{view.\+h}
+\hypertarget{view_8h_source}{}\label{view_8h_source}\index{include/view.h@{include/view.h}}
+\mbox{\hyperlink{view_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ VIEW\_H}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ VIEW\_H}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{model_8h}{model.h}}"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{controller_8h}{controller.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{config_8h}{config.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Interface\ générique\ d'une\ vue}}
+\DoxyCodeLine{00015\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structView}{View}}\ \mbox{\hyperlink{structView}{View}};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structView}{View}}\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ bool\ (*\mbox{\hyperlink{structView_a87e00d3b86b6d92e603972969f1afd54}{init}})(\mbox{\hyperlink{structView}{View}}\ *view);}
+\DoxyCodeLine{00028\ \ \ \ \ }
+\DoxyCodeLine{00034\ \ \ \ \ void\ (*\mbox{\hyperlink{structView_a134cd828d2882b13c3f850aadb39a6ed}{render}})(\mbox{\hyperlink{structView}{View}}\ *view,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structGameModel}{GameModel}}\ *model);}
+\DoxyCodeLine{00035\ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153}{Command}}\ (*\mbox{\hyperlink{structView_a83b5550ee3fd3257b12c1036125d679c}{get\_input}})(\mbox{\hyperlink{structView}{View}}\ *view);}
+\DoxyCodeLine{00042\ \ \ \ \ }
+\DoxyCodeLine{00047\ \ \ \ \ void\ (*\mbox{\hyperlink{structView_aa4437f744e190a86512de63fc7fcf164}{cleanup}})(\mbox{\hyperlink{structView}{View}}\ *view);}
+\DoxyCodeLine{00048\ \ \ \ \ }
+\DoxyCodeLine{00055\ \ \ \ \ int\ (*\mbox{\hyperlink{structView_a2741c6658528a88d73166f283c0f3236}{get\_pending\_key}})(\mbox{\hyperlink{structView}{View}}\ *view);}
+\DoxyCodeLine{00056\ \ \ \ \ }
+\DoxyCodeLine{00063\ \ \ \ \ void\ (*\mbox{\hyperlink{structView_ac089d82a34c46fb048ddad9236917be1}{set\_keybinding}})(\mbox{\hyperlink{structView}{View}}\ *view,\ \textcolor{keywordtype}{int}\ binding\_index,\ \textcolor{keywordtype}{int}\ key\_value);}
+\DoxyCodeLine{00064\ \ \ \ \ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{structView_ab8a0de873dcdc8e18dda92d454e1a691}{data}};}
+\DoxyCodeLine{00067\ \};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00073\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{view_8h_a52e19a47302823ddcb4de858da0cefa4}{destroy\_sdl\_view}}(\mbox{\hyperlink{structView}{View}}\ *view);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

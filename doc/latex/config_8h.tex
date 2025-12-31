@@ -1,0 +1,870 @@
+\doxysection{include/config.h File Reference}
+\hypertarget{config_8h}{}\label{config_8h}\index{include/config.h@{include/config.h}}
+
+
+Fichier de configuration global du jeu. Contient les constantes, les dimensions, les paramètres de gameplay et les définitions de types partagés (Enums, Commandes).  
+
+
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{config_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{config_8h_a693f306b88f7336281e4d1f07754579c}{GAME\+\_\+\+WIDTH}}~80
+\begin{DoxyCompactList}\small\item\em Largeur logique du jeu (en unités grille/ncurses). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_addffa3e327bacbc3da87278442b2b507}{GAME\+\_\+\+HEIGHT}}~35
+\begin{DoxyCompactList}\small\item\em Hauteur logique du jeu (en unités grille/ncurses). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a2cd109632a6dcccaa80b43561b1ab700}{SCREEN\+\_\+\+WIDTH}}~1024
+\begin{DoxyCompactList}\small\item\em Largeur de la fenêtre en pixels (pour SDL). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a6974d08a74da681b3957b2fead2608b8}{SCREEN\+\_\+\+HEIGHT}}~768
+\begin{DoxyCompactList}\small\item\em Hauteur de la fenêtre en pixels (pour SDL). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a8275f7266c16780e49905fb99a124a7c}{PLAYER\+\_\+\+START\+\_\+X}}~(\mbox{\hyperlink{config_8h_a693f306b88f7336281e4d1f07754579c}{GAME\+\_\+\+WIDTH}} / 2)
+\begin{DoxyCompactList}\small\item\em \doxylink{structPosition}{Position} X de départ du joueur. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a736397c33c25b64f9fb0592fb5f6b895}{PLAYER\+\_\+\+START\+\_\+Y}}~(\mbox{\hyperlink{config_8h_addffa3e327bacbc3da87278442b2b507}{GAME\+\_\+\+HEIGHT}} -\/ 4)
+\begin{DoxyCompactList}\small\item\em \doxylink{structPosition}{Position} Y de départ du joueur. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a9d84f6e79f74322526a49e2eb0d82a12}{PLAYER\+\_\+\+LIVES}}~3
+\begin{DoxyCompactList}\small\item\em Nombre de vies par défaut au démarrage. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_af49bad41acef45feb40939c0cf9d5d35}{PLAYER\+\_\+\+SPEED}}~0.\+2f
+\begin{DoxyCompactList}\small\item\em Vitesse de déplacement du joueur. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a952adff61018a0c94c50841e64523724}{PLAYER\+\_\+\+SHOOT\+\_\+\+COOLDOWN}}~350
+\begin{DoxyCompactList}\small\item\em Temps de recharge entre deux tirs (en ms). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a65c447e91240f5367f697a7a32263cae}{ENEMY\+\_\+\+ROWS}}~4
+\begin{DoxyCompactList}\small\item\em Nombre de rangées d\textquotesingle{}ennemis. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a8d8bc790b4e4d351f152bd8e62249e34}{ENEMY\+\_\+\+COLS}}~7
+\begin{DoxyCompactList}\small\item\em Nombre de colonnes d\textquotesingle{}ennemis. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_ac3a965a61e53618826da1c2efa707755}{ENEMY\+\_\+\+START\+\_\+Y}}~2
+\begin{DoxyCompactList}\small\item\em \doxylink{structPosition}{Position} Y de départ de la première rangée. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a54c92a9f41ec9450bc4ef76b30cdf65b}{ENEMY\+\_\+\+SPACING\+\_\+X}}~7
+\begin{DoxyCompactList}\small\item\em Espacement horizontal entre les ennemis. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_af702e3c0b86e919c6523a2a3bd057dc7}{ENEMY\+\_\+\+SPACING\+\_\+Y}}~3
+\begin{DoxyCompactList}\small\item\em Espacement vertical entre les ennemis. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a21b68313576e8c163c52a7bfe279dd7b}{ENEMY\+\_\+\+MOVE\+\_\+\+DELAY}}~600
+\begin{DoxyCompactList}\small\item\em Délai initial de déplacement des ennemis (ms). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_aada7f7de41eef53bd89d3cf0c53dc2d6}{ENEMY\+\_\+\+SHOOT\+\_\+\+CHANCE}}~0.\+002f
+\begin{DoxyCompactList}\small\item\em Probabilité qu\textquotesingle{}un ennemi tire à chaque frame. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_aaf890e2530c0d96d251b932d035341de}{BOSS\+\_\+\+HEALTH}}~5
+\begin{DoxyCompactList}\small\item\em Points de vie par défaut du boss. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_ae445369126e6a9c5cd53f6fa88b2a1d3}{BOSS\+\_\+\+WIDTH}}~10.\+0f
+\begin{DoxyCompactList}\small\item\em Largeur physique du boss. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a129a379cee2f2b601f706d6d6adb5ed5}{BOSS\+\_\+\+HEIGHT}}~7.\+0f
+\begin{DoxyCompactList}\small\item\em Hauteur physique du boss. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a0a69802270b4f718c75f45ea430e298d}{BOSS\+\_\+\+SHOOT\+\_\+\+COOLDOWN}}~2700
+\begin{DoxyCompactList}\small\item\em Temps de recharge du tir du boss (ms). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_abdc5ef2e97eac4af032c99b9b657262d}{BOSS\+\_\+\+MOVE\+\_\+\+SPEED}}~0.\+18f
+\begin{DoxyCompactList}\small\item\em Vitesse de déplacement du boss. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_adbc131e9b147b67d84003e054b355365}{MAX\+\_\+\+PROJECTILES}}~100
+\begin{DoxyCompactList}\small\item\em Nombre maximum de projectiles actifs simultanément. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a59dbfb2e8f645f5a4c9c982c773d37f3}{PROJECTILE\+\_\+\+SPEED}}~0.\+8f
+\begin{DoxyCompactList}\small\item\em Vitesse des projectiles. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a76c0162e592c510e161a7aba41212363}{NUM\+\_\+\+SHIELDS}}~4
+\begin{DoxyCompactList}\small\item\em Nombre de boucliers de protection. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a097b0832578b9387d980e72814b0e81d}{SHIELD\+\_\+\+WIDTH}}~10
+\begin{DoxyCompactList}\small\item\em Largeur d\textquotesingle{}un bouclier (en blocs). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a23116ff0bc8e8491b996d9cded09ae11}{SHIELD\+\_\+\+HEIGHT}}~5
+\begin{DoxyCompactList}\small\item\em Hauteur d\textquotesingle{}un bouclier (en blocs). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_ae272c4421ea50acc446dc622bb5da83d}{SHIELD\+\_\+Y}}~(\mbox{\hyperlink{config_8h_addffa3e327bacbc3da87278442b2b507}{GAME\+\_\+\+HEIGHT}} -\/ 9)
+\begin{DoxyCompactList}\small\item\em \doxylink{structPosition}{Position} Y des boucliers. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a9979b033655d082cecdda9e2b16bae50}{SHIELD\+\_\+\+HEALTH}}~20
+\begin{DoxyCompactList}\small\item\em Points de vie d\textquotesingle{}un bloc de bouclier. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a5b4072f66deed0b4ee1f710541cd75b5}{MAX\+\_\+\+POWERUPS}}~3
+\begin{DoxyCompactList}\small\item\em Nombre maximum de bonus au sol. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_aaef3fa43246a96e4c8b993073166dc29}{POWERUP\+\_\+\+DROP\+\_\+\+CHANCE}}~0.\+90f
+\begin{DoxyCompactList}\small\item\em Chance qu\textquotesingle{}un ennemi lâche un bonus (0.\+0 à 1.\+0). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_abd1f894af306ae5155ae5585f33e3c26}{POWERUP\+\_\+\+DURATION}}~8000
+\begin{DoxyCompactList}\small\item\em Durée d\textquotesingle{}effet d\textquotesingle{}un bonus (ms). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_af51c2dc13d45caac806f527aa36e63ed}{POWERUP\+\_\+\+FALL\+\_\+\+SPEED}}~0.\+1f
+\begin{DoxyCompactList}\small\item\em Vitesse de chute des bonus. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a43b318e80d2457f5ce3e00a6cf1543c8}{MAX\+\_\+\+PARTICLES}}~300
+\begin{DoxyCompactList}\small\item\em Nombre maximum de particules actives. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_ac8cc6ec7e4f13f365284e9ceb306e6ff}{PARTICLE\+\_\+\+LIFETIME}}~40
+\begin{DoxyCompactList}\small\item\em Durée de vie d\textquotesingle{}une particule (frames). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a6c82cf7ac9ed0c4e5551f7722e87bc99}{MAX\+\_\+\+EXPLOSIONS}}~20
+\begin{DoxyCompactList}\small\item\em Nombre maximum d\textquotesingle{}explosions actives. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_aedfb1ad430a057b1a0021f1b1d865029}{EXPLOSION\+\_\+\+DURATION}}~20
+\begin{DoxyCompactList}\small\item\em Durée d\textquotesingle{}une explosion (frames). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_ac92ca5ab87034a348decad7ee8d4bd1b}{FPS}}~60
+\begin{DoxyCompactList}\small\item\em Images par seconde cibles. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_ab50ebddbf2f210d61bcc9013973747a1}{FRAME\+\_\+\+TIME}}~(1000 / \mbox{\hyperlink{config_8h_ac92ca5ab87034a348decad7ee8d4bd1b}{FPS}})
+\begin{DoxyCompactList}\small\item\em Durée d\textquotesingle{}une frame en ms. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_aae969438a57a86fddf0cf53106c9b6b4}{AUDIO\+\_\+\+FREQUENCY}}~44100
+\begin{DoxyCompactList}\small\item\em Fréquence d\textquotesingle{}échantillonnage audio (Hz). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a8fc745a0f6e356f4b79cb0ab059c40f0}{AUDIO\+\_\+\+CHANNELS}}~2
+\begin{DoxyCompactList}\small\item\em Nombre de canaux audio (2 = Stéréo). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a8f7d062753e573b0aeeb10e89d3950f9}{AUDIO\+\_\+\+CHUNK\+\_\+\+SIZE}}~2048
+\begin{DoxyCompactList}\small\item\em Taille du buffer audio. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{config_8h_a6ebec734094ec9f2d901871c38cae4bc}{SCORE\+\_\+\+ENEMY\+\_\+\+HIT}}~10
+\item 
+\#define \mbox{\hyperlink{config_8h_a58edac364eb5a535d2ae26729398d297}{SCORE\+\_\+\+LEVEL\+\_\+\+COMPLETE}}~100
+\item 
+\#define \mbox{\hyperlink{config_8h_a7143b13d666122a5148d045b3fb282cd}{SCORE\+\_\+\+BOSS\+\_\+\+KILL}}~1000
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{config_8h_ac3e413a86119db4b031458c7259e268e}{Enemy\+Type}} \{ \mbox{\hyperlink{config_8h_ac3e413a86119db4b031458c7259e268eabac4d9dcb5ef0cc8c05574d73761bec2}{ENEMY\+\_\+\+TYPE\+\_\+1}} = 30
+, \mbox{\hyperlink{config_8h_ac3e413a86119db4b031458c7259e268eaad1d1622082f89626b39a197c06119e8}{ENEMY\+\_\+\+TYPE\+\_\+2}} = 20
+, \mbox{\hyperlink{config_8h_ac3e413a86119db4b031458c7259e268ea7bc73c365fd0df3e3c1eb980bac2a395}{ENEMY\+\_\+\+TYPE\+\_\+3}} = 10
+ \}
+\begin{DoxyCompactList}\small\item\em Valeurs en points associées aux types d\textquotesingle{}ennemis. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7d}{Power\+Up\+Type}} \{ \newline
+\mbox{\hyperlink{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7dacbc8585b682df8ada5a02d653f29fcec}{POWERUP\+\_\+\+RAPID\+\_\+\+FIRE}}
+, \mbox{\hyperlink{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7da4bd6dffce89d07e6eee2363d1c95b6fc}{POWERUP\+\_\+\+SHIELD}}
+, \mbox{\hyperlink{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7dad8f55986781b81cc671e2977169a51d4}{POWERUP\+\_\+\+MULTI\+\_\+\+SHOT}}
+, \mbox{\hyperlink{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7da29daa99e89806e65dffd5a0521195768}{POWERUP\+\_\+\+NUKE}}
+, \newline
+\mbox{\hyperlink{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7daa2419da81fd31a082e8feb30c6e011b6}{POWERUP\+\_\+\+LIFE}}
+, \mbox{\hyperlink{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7dad875c6506a3d426ad3b3d60055ada2a3}{POWERUP\+\_\+\+REPAIR}}
+, \mbox{\hyperlink{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7da2977a78a29c4fbc8de5af7877a29ae5e}{POWERUP\+\_\+\+SPEED}}
+, \mbox{\hyperlink{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7da9f20defe6bd5baed248407b9537c6bbb}{POWERUP\+\_\+\+COUNT}}
+ \}
+\begin{DoxyCompactList}\small\item\em Types de bonus ramassables. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285}{Game\+State}} \{ \newline
+\mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285aa65481e2492a0d2954f4e8de6dabf01d}{GAME\+\_\+\+MENU}}
+, \mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a7466e324d0ceb0adbfa81b27aacf5478}{GAME\+\_\+\+MODE\+\_\+\+SELECT}}
+, \mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a1c568c264e5098af49294b0c6d8119a7}{GAME\+\_\+\+KEYBINDINGS}}
+, \mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285aec6552b5f9acc557ace4ddc9a02c5968}{GAME\+\_\+\+DIFFICULTY\+\_\+\+SELECT}}
+, \newline
+\mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a28b36461d5032262a7c3b5c1c0a5ff40}{GAME\+\_\+\+HIGH\+\_\+\+SCORES}}
+, \mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a9f3ff2334c9898b0885720cd0a72340f}{GAME\+\_\+\+ADVENTURE\+\_\+\+SELECT}}
+, \mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a02a501c30b618d23759cdcafa196cef0}{GAME\+\_\+\+VOLUME\+\_\+\+SETTINGS}}
+, \mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285afa3770814c2d9fbc78876d7ba4aa36ca}{GAME\+\_\+\+RUNNING}}
+, \newline
+\mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a6059fa6a14b0359b63e8bdf38a71b00c}{GAME\+\_\+\+BOSS\+\_\+\+FIGHT}}
+, \mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a263d613b5188d0c835659517bccbde72}{GAME\+\_\+\+PAUSED}}
+, \mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a871723195985a4ae22d7e10d99bf8a00}{GAME\+\_\+\+OVER}}
+, \mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285ad7afc6dc33479ebf9522a89fbdf5132b}{GAME\+\_\+\+VICTORY}}
+, \newline
+\mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a3b4a5cd2b6d84162573437b047cb8d3d}{GAME\+\_\+\+SKIN\+\_\+\+SELECT}}
+ \}
+\begin{DoxyCompactList}\small\item\em États possibles de la machine à états du jeu. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153}{Command}} \{ \newline
+\mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a93c1ce1fac89139d9f4df4b6db21b1cc}{CMD\+\_\+\+NONE}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a048a54c3f471758630a798c32e569a61}{CMD\+\_\+\+MOVE\+\_\+\+LEFT}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a2c4169a621294eff31ae915846dbd65a}{CMD\+\_\+\+MOVE\+\_\+\+RIGHT}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153ab6f92b1ceefde7d8b95b460e17df7879}{CMD\+\_\+\+MOVE\+\_\+\+UP}}
+, \newline
+\mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153ae7d369b1d1bd8f460fb1243970da4512}{CMD\+\_\+\+MOVE\+\_\+\+DOWN}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153aa60785bae96972dd147296dc3b06e7d2}{CMD\+\_\+\+SHOOT}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a1a5ab298c895ac1f0ce846f8b87ef2d4}{CMD\+\_\+\+P2\+\_\+\+MOVE\+\_\+\+LEFT}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a0ca717ddb1320e3b69e427dff2078183}{CMD\+\_\+\+P2\+\_\+\+MOVE\+\_\+\+RIGHT}}
+, \newline
+\mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a99233c0f0d32e3cf763316157e2f6d61}{CMD\+\_\+\+P2\+\_\+\+MOVE\+\_\+\+UP}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a7a0354bf87a41a91bfe5ac0edcc904ed}{CMD\+\_\+\+P2\+\_\+\+MOVE\+\_\+\+DOWN}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153ad51f831b3f14da4fc4dfa1131352e8a2}{CMD\+\_\+\+P2\+\_\+\+SHOOT}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a22507047922c1ce8c921c8d193e67126}{CMD\+\_\+\+PAUSE}}
+, \newline
+\mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153af43d2710b7efb99f50ce753859c87ae8}{CMD\+\_\+\+QUIT}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a77722fde3ff0433651c0b36f3211d258}{CMD\+\_\+\+RESTART}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153ab72980b981a3d3adfc389404f6be1ee5}{CMD\+\_\+\+MENU\+\_\+\+UP}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a82ded0048690d9fc727409c1c2c476ed}{CMD\+\_\+\+MENU\+\_\+\+DOWN}}
+, \newline
+\mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a1fb559e11af70d93e14d1b0a00fe334c}{CMD\+\_\+\+MENU\+\_\+\+SELECT}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a7011058ca031b130dd0784bbb4347d5e}{CMD\+\_\+\+KEYBIND\+\_\+\+INPUT\+\_\+\+SDL}}
+, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153a8ea760e277f2a419806cb45d2f6514c7}{CMD\+\_\+\+KEYBIND\+\_\+\+INPUT\+\_\+\+NCURSES}}
+ \}
+\begin{DoxyCompactList}\small\item\em Commandes abstraites générées par les Vues et traitées par le Contrôleur. Indépendantes du périphérique d\textquotesingle{}entrée (Clavier, Manette). \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{config_8h_a132f797212c3cb97adedc86763d9c9e8}{Player\+Skin}} \{ \newline
+\mbox{\hyperlink{config_8h_a132f797212c3cb97adedc86763d9c9e8a5ac8a08eb1564a7f269b461eb339a832}{SKIN\+\_\+\+CLASSIC}} = 0
+, \mbox{\hyperlink{config_8h_a132f797212c3cb97adedc86763d9c9e8a5cb65fce0b7a943ca6c98c2e3511b854}{SKIN\+\_\+\+HEAVY}}
+, \mbox{\hyperlink{config_8h_a132f797212c3cb97adedc86763d9c9e8afb1d2575400a5ea09f6c139073a04574}{SKIN\+\_\+\+STEALTH}}
+, \mbox{\hyperlink{config_8h_a132f797212c3cb97adedc86763d9c9e8af9eddbcfc5afc83f61105c883749f905}{SKIN\+\_\+\+ALIEN}}
+, \newline
+\mbox{\hyperlink{config_8h_a132f797212c3cb97adedc86763d9c9e8a23f1baf2c08b3c286f980d0b6bce6aa3}{SKIN\+\_\+\+COUNT}}
+ \}
+\begin{DoxyCompactList}\small\item\em Skins disponibles pour le vaisseau du joueur. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Fichier de configuration global du jeu. Contient les constantes, les dimensions, les paramètres de gameplay et les définitions de types partagés (Enums, Commandes). 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{config_8h_a8fc745a0f6e356f4b79cb0ab059c40f0}\label{config_8h_a8fc745a0f6e356f4b79cb0ab059c40f0} 
+\index{config.h@{config.h}!AUDIO\_CHANNELS@{AUDIO\_CHANNELS}}
+\index{AUDIO\_CHANNELS@{AUDIO\_CHANNELS}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{AUDIO\_CHANNELS}{AUDIO\_CHANNELS}}
+{\footnotesize\ttfamily \#define AUDIO\+\_\+\+CHANNELS~2}
+
+
+
+Nombre de canaux audio (2 = Stéréo). 
+
+\Hypertarget{config_8h_a8f7d062753e573b0aeeb10e89d3950f9}\label{config_8h_a8f7d062753e573b0aeeb10e89d3950f9} 
+\index{config.h@{config.h}!AUDIO\_CHUNK\_SIZE@{AUDIO\_CHUNK\_SIZE}}
+\index{AUDIO\_CHUNK\_SIZE@{AUDIO\_CHUNK\_SIZE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{AUDIO\_CHUNK\_SIZE}{AUDIO\_CHUNK\_SIZE}}
+{\footnotesize\ttfamily \#define AUDIO\+\_\+\+CHUNK\+\_\+\+SIZE~2048}
+
+
+
+Taille du buffer audio. 
+
+\Hypertarget{config_8h_aae969438a57a86fddf0cf53106c9b6b4}\label{config_8h_aae969438a57a86fddf0cf53106c9b6b4} 
+\index{config.h@{config.h}!AUDIO\_FREQUENCY@{AUDIO\_FREQUENCY}}
+\index{AUDIO\_FREQUENCY@{AUDIO\_FREQUENCY}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{AUDIO\_FREQUENCY}{AUDIO\_FREQUENCY}}
+{\footnotesize\ttfamily \#define AUDIO\+\_\+\+FREQUENCY~44100}
+
+
+
+Fréquence d\textquotesingle{}échantillonnage audio (Hz). 
+
+\Hypertarget{config_8h_aaf890e2530c0d96d251b932d035341de}\label{config_8h_aaf890e2530c0d96d251b932d035341de} 
+\index{config.h@{config.h}!BOSS\_HEALTH@{BOSS\_HEALTH}}
+\index{BOSS\_HEALTH@{BOSS\_HEALTH}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{BOSS\_HEALTH}{BOSS\_HEALTH}}
+{\footnotesize\ttfamily \#define BOSS\+\_\+\+HEALTH~5}
+
+
+
+Points de vie par défaut du boss. 
+
+\Hypertarget{config_8h_a129a379cee2f2b601f706d6d6adb5ed5}\label{config_8h_a129a379cee2f2b601f706d6d6adb5ed5} 
+\index{config.h@{config.h}!BOSS\_HEIGHT@{BOSS\_HEIGHT}}
+\index{BOSS\_HEIGHT@{BOSS\_HEIGHT}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{BOSS\_HEIGHT}{BOSS\_HEIGHT}}
+{\footnotesize\ttfamily \#define BOSS\+\_\+\+HEIGHT~7.\+0f}
+
+
+
+Hauteur physique du boss. 
+
+\Hypertarget{config_8h_abdc5ef2e97eac4af032c99b9b657262d}\label{config_8h_abdc5ef2e97eac4af032c99b9b657262d} 
+\index{config.h@{config.h}!BOSS\_MOVE\_SPEED@{BOSS\_MOVE\_SPEED}}
+\index{BOSS\_MOVE\_SPEED@{BOSS\_MOVE\_SPEED}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{BOSS\_MOVE\_SPEED}{BOSS\_MOVE\_SPEED}}
+{\footnotesize\ttfamily \#define BOSS\+\_\+\+MOVE\+\_\+\+SPEED~0.\+18f}
+
+
+
+Vitesse de déplacement du boss. 
+
+\Hypertarget{config_8h_a0a69802270b4f718c75f45ea430e298d}\label{config_8h_a0a69802270b4f718c75f45ea430e298d} 
+\index{config.h@{config.h}!BOSS\_SHOOT\_COOLDOWN@{BOSS\_SHOOT\_COOLDOWN}}
+\index{BOSS\_SHOOT\_COOLDOWN@{BOSS\_SHOOT\_COOLDOWN}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{BOSS\_SHOOT\_COOLDOWN}{BOSS\_SHOOT\_COOLDOWN}}
+{\footnotesize\ttfamily \#define BOSS\+\_\+\+SHOOT\+\_\+\+COOLDOWN~2700}
+
+
+
+Temps de recharge du tir du boss (ms). 
+
+\Hypertarget{config_8h_ae445369126e6a9c5cd53f6fa88b2a1d3}\label{config_8h_ae445369126e6a9c5cd53f6fa88b2a1d3} 
+\index{config.h@{config.h}!BOSS\_WIDTH@{BOSS\_WIDTH}}
+\index{BOSS\_WIDTH@{BOSS\_WIDTH}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{BOSS\_WIDTH}{BOSS\_WIDTH}}
+{\footnotesize\ttfamily \#define BOSS\+\_\+\+WIDTH~10.\+0f}
+
+
+
+Largeur physique du boss. 
+
+\Hypertarget{config_8h_a8d8bc790b4e4d351f152bd8e62249e34}\label{config_8h_a8d8bc790b4e4d351f152bd8e62249e34} 
+\index{config.h@{config.h}!ENEMY\_COLS@{ENEMY\_COLS}}
+\index{ENEMY\_COLS@{ENEMY\_COLS}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{ENEMY\_COLS}{ENEMY\_COLS}}
+{\footnotesize\ttfamily \#define ENEMY\+\_\+\+COLS~7}
+
+
+
+Nombre de colonnes d\textquotesingle{}ennemis. 
+
+\Hypertarget{config_8h_a21b68313576e8c163c52a7bfe279dd7b}\label{config_8h_a21b68313576e8c163c52a7bfe279dd7b} 
+\index{config.h@{config.h}!ENEMY\_MOVE\_DELAY@{ENEMY\_MOVE\_DELAY}}
+\index{ENEMY\_MOVE\_DELAY@{ENEMY\_MOVE\_DELAY}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{ENEMY\_MOVE\_DELAY}{ENEMY\_MOVE\_DELAY}}
+{\footnotesize\ttfamily \#define ENEMY\+\_\+\+MOVE\+\_\+\+DELAY~600}
+
+
+
+Délai initial de déplacement des ennemis (ms). 
+
+\Hypertarget{config_8h_a65c447e91240f5367f697a7a32263cae}\label{config_8h_a65c447e91240f5367f697a7a32263cae} 
+\index{config.h@{config.h}!ENEMY\_ROWS@{ENEMY\_ROWS}}
+\index{ENEMY\_ROWS@{ENEMY\_ROWS}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{ENEMY\_ROWS}{ENEMY\_ROWS}}
+{\footnotesize\ttfamily \#define ENEMY\+\_\+\+ROWS~4}
+
+
+
+Nombre de rangées d\textquotesingle{}ennemis. 
+
+\Hypertarget{config_8h_aada7f7de41eef53bd89d3cf0c53dc2d6}\label{config_8h_aada7f7de41eef53bd89d3cf0c53dc2d6} 
+\index{config.h@{config.h}!ENEMY\_SHOOT\_CHANCE@{ENEMY\_SHOOT\_CHANCE}}
+\index{ENEMY\_SHOOT\_CHANCE@{ENEMY\_SHOOT\_CHANCE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{ENEMY\_SHOOT\_CHANCE}{ENEMY\_SHOOT\_CHANCE}}
+{\footnotesize\ttfamily \#define ENEMY\+\_\+\+SHOOT\+\_\+\+CHANCE~0.\+002f}
+
+
+
+Probabilité qu\textquotesingle{}un ennemi tire à chaque frame. 
+
+\Hypertarget{config_8h_a54c92a9f41ec9450bc4ef76b30cdf65b}\label{config_8h_a54c92a9f41ec9450bc4ef76b30cdf65b} 
+\index{config.h@{config.h}!ENEMY\_SPACING\_X@{ENEMY\_SPACING\_X}}
+\index{ENEMY\_SPACING\_X@{ENEMY\_SPACING\_X}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{ENEMY\_SPACING\_X}{ENEMY\_SPACING\_X}}
+{\footnotesize\ttfamily \#define ENEMY\+\_\+\+SPACING\+\_\+X~7}
+
+
+
+Espacement horizontal entre les ennemis. 
+
+\Hypertarget{config_8h_af702e3c0b86e919c6523a2a3bd057dc7}\label{config_8h_af702e3c0b86e919c6523a2a3bd057dc7} 
+\index{config.h@{config.h}!ENEMY\_SPACING\_Y@{ENEMY\_SPACING\_Y}}
+\index{ENEMY\_SPACING\_Y@{ENEMY\_SPACING\_Y}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{ENEMY\_SPACING\_Y}{ENEMY\_SPACING\_Y}}
+{\footnotesize\ttfamily \#define ENEMY\+\_\+\+SPACING\+\_\+Y~3}
+
+
+
+Espacement vertical entre les ennemis. 
+
+\Hypertarget{config_8h_ac3a965a61e53618826da1c2efa707755}\label{config_8h_ac3a965a61e53618826da1c2efa707755} 
+\index{config.h@{config.h}!ENEMY\_START\_Y@{ENEMY\_START\_Y}}
+\index{ENEMY\_START\_Y@{ENEMY\_START\_Y}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{ENEMY\_START\_Y}{ENEMY\_START\_Y}}
+{\footnotesize\ttfamily \#define ENEMY\+\_\+\+START\+\_\+Y~2}
+
+
+
+\doxylink{structPosition}{Position} Y de départ de la première rangée. 
+
+\Hypertarget{config_8h_aedfb1ad430a057b1a0021f1b1d865029}\label{config_8h_aedfb1ad430a057b1a0021f1b1d865029} 
+\index{config.h@{config.h}!EXPLOSION\_DURATION@{EXPLOSION\_DURATION}}
+\index{EXPLOSION\_DURATION@{EXPLOSION\_DURATION}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{EXPLOSION\_DURATION}{EXPLOSION\_DURATION}}
+{\footnotesize\ttfamily \#define EXPLOSION\+\_\+\+DURATION~20}
+
+
+
+Durée d\textquotesingle{}une explosion (frames). 
+
+\Hypertarget{config_8h_ac92ca5ab87034a348decad7ee8d4bd1b}\label{config_8h_ac92ca5ab87034a348decad7ee8d4bd1b} 
+\index{config.h@{config.h}!FPS@{FPS}}
+\index{FPS@{FPS}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{FPS}{FPS}}
+{\footnotesize\ttfamily \#define FPS~60}
+
+
+
+Images par seconde cibles. 
+
+\Hypertarget{config_8h_ab50ebddbf2f210d61bcc9013973747a1}\label{config_8h_ab50ebddbf2f210d61bcc9013973747a1} 
+\index{config.h@{config.h}!FRAME\_TIME@{FRAME\_TIME}}
+\index{FRAME\_TIME@{FRAME\_TIME}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{FRAME\_TIME}{FRAME\_TIME}}
+{\footnotesize\ttfamily \#define FRAME\+\_\+\+TIME~(1000 / \mbox{\hyperlink{config_8h_ac92ca5ab87034a348decad7ee8d4bd1b}{FPS}})}
+
+
+
+Durée d\textquotesingle{}une frame en ms. 
+
+\Hypertarget{config_8h_addffa3e327bacbc3da87278442b2b507}\label{config_8h_addffa3e327bacbc3da87278442b2b507} 
+\index{config.h@{config.h}!GAME\_HEIGHT@{GAME\_HEIGHT}}
+\index{GAME\_HEIGHT@{GAME\_HEIGHT}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{GAME\_HEIGHT}{GAME\_HEIGHT}}
+{\footnotesize\ttfamily \#define GAME\+\_\+\+HEIGHT~35}
+
+
+
+Hauteur logique du jeu (en unités grille/ncurses). 
+
+\Hypertarget{config_8h_a693f306b88f7336281e4d1f07754579c}\label{config_8h_a693f306b88f7336281e4d1f07754579c} 
+\index{config.h@{config.h}!GAME\_WIDTH@{GAME\_WIDTH}}
+\index{GAME\_WIDTH@{GAME\_WIDTH}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{GAME\_WIDTH}{GAME\_WIDTH}}
+{\footnotesize\ttfamily \#define GAME\+\_\+\+WIDTH~80}
+
+
+
+Largeur logique du jeu (en unités grille/ncurses). 
+
+\Hypertarget{config_8h_a6c82cf7ac9ed0c4e5551f7722e87bc99}\label{config_8h_a6c82cf7ac9ed0c4e5551f7722e87bc99} 
+\index{config.h@{config.h}!MAX\_EXPLOSIONS@{MAX\_EXPLOSIONS}}
+\index{MAX\_EXPLOSIONS@{MAX\_EXPLOSIONS}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_EXPLOSIONS}{MAX\_EXPLOSIONS}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+EXPLOSIONS~20}
+
+
+
+Nombre maximum d\textquotesingle{}explosions actives. 
+
+\Hypertarget{config_8h_a43b318e80d2457f5ce3e00a6cf1543c8}\label{config_8h_a43b318e80d2457f5ce3e00a6cf1543c8} 
+\index{config.h@{config.h}!MAX\_PARTICLES@{MAX\_PARTICLES}}
+\index{MAX\_PARTICLES@{MAX\_PARTICLES}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_PARTICLES}{MAX\_PARTICLES}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+PARTICLES~300}
+
+
+
+Nombre maximum de particules actives. 
+
+\Hypertarget{config_8h_a5b4072f66deed0b4ee1f710541cd75b5}\label{config_8h_a5b4072f66deed0b4ee1f710541cd75b5} 
+\index{config.h@{config.h}!MAX\_POWERUPS@{MAX\_POWERUPS}}
+\index{MAX\_POWERUPS@{MAX\_POWERUPS}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_POWERUPS}{MAX\_POWERUPS}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+POWERUPS~3}
+
+
+
+Nombre maximum de bonus au sol. 
+
+\Hypertarget{config_8h_adbc131e9b147b67d84003e054b355365}\label{config_8h_adbc131e9b147b67d84003e054b355365} 
+\index{config.h@{config.h}!MAX\_PROJECTILES@{MAX\_PROJECTILES}}
+\index{MAX\_PROJECTILES@{MAX\_PROJECTILES}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_PROJECTILES}{MAX\_PROJECTILES}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+PROJECTILES~100}
+
+
+
+Nombre maximum de projectiles actifs simultanément. 
+
+\Hypertarget{config_8h_a76c0162e592c510e161a7aba41212363}\label{config_8h_a76c0162e592c510e161a7aba41212363} 
+\index{config.h@{config.h}!NUM\_SHIELDS@{NUM\_SHIELDS}}
+\index{NUM\_SHIELDS@{NUM\_SHIELDS}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{NUM\_SHIELDS}{NUM\_SHIELDS}}
+{\footnotesize\ttfamily \#define NUM\+\_\+\+SHIELDS~4}
+
+
+
+Nombre de boucliers de protection. 
+
+\Hypertarget{config_8h_ac8cc6ec7e4f13f365284e9ceb306e6ff}\label{config_8h_ac8cc6ec7e4f13f365284e9ceb306e6ff} 
+\index{config.h@{config.h}!PARTICLE\_LIFETIME@{PARTICLE\_LIFETIME}}
+\index{PARTICLE\_LIFETIME@{PARTICLE\_LIFETIME}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PARTICLE\_LIFETIME}{PARTICLE\_LIFETIME}}
+{\footnotesize\ttfamily \#define PARTICLE\+\_\+\+LIFETIME~40}
+
+
+
+Durée de vie d\textquotesingle{}une particule (frames). 
+
+\Hypertarget{config_8h_a9d84f6e79f74322526a49e2eb0d82a12}\label{config_8h_a9d84f6e79f74322526a49e2eb0d82a12} 
+\index{config.h@{config.h}!PLAYER\_LIVES@{PLAYER\_LIVES}}
+\index{PLAYER\_LIVES@{PLAYER\_LIVES}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PLAYER\_LIVES}{PLAYER\_LIVES}}
+{\footnotesize\ttfamily \#define PLAYER\+\_\+\+LIVES~3}
+
+
+
+Nombre de vies par défaut au démarrage. 
+
+\Hypertarget{config_8h_a952adff61018a0c94c50841e64523724}\label{config_8h_a952adff61018a0c94c50841e64523724} 
+\index{config.h@{config.h}!PLAYER\_SHOOT\_COOLDOWN@{PLAYER\_SHOOT\_COOLDOWN}}
+\index{PLAYER\_SHOOT\_COOLDOWN@{PLAYER\_SHOOT\_COOLDOWN}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PLAYER\_SHOOT\_COOLDOWN}{PLAYER\_SHOOT\_COOLDOWN}}
+{\footnotesize\ttfamily \#define PLAYER\+\_\+\+SHOOT\+\_\+\+COOLDOWN~350}
+
+
+
+Temps de recharge entre deux tirs (en ms). 
+
+\Hypertarget{config_8h_af49bad41acef45feb40939c0cf9d5d35}\label{config_8h_af49bad41acef45feb40939c0cf9d5d35} 
+\index{config.h@{config.h}!PLAYER\_SPEED@{PLAYER\_SPEED}}
+\index{PLAYER\_SPEED@{PLAYER\_SPEED}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PLAYER\_SPEED}{PLAYER\_SPEED}}
+{\footnotesize\ttfamily \#define PLAYER\+\_\+\+SPEED~0.\+2f}
+
+
+
+Vitesse de déplacement du joueur. 
+
+\Hypertarget{config_8h_a8275f7266c16780e49905fb99a124a7c}\label{config_8h_a8275f7266c16780e49905fb99a124a7c} 
+\index{config.h@{config.h}!PLAYER\_START\_X@{PLAYER\_START\_X}}
+\index{PLAYER\_START\_X@{PLAYER\_START\_X}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PLAYER\_START\_X}{PLAYER\_START\_X}}
+{\footnotesize\ttfamily \#define PLAYER\+\_\+\+START\+\_\+X~(\mbox{\hyperlink{config_8h_a693f306b88f7336281e4d1f07754579c}{GAME\+\_\+\+WIDTH}} / 2)}
+
+
+
+\doxylink{structPosition}{Position} X de départ du joueur. 
+
+\Hypertarget{config_8h_a736397c33c25b64f9fb0592fb5f6b895}\label{config_8h_a736397c33c25b64f9fb0592fb5f6b895} 
+\index{config.h@{config.h}!PLAYER\_START\_Y@{PLAYER\_START\_Y}}
+\index{PLAYER\_START\_Y@{PLAYER\_START\_Y}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PLAYER\_START\_Y}{PLAYER\_START\_Y}}
+{\footnotesize\ttfamily \#define PLAYER\+\_\+\+START\+\_\+Y~(\mbox{\hyperlink{config_8h_addffa3e327bacbc3da87278442b2b507}{GAME\+\_\+\+HEIGHT}} -\/ 4)}
+
+
+
+\doxylink{structPosition}{Position} Y de départ du joueur. 
+
+\Hypertarget{config_8h_aaef3fa43246a96e4c8b993073166dc29}\label{config_8h_aaef3fa43246a96e4c8b993073166dc29} 
+\index{config.h@{config.h}!POWERUP\_DROP\_CHANCE@{POWERUP\_DROP\_CHANCE}}
+\index{POWERUP\_DROP\_CHANCE@{POWERUP\_DROP\_CHANCE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{POWERUP\_DROP\_CHANCE}{POWERUP\_DROP\_CHANCE}}
+{\footnotesize\ttfamily \#define POWERUP\+\_\+\+DROP\+\_\+\+CHANCE~0.\+90f}
+
+
+
+Chance qu\textquotesingle{}un ennemi lâche un bonus (0.\+0 à 1.\+0). 
+
+\Hypertarget{config_8h_abd1f894af306ae5155ae5585f33e3c26}\label{config_8h_abd1f894af306ae5155ae5585f33e3c26} 
+\index{config.h@{config.h}!POWERUP\_DURATION@{POWERUP\_DURATION}}
+\index{POWERUP\_DURATION@{POWERUP\_DURATION}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{POWERUP\_DURATION}{POWERUP\_DURATION}}
+{\footnotesize\ttfamily \#define POWERUP\+\_\+\+DURATION~8000}
+
+
+
+Durée d\textquotesingle{}effet d\textquotesingle{}un bonus (ms). 
+
+\Hypertarget{config_8h_af51c2dc13d45caac806f527aa36e63ed}\label{config_8h_af51c2dc13d45caac806f527aa36e63ed} 
+\index{config.h@{config.h}!POWERUP\_FALL\_SPEED@{POWERUP\_FALL\_SPEED}}
+\index{POWERUP\_FALL\_SPEED@{POWERUP\_FALL\_SPEED}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{POWERUP\_FALL\_SPEED}{POWERUP\_FALL\_SPEED}}
+{\footnotesize\ttfamily \#define POWERUP\+\_\+\+FALL\+\_\+\+SPEED~0.\+1f}
+
+
+
+Vitesse de chute des bonus. 
+
+\Hypertarget{config_8h_a59dbfb2e8f645f5a4c9c982c773d37f3}\label{config_8h_a59dbfb2e8f645f5a4c9c982c773d37f3} 
+\index{config.h@{config.h}!PROJECTILE\_SPEED@{PROJECTILE\_SPEED}}
+\index{PROJECTILE\_SPEED@{PROJECTILE\_SPEED}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PROJECTILE\_SPEED}{PROJECTILE\_SPEED}}
+{\footnotesize\ttfamily \#define PROJECTILE\+\_\+\+SPEED~0.\+8f}
+
+
+
+Vitesse des projectiles. 
+
+\Hypertarget{config_8h_a7143b13d666122a5148d045b3fb282cd}\label{config_8h_a7143b13d666122a5148d045b3fb282cd} 
+\index{config.h@{config.h}!SCORE\_BOSS\_KILL@{SCORE\_BOSS\_KILL}}
+\index{SCORE\_BOSS\_KILL@{SCORE\_BOSS\_KILL}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{SCORE\_BOSS\_KILL}{SCORE\_BOSS\_KILL}}
+{\footnotesize\ttfamily \#define SCORE\+\_\+\+BOSS\+\_\+\+KILL~1000}
+
+\Hypertarget{config_8h_a6ebec734094ec9f2d901871c38cae4bc}\label{config_8h_a6ebec734094ec9f2d901871c38cae4bc} 
+\index{config.h@{config.h}!SCORE\_ENEMY\_HIT@{SCORE\_ENEMY\_HIT}}
+\index{SCORE\_ENEMY\_HIT@{SCORE\_ENEMY\_HIT}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{SCORE\_ENEMY\_HIT}{SCORE\_ENEMY\_HIT}}
+{\footnotesize\ttfamily \#define SCORE\+\_\+\+ENEMY\+\_\+\+HIT~10}
+
+\Hypertarget{config_8h_a58edac364eb5a535d2ae26729398d297}\label{config_8h_a58edac364eb5a535d2ae26729398d297} 
+\index{config.h@{config.h}!SCORE\_LEVEL\_COMPLETE@{SCORE\_LEVEL\_COMPLETE}}
+\index{SCORE\_LEVEL\_COMPLETE@{SCORE\_LEVEL\_COMPLETE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{SCORE\_LEVEL\_COMPLETE}{SCORE\_LEVEL\_COMPLETE}}
+{\footnotesize\ttfamily \#define SCORE\+\_\+\+LEVEL\+\_\+\+COMPLETE~100}
+
+\Hypertarget{config_8h_a6974d08a74da681b3957b2fead2608b8}\label{config_8h_a6974d08a74da681b3957b2fead2608b8} 
+\index{config.h@{config.h}!SCREEN\_HEIGHT@{SCREEN\_HEIGHT}}
+\index{SCREEN\_HEIGHT@{SCREEN\_HEIGHT}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{SCREEN\_HEIGHT}{SCREEN\_HEIGHT}}
+{\footnotesize\ttfamily \#define SCREEN\+\_\+\+HEIGHT~768}
+
+
+
+Hauteur de la fenêtre en pixels (pour SDL). 
+
+\Hypertarget{config_8h_a2cd109632a6dcccaa80b43561b1ab700}\label{config_8h_a2cd109632a6dcccaa80b43561b1ab700} 
+\index{config.h@{config.h}!SCREEN\_WIDTH@{SCREEN\_WIDTH}}
+\index{SCREEN\_WIDTH@{SCREEN\_WIDTH}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{SCREEN\_WIDTH}{SCREEN\_WIDTH}}
+{\footnotesize\ttfamily \#define SCREEN\+\_\+\+WIDTH~1024}
+
+
+
+Largeur de la fenêtre en pixels (pour SDL). 
+
+\Hypertarget{config_8h_a9979b033655d082cecdda9e2b16bae50}\label{config_8h_a9979b033655d082cecdda9e2b16bae50} 
+\index{config.h@{config.h}!SHIELD\_HEALTH@{SHIELD\_HEALTH}}
+\index{SHIELD\_HEALTH@{SHIELD\_HEALTH}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{SHIELD\_HEALTH}{SHIELD\_HEALTH}}
+{\footnotesize\ttfamily \#define SHIELD\+\_\+\+HEALTH~20}
+
+
+
+Points de vie d\textquotesingle{}un bloc de bouclier. 
+
+\Hypertarget{config_8h_a23116ff0bc8e8491b996d9cded09ae11}\label{config_8h_a23116ff0bc8e8491b996d9cded09ae11} 
+\index{config.h@{config.h}!SHIELD\_HEIGHT@{SHIELD\_HEIGHT}}
+\index{SHIELD\_HEIGHT@{SHIELD\_HEIGHT}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{SHIELD\_HEIGHT}{SHIELD\_HEIGHT}}
+{\footnotesize\ttfamily \#define SHIELD\+\_\+\+HEIGHT~5}
+
+
+
+Hauteur d\textquotesingle{}un bouclier (en blocs). 
+
+\Hypertarget{config_8h_a097b0832578b9387d980e72814b0e81d}\label{config_8h_a097b0832578b9387d980e72814b0e81d} 
+\index{config.h@{config.h}!SHIELD\_WIDTH@{SHIELD\_WIDTH}}
+\index{SHIELD\_WIDTH@{SHIELD\_WIDTH}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{SHIELD\_WIDTH}{SHIELD\_WIDTH}}
+{\footnotesize\ttfamily \#define SHIELD\+\_\+\+WIDTH~10}
+
+
+
+Largeur d\textquotesingle{}un bouclier (en blocs). 
+
+\Hypertarget{config_8h_ae272c4421ea50acc446dc622bb5da83d}\label{config_8h_ae272c4421ea50acc446dc622bb5da83d} 
+\index{config.h@{config.h}!SHIELD\_Y@{SHIELD\_Y}}
+\index{SHIELD\_Y@{SHIELD\_Y}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{SHIELD\_Y}{SHIELD\_Y}}
+{\footnotesize\ttfamily \#define SHIELD\+\_\+Y~(\mbox{\hyperlink{config_8h_addffa3e327bacbc3da87278442b2b507}{GAME\+\_\+\+HEIGHT}} -\/ 9)}
+
+
+
+\doxylink{structPosition}{Position} Y des boucliers. 
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153}\label{config_8h_a2afce0a47a93eee73a314d53e4890153} 
+\index{config.h@{config.h}!Command@{Command}}
+\index{Command@{Command}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{Command}{Command}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153}{Command}}}
+
+
+
+Commandes abstraites générées par les Vues et traitées par le Contrôleur. Indépendantes du périphérique d\textquotesingle{}entrée (Clavier, Manette). 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_NONE@{CMD\_NONE}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_NONE@{CMD\_NONE}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a93c1ce1fac89139d9f4df4b6db21b1cc}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a93c1ce1fac89139d9f4df4b6db21b1cc} 
+CMD\+\_\+\+NONE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_MOVE\_LEFT@{CMD\_MOVE\_LEFT}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_MOVE\_LEFT@{CMD\_MOVE\_LEFT}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a048a54c3f471758630a798c32e569a61}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a048a54c3f471758630a798c32e569a61} 
+CMD\+\_\+\+MOVE\+\_\+\+LEFT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_MOVE\_RIGHT@{CMD\_MOVE\_RIGHT}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_MOVE\_RIGHT@{CMD\_MOVE\_RIGHT}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a2c4169a621294eff31ae915846dbd65a}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a2c4169a621294eff31ae915846dbd65a} 
+CMD\+\_\+\+MOVE\+\_\+\+RIGHT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_MOVE\_UP@{CMD\_MOVE\_UP}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_MOVE\_UP@{CMD\_MOVE\_UP}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153ab6f92b1ceefde7d8b95b460e17df7879}\label{config_8h_a2afce0a47a93eee73a314d53e4890153ab6f92b1ceefde7d8b95b460e17df7879} 
+CMD\+\_\+\+MOVE\+\_\+\+UP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_MOVE\_DOWN@{CMD\_MOVE\_DOWN}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_MOVE\_DOWN@{CMD\_MOVE\_DOWN}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153ae7d369b1d1bd8f460fb1243970da4512}\label{config_8h_a2afce0a47a93eee73a314d53e4890153ae7d369b1d1bd8f460fb1243970da4512} 
+CMD\+\_\+\+MOVE\+\_\+\+DOWN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_SHOOT@{CMD\_SHOOT}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_SHOOT@{CMD\_SHOOT}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153aa60785bae96972dd147296dc3b06e7d2}\label{config_8h_a2afce0a47a93eee73a314d53e4890153aa60785bae96972dd147296dc3b06e7d2} 
+CMD\+\_\+\+SHOOT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_P2\_MOVE\_LEFT@{CMD\_P2\_MOVE\_LEFT}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_P2\_MOVE\_LEFT@{CMD\_P2\_MOVE\_LEFT}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a1a5ab298c895ac1f0ce846f8b87ef2d4}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a1a5ab298c895ac1f0ce846f8b87ef2d4} 
+CMD\+\_\+\+P2\+\_\+\+MOVE\+\_\+\+LEFT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_P2\_MOVE\_RIGHT@{CMD\_P2\_MOVE\_RIGHT}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_P2\_MOVE\_RIGHT@{CMD\_P2\_MOVE\_RIGHT}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a0ca717ddb1320e3b69e427dff2078183}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a0ca717ddb1320e3b69e427dff2078183} 
+CMD\+\_\+\+P2\+\_\+\+MOVE\+\_\+\+RIGHT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_P2\_MOVE\_UP@{CMD\_P2\_MOVE\_UP}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_P2\_MOVE\_UP@{CMD\_P2\_MOVE\_UP}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a99233c0f0d32e3cf763316157e2f6d61}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a99233c0f0d32e3cf763316157e2f6d61} 
+CMD\+\_\+\+P2\+\_\+\+MOVE\+\_\+\+UP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_P2\_MOVE\_DOWN@{CMD\_P2\_MOVE\_DOWN}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_P2\_MOVE\_DOWN@{CMD\_P2\_MOVE\_DOWN}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a7a0354bf87a41a91bfe5ac0edcc904ed}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a7a0354bf87a41a91bfe5ac0edcc904ed} 
+CMD\+\_\+\+P2\+\_\+\+MOVE\+\_\+\+DOWN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_P2\_SHOOT@{CMD\_P2\_SHOOT}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_P2\_SHOOT@{CMD\_P2\_SHOOT}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153ad51f831b3f14da4fc4dfa1131352e8a2}\label{config_8h_a2afce0a47a93eee73a314d53e4890153ad51f831b3f14da4fc4dfa1131352e8a2} 
+CMD\+\_\+\+P2\+\_\+\+SHOOT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_PAUSE@{CMD\_PAUSE}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_PAUSE@{CMD\_PAUSE}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a22507047922c1ce8c921c8d193e67126}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a22507047922c1ce8c921c8d193e67126} 
+CMD\+\_\+\+PAUSE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_QUIT@{CMD\_QUIT}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_QUIT@{CMD\_QUIT}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153af43d2710b7efb99f50ce753859c87ae8}\label{config_8h_a2afce0a47a93eee73a314d53e4890153af43d2710b7efb99f50ce753859c87ae8} 
+CMD\+\_\+\+QUIT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_RESTART@{CMD\_RESTART}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_RESTART@{CMD\_RESTART}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a77722fde3ff0433651c0b36f3211d258}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a77722fde3ff0433651c0b36f3211d258} 
+CMD\+\_\+\+RESTART&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_MENU\_UP@{CMD\_MENU\_UP}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_MENU\_UP@{CMD\_MENU\_UP}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153ab72980b981a3d3adfc389404f6be1ee5}\label{config_8h_a2afce0a47a93eee73a314d53e4890153ab72980b981a3d3adfc389404f6be1ee5} 
+CMD\+\_\+\+MENU\+\_\+\+UP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_MENU\_DOWN@{CMD\_MENU\_DOWN}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_MENU\_DOWN@{CMD\_MENU\_DOWN}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a82ded0048690d9fc727409c1c2c476ed}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a82ded0048690d9fc727409c1c2c476ed} 
+CMD\+\_\+\+MENU\+\_\+\+DOWN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_MENU\_SELECT@{CMD\_MENU\_SELECT}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_MENU\_SELECT@{CMD\_MENU\_SELECT}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a1fb559e11af70d93e14d1b0a00fe334c}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a1fb559e11af70d93e14d1b0a00fe334c} 
+CMD\+\_\+\+MENU\+\_\+\+SELECT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_KEYBIND\_INPUT\_SDL@{CMD\_KEYBIND\_INPUT\_SDL}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_KEYBIND\_INPUT\_SDL@{CMD\_KEYBIND\_INPUT\_SDL}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a7011058ca031b130dd0784bbb4347d5e}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a7011058ca031b130dd0784bbb4347d5e} 
+CMD\+\_\+\+KEYBIND\+\_\+\+INPUT\+\_\+\+SDL&La Vue SDL a capturé une touche brute \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_KEYBIND\_INPUT\_NCURSES@{CMD\_KEYBIND\_INPUT\_NCURSES}!config.h@{config.h}}\index{config.h@{config.h}!CMD\_KEYBIND\_INPUT\_NCURSES@{CMD\_KEYBIND\_INPUT\_NCURSES}}}\Hypertarget{config_8h_a2afce0a47a93eee73a314d53e4890153a8ea760e277f2a419806cb45d2f6514c7}\label{config_8h_a2afce0a47a93eee73a314d53e4890153a8ea760e277f2a419806cb45d2f6514c7} 
+CMD\+\_\+\+KEYBIND\+\_\+\+INPUT\+\_\+\+NCURSES&La Vue Ncurses a capturé une touche brute \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{config_8h_ac3e413a86119db4b031458c7259e268e}\label{config_8h_ac3e413a86119db4b031458c7259e268e} 
+\index{config.h@{config.h}!EnemyType@{EnemyType}}
+\index{EnemyType@{EnemyType}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{EnemyType}{EnemyType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{config_8h_ac3e413a86119db4b031458c7259e268e}{Enemy\+Type}}}
+
+
+
+Valeurs en points associées aux types d\textquotesingle{}ennemis. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ENEMY\_TYPE\_1@{ENEMY\_TYPE\_1}!config.h@{config.h}}\index{config.h@{config.h}!ENEMY\_TYPE\_1@{ENEMY\_TYPE\_1}}}\Hypertarget{config_8h_ac3e413a86119db4b031458c7259e268eabac4d9dcb5ef0cc8c05574d73761bec2}\label{config_8h_ac3e413a86119db4b031458c7259e268eabac4d9dcb5ef0cc8c05574d73761bec2} 
+ENEMY\+\_\+\+TYPE\+\_\+1&Ennemi le plus fort/loin \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ENEMY\_TYPE\_2@{ENEMY\_TYPE\_2}!config.h@{config.h}}\index{config.h@{config.h}!ENEMY\_TYPE\_2@{ENEMY\_TYPE\_2}}}\Hypertarget{config_8h_ac3e413a86119db4b031458c7259e268eaad1d1622082f89626b39a197c06119e8}\label{config_8h_ac3e413a86119db4b031458c7259e268eaad1d1622082f89626b39a197c06119e8} 
+ENEMY\+\_\+\+TYPE\+\_\+2&Ennemi moyen \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ENEMY\_TYPE\_3@{ENEMY\_TYPE\_3}!config.h@{config.h}}\index{config.h@{config.h}!ENEMY\_TYPE\_3@{ENEMY\_TYPE\_3}}}\Hypertarget{config_8h_ac3e413a86119db4b031458c7259e268ea7bc73c365fd0df3e3c1eb980bac2a395}\label{config_8h_ac3e413a86119db4b031458c7259e268ea7bc73c365fd0df3e3c1eb980bac2a395} 
+ENEMY\+\_\+\+TYPE\+\_\+3&Ennemi faible/proche \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285} 
+\index{config.h@{config.h}!GameState@{GameState}}
+\index{GameState@{GameState}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{GameState}{GameState}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285}{Game\+State}}}
+
+
+
+États possibles de la machine à états du jeu. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_MENU@{GAME\_MENU}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_MENU@{GAME\_MENU}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285aa65481e2492a0d2954f4e8de6dabf01d}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285aa65481e2492a0d2954f4e8de6dabf01d} 
+GAME\+\_\+\+MENU&Menu principal \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_MODE\_SELECT@{GAME\_MODE\_SELECT}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_MODE\_SELECT@{GAME\_MODE\_SELECT}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a7466e324d0ceb0adbfa81b27aacf5478}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a7466e324d0ceb0adbfa81b27aacf5478} 
+GAME\+\_\+\+MODE\+\_\+\+SELECT&Sélection du mode (1 ou 2 joueurs) \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_KEYBINDINGS@{GAME\_KEYBINDINGS}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_KEYBINDINGS@{GAME\_KEYBINDINGS}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a1c568c264e5098af49294b0c6d8119a7}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a1c568c264e5098af49294b0c6d8119a7} 
+GAME\+\_\+\+KEYBINDINGS&Configuration des touches \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_DIFFICULTY\_SELECT@{GAME\_DIFFICULTY\_SELECT}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_DIFFICULTY\_SELECT@{GAME\_DIFFICULTY\_SELECT}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285aec6552b5f9acc557ace4ddc9a02c5968}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285aec6552b5f9acc557ace4ddc9a02c5968} 
+GAME\+\_\+\+DIFFICULTY\+\_\+\+SELECT&Sélection de la difficulté \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_HIGH\_SCORES@{GAME\_HIGH\_SCORES}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_HIGH\_SCORES@{GAME\_HIGH\_SCORES}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a28b36461d5032262a7c3b5c1c0a5ff40}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a28b36461d5032262a7c3b5c1c0a5ff40} 
+GAME\+\_\+\+HIGH\+\_\+\+SCORES&Tableau des scores \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_ADVENTURE\_SELECT@{GAME\_ADVENTURE\_SELECT}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_ADVENTURE\_SELECT@{GAME\_ADVENTURE\_SELECT}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a9f3ff2334c9898b0885720cd0a72340f}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a9f3ff2334c9898b0885720cd0a72340f} 
+GAME\+\_\+\+ADVENTURE\+\_\+\+SELECT&Sélection du niveau aventure \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_VOLUME\_SETTINGS@{GAME\_VOLUME\_SETTINGS}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_VOLUME\_SETTINGS@{GAME\_VOLUME\_SETTINGS}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a02a501c30b618d23759cdcafa196cef0}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a02a501c30b618d23759cdcafa196cef0} 
+GAME\+\_\+\+VOLUME\+\_\+\+SETTINGS&Réglage du volume \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_RUNNING@{GAME\_RUNNING}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_RUNNING@{GAME\_RUNNING}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285afa3770814c2d9fbc78876d7ba4aa36ca}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285afa3770814c2d9fbc78876d7ba4aa36ca} 
+GAME\+\_\+\+RUNNING&En cours de jeu (Niveau classique) \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_BOSS\_FIGHT@{GAME\_BOSS\_FIGHT}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_BOSS\_FIGHT@{GAME\_BOSS\_FIGHT}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a6059fa6a14b0359b63e8bdf38a71b00c}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a6059fa6a14b0359b63e8bdf38a71b00c} 
+GAME\+\_\+\+BOSS\+\_\+\+FIGHT&Combat de boss en cours \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_PAUSED@{GAME\_PAUSED}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_PAUSED@{GAME\_PAUSED}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a263d613b5188d0c835659517bccbde72}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a263d613b5188d0c835659517bccbde72} 
+GAME\+\_\+\+PAUSED&Jeu en pause \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_OVER@{GAME\_OVER}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_OVER@{GAME\_OVER}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a871723195985a4ae22d7e10d99bf8a00}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a871723195985a4ae22d7e10d99bf8a00} 
+GAME\+\_\+\+OVER&Écran de fin de partie (Défaite) \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_VICTORY@{GAME\_VICTORY}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_VICTORY@{GAME\_VICTORY}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285ad7afc6dc33479ebf9522a89fbdf5132b}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285ad7afc6dc33479ebf9522a89fbdf5132b} 
+GAME\+\_\+\+VICTORY&Écran de victoire \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GAME\_SKIN\_SELECT@{GAME\_SKIN\_SELECT}!config.h@{config.h}}\index{config.h@{config.h}!GAME\_SKIN\_SELECT@{GAME\_SKIN\_SELECT}}}\Hypertarget{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a3b4a5cd2b6d84162573437b047cb8d3d}\label{config_8h_a7899b65f1ea0f655e4bbf8d2a5714285a3b4a5cd2b6d84162573437b047cb8d3d} 
+GAME\+\_\+\+SKIN\+\_\+\+SELECT&Sélection de l\textquotesingle{}apparence du vaisseau \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{config_8h_a132f797212c3cb97adedc86763d9c9e8}\label{config_8h_a132f797212c3cb97adedc86763d9c9e8} 
+\index{config.h@{config.h}!PlayerSkin@{PlayerSkin}}
+\index{PlayerSkin@{PlayerSkin}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PlayerSkin}{PlayerSkin}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{config_8h_a132f797212c3cb97adedc86763d9c9e8}{Player\+Skin}}}
+
+
+
+Skins disponibles pour le vaisseau du joueur. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SKIN\_CLASSIC@{SKIN\_CLASSIC}!config.h@{config.h}}\index{config.h@{config.h}!SKIN\_CLASSIC@{SKIN\_CLASSIC}}}\Hypertarget{config_8h_a132f797212c3cb97adedc86763d9c9e8a5ac8a08eb1564a7f269b461eb339a832}\label{config_8h_a132f797212c3cb97adedc86763d9c9e8a5ac8a08eb1564a7f269b461eb339a832} 
+SKIN\+\_\+\+CLASSIC&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SKIN\_HEAVY@{SKIN\_HEAVY}!config.h@{config.h}}\index{config.h@{config.h}!SKIN\_HEAVY@{SKIN\_HEAVY}}}\Hypertarget{config_8h_a132f797212c3cb97adedc86763d9c9e8a5cb65fce0b7a943ca6c98c2e3511b854}\label{config_8h_a132f797212c3cb97adedc86763d9c9e8a5cb65fce0b7a943ca6c98c2e3511b854} 
+SKIN\+\_\+\+HEAVY&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SKIN\_STEALTH@{SKIN\_STEALTH}!config.h@{config.h}}\index{config.h@{config.h}!SKIN\_STEALTH@{SKIN\_STEALTH}}}\Hypertarget{config_8h_a132f797212c3cb97adedc86763d9c9e8afb1d2575400a5ea09f6c139073a04574}\label{config_8h_a132f797212c3cb97adedc86763d9c9e8afb1d2575400a5ea09f6c139073a04574} 
+SKIN\+\_\+\+STEALTH&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SKIN\_ALIEN@{SKIN\_ALIEN}!config.h@{config.h}}\index{config.h@{config.h}!SKIN\_ALIEN@{SKIN\_ALIEN}}}\Hypertarget{config_8h_a132f797212c3cb97adedc86763d9c9e8af9eddbcfc5afc83f61105c883749f905}\label{config_8h_a132f797212c3cb97adedc86763d9c9e8af9eddbcfc5afc83f61105c883749f905} 
+SKIN\+\_\+\+ALIEN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SKIN\_COUNT@{SKIN\_COUNT}!config.h@{config.h}}\index{config.h@{config.h}!SKIN\_COUNT@{SKIN\_COUNT}}}\Hypertarget{config_8h_a132f797212c3cb97adedc86763d9c9e8a23f1baf2c08b3c286f980d0b6bce6aa3}\label{config_8h_a132f797212c3cb97adedc86763d9c9e8a23f1baf2c08b3c286f980d0b6bce6aa3} 
+SKIN\+\_\+\+COUNT&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7d}\label{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7d} 
+\index{config.h@{config.h}!PowerUpType@{PowerUpType}}
+\index{PowerUpType@{PowerUpType}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PowerUpType}{PowerUpType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7d}{Power\+Up\+Type}}}
+
+
+
+Types de bonus ramassables. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POWERUP\_RAPID\_FIRE@{POWERUP\_RAPID\_FIRE}!config.h@{config.h}}\index{config.h@{config.h}!POWERUP\_RAPID\_FIRE@{POWERUP\_RAPID\_FIRE}}}\Hypertarget{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7dacbc8585b682df8ada5a02d653f29fcec}\label{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7dacbc8585b682df8ada5a02d653f29fcec} 
+POWERUP\+\_\+\+RAPID\+\_\+\+FIRE&Augmente la cadence de tir \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POWERUP\_SHIELD@{POWERUP\_SHIELD}!config.h@{config.h}}\index{config.h@{config.h}!POWERUP\_SHIELD@{POWERUP\_SHIELD}}}\Hypertarget{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7da4bd6dffce89d07e6eee2363d1c95b6fc}\label{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7da4bd6dffce89d07e6eee2363d1c95b6fc} 
+POWERUP\+\_\+\+SHIELD&Ajoute un bouclier temporaire au vaisseau \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POWERUP\_MULTI\_SHOT@{POWERUP\_MULTI\_SHOT}!config.h@{config.h}}\index{config.h@{config.h}!POWERUP\_MULTI\_SHOT@{POWERUP\_MULTI\_SHOT}}}\Hypertarget{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7dad8f55986781b81cc671e2977169a51d4}\label{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7dad8f55986781b81cc671e2977169a51d4} 
+POWERUP\+\_\+\+MULTI\+\_\+\+SHOT&Tir triple \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POWERUP\_NUKE@{POWERUP\_NUKE}!config.h@{config.h}}\index{config.h@{config.h}!POWERUP\_NUKE@{POWERUP\_NUKE}}}\Hypertarget{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7da29daa99e89806e65dffd5a0521195768}\label{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7da29daa99e89806e65dffd5a0521195768} 
+POWERUP\+\_\+\+NUKE&Détruit tous les ennemis à l\textquotesingle{}écran \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POWERUP\_LIFE@{POWERUP\_LIFE}!config.h@{config.h}}\index{config.h@{config.h}!POWERUP\_LIFE@{POWERUP\_LIFE}}}\Hypertarget{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7daa2419da81fd31a082e8feb30c6e011b6}\label{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7daa2419da81fd31a082e8feb30c6e011b6} 
+POWERUP\+\_\+\+LIFE&Donne une vie supplémentaire \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POWERUP\_REPAIR@{POWERUP\_REPAIR}!config.h@{config.h}}\index{config.h@{config.h}!POWERUP\_REPAIR@{POWERUP\_REPAIR}}}\Hypertarget{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7dad875c6506a3d426ad3b3d60055ada2a3}\label{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7dad875c6506a3d426ad3b3d60055ada2a3} 
+POWERUP\+\_\+\+REPAIR&Répare les boucliers au sol \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POWERUP\_SPEED@{POWERUP\_SPEED}!config.h@{config.h}}\index{config.h@{config.h}!POWERUP\_SPEED@{POWERUP\_SPEED}}}\Hypertarget{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7da2977a78a29c4fbc8de5af7877a29ae5e}\label{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7da2977a78a29c4fbc8de5af7877a29ae5e} 
+POWERUP\+\_\+\+SPEED&Augmente la vitesse de déplacement \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POWERUP\_COUNT@{POWERUP\_COUNT}!config.h@{config.h}}\index{config.h@{config.h}!POWERUP\_COUNT@{POWERUP\_COUNT}}}\Hypertarget{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7da9f20defe6bd5baed248407b9537c6bbb}\label{config_8h_af9ebd8dbeeabe9e4ae7deff6a184fa7da9f20defe6bd5baed248407b9537c6bbb} 
+POWERUP\+\_\+\+COUNT&Nombre total de types de powerups \\
+\hline
+
+\end{DoxyEnumFields}

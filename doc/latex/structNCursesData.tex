@@ -1,0 +1,78 @@
+\doxysection{NCurses\+Data Struct Reference}
+\hypertarget{structNCursesData}{}\label{structNCursesData}\index{NCursesData@{NCursesData}}
+
+
+Structure interne contenant les données spécifiques à Ncurses. Cette structure est stockée dans le pointeur opaque {\ttfamily view-\/\texorpdfstring{$>$}{>}data}.  
+
+
+
+
+Collaboration diagram for NCurses\+Data\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=201pt]{structNCursesData__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+WINDOW \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structNCursesData_a04db69e54fa0f557b273a2d41f3ef33f}{game\+\_\+win}}
+\item 
+WINDOW \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structNCursesData_a1b0257327a89e5a0dbf1a0ab5e88ae06}{info\+\_\+win}}
+\item 
+\mbox{\hyperlink{structNCursesKeyBindings}{NCurses\+Key\+Bindings}} \mbox{\hyperlink{structNCursesData_adaa60589fd5d4e1cd0f9cf09fc9fe738}{keybindings}}
+\item 
+bool \mbox{\hyperlink{structNCursesData_ab00c8a3d1a3e2f47caeb8317f281c4e5}{waiting\+\_\+for\+\_\+keybind}}
+\item 
+int \mbox{\hyperlink{structNCursesData_a4ea95badb130db8e1f348d8450c86db0}{pending\+\_\+key}}
+\item 
+bool \mbox{\hyperlink{structNCursesData_a6ee0ca8ef1ace5f932b31a656945196f}{keybind\+\_\+ready}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Structure interne contenant les données spécifiques à Ncurses. Cette structure est stockée dans le pointeur opaque {\ttfamily view-\/\texorpdfstring{$>$}{>}data}. 
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structNCursesData_a04db69e54fa0f557b273a2d41f3ef33f}\label{structNCursesData_a04db69e54fa0f557b273a2d41f3ef33f} 
+\index{NCursesData@{NCursesData}!game\_win@{game\_win}}
+\index{game\_win@{game\_win}!NCursesData@{NCursesData}}
+\doxysubsubsection{\texorpdfstring{game\_win}{game\_win}}
+{\footnotesize\ttfamily WINDOW\texorpdfstring{$\ast$}{*} NCurses\+Data\+::game\+\_\+win}
+
+Fenêtre principale du jeu (Zone d\textquotesingle{}action) \Hypertarget{structNCursesData_a1b0257327a89e5a0dbf1a0ab5e88ae06}\label{structNCursesData_a1b0257327a89e5a0dbf1a0ab5e88ae06} 
+\index{NCursesData@{NCursesData}!info\_win@{info\_win}}
+\index{info\_win@{info\_win}!NCursesData@{NCursesData}}
+\doxysubsubsection{\texorpdfstring{info\_win}{info\_win}}
+{\footnotesize\ttfamily WINDOW\texorpdfstring{$\ast$}{*} NCurses\+Data\+::info\+\_\+win}
+
+Fenêtre du bas (HUD\+: Score, Vies, Info) \Hypertarget{structNCursesData_a6ee0ca8ef1ace5f932b31a656945196f}\label{structNCursesData_a6ee0ca8ef1ace5f932b31a656945196f} 
+\index{NCursesData@{NCursesData}!keybind\_ready@{keybind\_ready}}
+\index{keybind\_ready@{keybind\_ready}!NCursesData@{NCursesData}}
+\doxysubsubsection{\texorpdfstring{keybind\_ready}{keybind\_ready}}
+{\footnotesize\ttfamily bool NCurses\+Data\+::keybind\+\_\+ready}
+
+Flag \+: true si pending\+\_\+key contient une nouvelle touche \Hypertarget{structNCursesData_adaa60589fd5d4e1cd0f9cf09fc9fe738}\label{structNCursesData_adaa60589fd5d4e1cd0f9cf09fc9fe738} 
+\index{NCursesData@{NCursesData}!keybindings@{keybindings}}
+\index{keybindings@{keybindings}!NCursesData@{NCursesData}}
+\doxysubsubsection{\texorpdfstring{keybindings}{keybindings}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structNCursesKeyBindings}{NCurses\+Key\+Bindings}} NCurses\+Data\+::keybindings}
+
+Mapping des touches chargé depuis fichier \Hypertarget{structNCursesData_a4ea95badb130db8e1f348d8450c86db0}\label{structNCursesData_a4ea95badb130db8e1f348d8450c86db0} 
+\index{NCursesData@{NCursesData}!pending\_key@{pending\_key}}
+\index{pending\_key@{pending\_key}!NCursesData@{NCursesData}}
+\doxysubsubsection{\texorpdfstring{pending\_key}{pending\_key}}
+{\footnotesize\ttfamily int NCurses\+Data\+::pending\+\_\+key}
+
+Code de la dernière touche brute capturée \Hypertarget{structNCursesData_ab00c8a3d1a3e2f47caeb8317f281c4e5}\label{structNCursesData_ab00c8a3d1a3e2f47caeb8317f281c4e5} 
+\index{NCursesData@{NCursesData}!waiting\_for\_keybind@{waiting\_for\_keybind}}
+\index{waiting\_for\_keybind@{waiting\_for\_keybind}!NCursesData@{NCursesData}}
+\doxysubsubsection{\texorpdfstring{waiting\_for\_keybind}{waiting\_for\_keybind}}
+{\footnotesize\ttfamily bool NCurses\+Data\+::waiting\+\_\+for\+\_\+keybind}
+
+Flag \+: true si on attend une touche pour configurer 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/view/\mbox{\hyperlink{view__ncurses_8c}{view\+\_\+ncurses.\+c}}\end{DoxyCompactItemize}

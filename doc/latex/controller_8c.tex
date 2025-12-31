@@ -1,0 +1,245 @@
+\doxysection{src/controller/controller.c File Reference}
+\hypertarget{controller_8c}{}\label{controller_8c}\index{src/controller/controller.c@{src/controller/controller.c}}
+
+
+Implémentation du Contrôleur (Logique d\textquotesingle{}interaction).  
+
+
+{\ttfamily \#include "{}controller.\+h"{}}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include "{}adventure.\+h"{}}\newline
+Include dependency graph for controller.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{controller_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structController}{Controller}}
+\begin{DoxyCompactList}\small\item\em Structure interne représentant l\textquotesingle{}état du contrôleur. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{controller_8c_a6e43e3e022bd0b514498d9a841749575}{controller\+\_\+clear\+\_\+events}} (\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}ctrl)
+\begin{DoxyCompactList}\small\item\em Nettoie les événements de la frame précédente. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{controller_8c_aef11576553c2b7cf0f465aa05b298fc2}{controller\+\_\+process\+\_\+view\+\_\+updates}} (\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}ctrl)
+\begin{DoxyCompactList}\small\item\em Point d\textquotesingle{}entrée pour les mises à jour spécifiques à la Vue. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{controller_8c_a735ce35b1cc4a5eedda434ef91580432}{controller\+\_\+create}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model, float speed\+\_\+multiplier, \mbox{\hyperlink{controller_8h_a467386d41067b285e13551fd3becd60f}{View\+Type}} view\+\_\+type)
+\begin{DoxyCompactList}\small\item\em Alloue et initialise un nouveau contrôleur. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{controller_8c_abd69090463b03c04bb67d86fcca05493}{controller\+\_\+destroy}} (\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}ctrl)
+\begin{DoxyCompactList}\small\item\em Libère la mémoire allouée pour le contrôleur. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{controller_8c_a0514b42a96c57c09d38ee593c1c52af3}{controller\+\_\+set\+\_\+view}} (\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}ctrl, void \texorpdfstring{$\ast$}{*}view)
+\begin{DoxyCompactList}\small\item\em Associe une vue (contexte opaque) au contrôleur. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{controller_8c_a504bece602767eaac048b7dfdc6f0f32}{controller\+\_\+set\+\_\+keybinding\+\_\+callbacks}} (\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}ctrl, \mbox{\hyperlink{controller_8h_a3efd5598afded5d936f5f9027d0d801a}{Get\+Key\+Callback}} get\+\_\+fn, \mbox{\hyperlink{controller_8h_a405cbc076f8bd1387dadfdab8e4da29a}{Set\+Key\+Callback}} set\+\_\+fn)
+\begin{DoxyCompactList}\small\item\em Configure les fonctions de rappel (callbacks) pour la gestion des entrées. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{controller_8c_aca0b9189675f7642fcbfd7998357ec19}{controller\+\_\+is\+\_\+running}} (const \mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}ctrl)
+\begin{DoxyCompactList}\small\item\em Vérifie si le jeu doit continuer à s\textquotesingle{}exécuter. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{controller_8c_a1adb279fdee83202d0e90cc421cd2d7e}{controller\+\_\+process\+\_\+command}} (\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}ctrl, \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153}{Command}} cmd, uint64\+\_\+t current\+\_\+time)
+\begin{DoxyCompactList}\small\item\em Traite une commande utilisateur et met à jour le modèle en conséquence. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implémentation du Contrôleur (Logique d\textquotesingle{}interaction). 
+
+
+\begin{DoxyItemize}
+\item Ce module gère la logique de contrôle du jeu, en faisant le lien entre les entrées utilisateur (abstraites) et les actions sur le modèle.
+\item \begin{DoxyNote}{Note}
+Architecture MVC Strict \+: Ce fichier n\textquotesingle{}inclut PAS "{}view.\+h"{}. Il utilise l\textquotesingle{}injection de dépendances (callbacks) pour interagir avec la vue lorsque nécessaire (ex\+: récupération des touches brutes pour le remapping). 
+\end{DoxyNote}
+
+\end{DoxyItemize}
+
+\doxysubsection{Function Documentation}
+\Hypertarget{controller_8c_a6e43e3e022bd0b514498d9a841749575}\label{controller_8c_a6e43e3e022bd0b514498d9a841749575} 
+\index{controller.c@{controller.c}!controller\_clear\_events@{controller\_clear\_events}}
+\index{controller\_clear\_events@{controller\_clear\_events}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{controller\_clear\_events()}{controller\_clear\_events()}}
+{\footnotesize\ttfamily void controller\+\_\+clear\+\_\+events (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}}]{ctrl }\end{DoxyParamCaption})}
+
+
+
+Nettoie les événements de la frame précédente. 
+
+Réinitialise la file d\textquotesingle{}événements "{}one-\/shot"{} du modèle.
+
+
+\begin{DoxyItemize}
+\item Appelle la fonction de nettoyage du modèle pour réinitialiser les flags d\textquotesingle{}événements "{}one-\/shot"{} (ex\+: son de tir, impact).
+\item 
+\begin{DoxyParams}{Parameters}
+{\em ctrl} & Pointeur vers le contrôleur. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}\Hypertarget{controller_8c_a735ce35b1cc4a5eedda434ef91580432}\label{controller_8c_a735ce35b1cc4a5eedda434ef91580432} 
+\index{controller.c@{controller.c}!controller\_create@{controller\_create}}
+\index{controller\_create@{controller\_create}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{controller\_create()}{controller\_create()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*} controller\+\_\+create (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model,  }\item[{float}]{speed\+\_\+multiplier,  }\item[{\mbox{\hyperlink{controller_8h_a467386d41067b285e13551fd3becd60f}{View\+Type}}}]{view\+\_\+type }\end{DoxyParamCaption})}
+
+
+
+Alloue et initialise un nouveau contrôleur. 
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em model} & Pointeur vers le modèle de jeu existant. \\
+\hline
+{\em speed\+\_\+multiplier} & Facteur d\textquotesingle{}ajustement de la vitesse (ex\+: 1.\+0 pour 60fps). \\
+\hline
+{\em view\+\_\+type} & Type de la vue utilisée (SDL/\+NCURSES) pour d\textquotesingle{}éventuels ajustements spécifiques. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Controller\texorpdfstring{$\ast$}{*} Pointeur vers la nouvelle instance ou NULL si échec. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}\Hypertarget{controller_8c_abd69090463b03c04bb67d86fcca05493}\label{controller_8c_abd69090463b03c04bb67d86fcca05493} 
+\index{controller.c@{controller.c}!controller\_destroy@{controller\_destroy}}
+\index{controller\_destroy@{controller\_destroy}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{controller\_destroy()}{controller\_destroy()}}
+{\footnotesize\ttfamily void controller\+\_\+destroy (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}}]{ctrl }\end{DoxyParamCaption})}
+
+
+
+Libère la mémoire allouée pour le contrôleur. 
+
+Détruit l\textquotesingle{}instance du contrôleur et libère les ressources associées.
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em ctrl} & Pointeur vers le contrôleur à détruire. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}\Hypertarget{controller_8c_aca0b9189675f7642fcbfd7998357ec19}\label{controller_8c_aca0b9189675f7642fcbfd7998357ec19} 
+\index{controller.c@{controller.c}!controller\_is\_running@{controller\_is\_running}}
+\index{controller\_is\_running@{controller\_is\_running}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{controller\_is\_running()}{controller\_is\_running()}}
+{\footnotesize\ttfamily bool controller\+\_\+is\+\_\+running (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}}]{ctrl }\end{DoxyParamCaption})}
+
+
+
+Vérifie si le jeu doit continuer à s\textquotesingle{}exécuter. 
+
+Indique si l\textquotesingle{}application doit continuer à s\textquotesingle{}exécuter.
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em ctrl} & Pointeur vers le contrôleur. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Si la boucle de jeu doit continuer. 
+
+false Si l\textquotesingle{}utilisateur a demandé à quitter. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}\Hypertarget{controller_8c_a1adb279fdee83202d0e90cc421cd2d7e}\label{controller_8c_a1adb279fdee83202d0e90cc421cd2d7e} 
+\index{controller.c@{controller.c}!controller\_process\_command@{controller\_process\_command}}
+\index{controller\_process\_command@{controller\_process\_command}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{controller\_process\_command()}{controller\_process\_command()}}
+{\footnotesize\ttfamily void controller\+\_\+process\+\_\+command (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}}]{ctrl,  }\item[{\mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153}{Command}}}]{cmd,  }\item[{uint64\+\_\+t}]{current\+\_\+time }\end{DoxyParamCaption})}
+
+
+
+Traite une commande utilisateur et met à jour le modèle en conséquence. 
+
+Traite une commande utilisateur abstraite.
+
+
+\begin{DoxyItemize}
+\item C\textquotesingle{}est le cœur logique du contrôleur. Il contient une machine à états qui détermine l\textquotesingle{}action à effectuer selon l\textquotesingle{}état actuel du jeu (Menu, Jeu, Pause...).
+\item 
+\begin{DoxyParams}{Parameters}
+{\em ctrl} & Pointeur vers le contrôleur. \\
+\hline
+{\em cmd} & La commande abstraite reçue (ex\+: CMD\+\_\+\+MOVE\+\_\+\+LEFT). \\
+\hline
+{\em current\+\_\+time} & Le temps actuel en millisecondes (pour la gestion des délais). \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}\Hypertarget{controller_8c_aef11576553c2b7cf0f465aa05b298fc2}\label{controller_8c_aef11576553c2b7cf0f465aa05b298fc2} 
+\index{controller.c@{controller.c}!controller\_process\_view\_updates@{controller\_process\_view\_updates}}
+\index{controller\_process\_view\_updates@{controller\_process\_view\_updates}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{controller\_process\_view\_updates()}{controller\_process\_view\_updates()}}
+{\footnotesize\ttfamily void controller\+\_\+process\+\_\+view\+\_\+updates (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}}]{ctrl }\end{DoxyParamCaption})}
+
+
+
+Point d\textquotesingle{}entrée pour les mises à jour spécifiques à la Vue. 
+
+Point d\textquotesingle{}entrée pour les mises à jour spécifiques à la Vue (Audio/\+Système).
+
+
+\begin{DoxyItemize}
+\item \begin{DoxyNote}{Note}
+En architecture MVC Strict, cette fonction ne fait rien directement, car la Vue gère ses propres sorties (Audio/\+Graphisme) en observant le modèle. Elle est conservée pour la compatibilité de l\textquotesingle{}interface publique.
+\end{DoxyNote}
+
+\item 
+\begin{DoxyParams}{Parameters}
+{\em ctrl} & Pointeur vers le contrôleur. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}\Hypertarget{controller_8c_a504bece602767eaac048b7dfdc6f0f32}\label{controller_8c_a504bece602767eaac048b7dfdc6f0f32} 
+\index{controller.c@{controller.c}!controller\_set\_keybinding\_callbacks@{controller\_set\_keybinding\_callbacks}}
+\index{controller\_set\_keybinding\_callbacks@{controller\_set\_keybinding\_callbacks}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{controller\_set\_keybinding\_callbacks()}{controller\_set\_keybinding\_callbacks()}}
+{\footnotesize\ttfamily void controller\+\_\+set\+\_\+keybinding\+\_\+callbacks (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}}]{ctrl,  }\item[{\mbox{\hyperlink{controller_8h_a3efd5598afded5d936f5f9027d0d801a}{Get\+Key\+Callback}}}]{get\+\_\+fn,  }\item[{\mbox{\hyperlink{controller_8h_a405cbc076f8bd1387dadfdab8e4da29a}{Set\+Key\+Callback}}}]{set\+\_\+fn }\end{DoxyParamCaption})}
+
+
+
+Configure les fonctions de rappel (callbacks) pour la gestion des entrées. 
+
+Configure les fonctions de rappel (callbacks) pour la gestion des touches.
+
+
+\begin{DoxyItemize}
+\item C\textquotesingle{}est le mécanisme clé du découplage \+: le contrôleur reçoit des pointeurs de fonctions pour effectuer des actions sur la vue sans connaître la définition de la vue.
+\item 
+\begin{DoxyParams}{Parameters}
+{\em ctrl} & Pointeur vers le contrôleur. \\
+\hline
+{\em get\+\_\+fn} & Fonction pour récupérer une touche brute pressée. \\
+\hline
+{\em set\+\_\+fn} & Fonction pour enregistrer une nouvelle configuration de touche. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}\Hypertarget{controller_8c_a0514b42a96c57c09d38ee593c1c52af3}\label{controller_8c_a0514b42a96c57c09d38ee593c1c52af3} 
+\index{controller.c@{controller.c}!controller\_set\_view@{controller\_set\_view}}
+\index{controller\_set\_view@{controller\_set\_view}!controller.c@{controller.c}}
+\doxysubsubsection{\texorpdfstring{controller\_set\_view()}{controller\_set\_view()}}
+{\footnotesize\ttfamily void controller\+\_\+set\+\_\+view (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structController}{Controller}} \texorpdfstring{$\ast$}{*}}]{ctrl,  }\item[{void \texorpdfstring{$\ast$}{*}}]{view }\end{DoxyParamCaption})}
+
+
+
+Associe une vue (contexte opaque) au contrôleur. 
+
+Associe une vue au contrôleur (Contexte opaque).
+
+
+\begin{DoxyItemize}
+\item Ce pointeur \textquotesingle{}view\textquotesingle{} sera passé comme argument \textquotesingle{}context\textquotesingle{} lors de l\textquotesingle{}appel des callbacks (get\+\_\+pending\+\_\+key\+\_\+fn, etc.).
+\item 
+\begin{DoxyParams}{Parameters}
+{\em ctrl} & Pointeur vers le contrôleur. \\
+\hline
+{\em view} & Pointeur générique (void\texorpdfstring{$\ast$}{*}) vers la vue. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}

@@ -1,0 +1,20 @@
+<map id="include/view.h" name="include/view.h">
+<area shape="rect" id="Node000001" title="Interface polymorphique pour les Vues (Ncurses / SDL)." alt="" coords="113,5,227,31"/>
+<area shape="rect" id="Node000002" href="$model_8h.html" title="Définition du Modèle (MVC) : Structures de données et logique métier du jeu." alt="" coords="151,152,226,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,30,189,78,192,138,187,138,183,79,171,32"/>
+<area shape="rect" id="Node000003" href="$config_8h.html" title="Fichier de configuration global du jeu. Contient les constantes, les dimensions, les paramètres de ga..." alt="" coords="5,225,79,251"/>
+<area shape="poly" id="edge11_Node000001_Node000003" title=" " alt="" coords="136,33,100,52,83,65,70,80,54,113,45,148,42,212,37,211,40,147,49,111,65,77,80,61,97,47,133,28"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="289,225,360,251"/>
+<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="180,29,310,212,306,215,176,33"/>
+<area shape="rect" id="Node000007" href="$controller_8h.html" title="Définition du Contrôleur (Logique d&#39;interaction)." alt="" coords="80,79,175,104"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="165,32,143,68,139,66,161,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="166,180,79,222,77,217,164,175"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="122,299,205,324"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="177,179,159,200,145,226,142,241,143,256,152,285,147,287,138,257,137,241,139,224,155,197,173,176"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="212,175,292,217,289,221,209,180"/>
+<area shape="rect" id="Node000006" href="$keybindings_8h.html" title="Gestion de la configuration des touches (persistance et mapping). Définit les structures et fonctions..." alt="" coords="154,225,266,251"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="195,177,205,211,200,213,190,178"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="205,252,181,289,176,286,200,250"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="139,103,172,140,168,143,135,106"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="123,106,58,215,54,212,118,103"/>
+</map>

@@ -1,0 +1,79 @@
+\doxysection{audio.\+h}
+\hypertarget{audio_8h_source}{}\label{audio_8h_source}\index{include/audio.h@{include/audio.h}}
+\mbox{\hyperlink{audio_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#ifndef\ AUDIO\_H}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ AUDIO\_H}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ababde7868bec2e59fa05b860e5910d6f}{SOUND\_SHOOT\_PLAYER}},}
+\DoxyCodeLine{00022\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a66bcc3ec9eebd52b188d5f24464c7ca2}{SOUND\_SHOOT\_ALIEN}},}
+\DoxyCodeLine{00023\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a77a98b94d60cb057da137ff28087d08b}{SOUND\_SHOOT\_BOSS}},}
+\DoxyCodeLine{00024\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a5ce5d8f9408d6b4f515b3c8a497ac8a2}{SOUND\_ALIEN\_DEAD}},}
+\DoxyCodeLine{00025\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a3a35c0d36e8d620b510006e487009dd0}{SOUND\_PLAYER\_DEAD}},}
+\DoxyCodeLine{00026\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3adc58a21f713ecb169dfc59e94ba7c3c9}{SOUND\_BOSS\_DEAD}},}
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3aca725753b6f8f0590d82cb19ef6d1d26}{SOUND\_LEVEL\_COMPLETE}},}
+\DoxyCodeLine{00028\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ae3195872bec866cc45309138f324e347}{SOUND\_GAME\_OVER}},}
+\DoxyCodeLine{00029\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ac81226bc943fe817aa87bf5f39ee230d}{SOUND\_NUKE\_SPAWN}},}
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a7a5ef09eec6c88b189ccfcf45d3e6f9b}{SOUND\_NUKE\_EXPLOSION}},}
+\DoxyCodeLine{00031\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3af3d7e4bc70baffce84b7b777f6beae25}{SOUND\_PICKUP\_LIFE}},}
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ad267a75d331fd430b663453a84225fa1}{SOUND\_PICKUP\_SHIELD}},}
+\DoxyCodeLine{00033\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ad330faaba60912f6076428d349d791bd}{SOUND\_PICKUP\_RAPID}},}
+\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a2000cd77e83d39071b7994ef42990f35}{SOUND\_PICKUP\_MULTI}},}
+\DoxyCodeLine{00035\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a1575c4af8dc101f4caea70558dfe1a7b}{SOUND\_PICKUP\_REPAIR}},}
+\DoxyCodeLine{00036\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a71616025cdaaee732522d631a87e3335}{SOUND\_PICKUP\_SPEED}},}
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a56d2a122439a03badc6b2075c31ef740}{SOUND\_MENU\_MOVE}},}
+\DoxyCodeLine{00038\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ae6588940875d6518f822612372ada1ff}{SOUND\_MENU\_SELECT}},}
+\DoxyCodeLine{00039\ \ \ \ \ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a56fdf300a1dd440469069568b5c5587e}{SOUND\_ALIEN\_MOVE}}}
+\DoxyCodeLine{00040\ \}\ \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3}{SoundType}};}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00045\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0ab4d3d172a7e11aedaf76d8c96aae231a}{MUSIC\_NONE}},}
+\DoxyCodeLine{00047\ \ \ \ \ \mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0a9a26e33167c3ebc952b545609f6e13ad}{MUSIC\_BACKGROUND}},}
+\DoxyCodeLine{00048\ \ \ \ \ \mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0a39cbe5da49d9b9e7a62ff6d8d6b07149}{MUSIC\_BOSS}},}
+\DoxyCodeLine{00049\ \ \ \ \ \mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0ab2ddd126a9b0f79ddf87b33dc446b852}{MUSIC\_MENU}},}
+\DoxyCodeLine{00050\ \ \ \ \ \mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0a99ea4229247a9f4af8dc40d6b49a817e}{MUSIC\_CINEMATIC}}}
+\DoxyCodeLine{00051\ \}\ \mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0}{MusicType}};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00054\ \textcolor{comment}{//\ COMPILATION\ AVEC\ SDL\ (Interface\ vers\ audio.c)}}
+\DoxyCodeLine{00055\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#ifdef\ USE\_SDL}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00062\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{audio_8c_a2aea3b1c0f739873400b1e67aa64ab91}{audio\_init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00067\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{audio_8c_a651f2f285e83fbc730ac0bc610ed6b60}{audio\_cleanup}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00073\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{audio_8c_a9cf507c0eb2b983f5009c503e1c73cbc}{audio\_play\_sound}}(\mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3}{SoundType}}\ type);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00079\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{audio_8c_afef404edac031e74233f9dc0541a2ea8}{audio\_play\_music}}(\mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0}{MusicType}}\ type);}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00087\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{audio_8c_a1c8b27cc3d9fee7c7fb663476e1be0e6}{audio\_set\_volume}}(\textcolor{keywordtype}{float}\ volume);}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00093\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{audio_8c_a8054fcbfc8beed4aebff49d5bdd48aea}{audio\_get\_volume}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00099\ \textcolor{keywordtype}{void}\ audio\_increase\_volume(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00105\ \textcolor{keywordtype}{void}\ audio\_decrease\_volume(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00108\ \textcolor{comment}{//\ COMPILATION\ SANS\ SDL\ (Fonctions\ "{}bouchons"{}\ /\ Stubs)}}
+\DoxyCodeLine{00109\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00118\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{audio_8c_a2aea3b1c0f739873400b1e67aa64ab91}{audio\_init}}(\textcolor{keywordtype}{void})\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};\ \}}
+\DoxyCodeLine{00119\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{audio_8c_a651f2f285e83fbc730ac0bc610ed6b60}{audio\_cleanup}}(\textcolor{keywordtype}{void})\ \{\}}
+\DoxyCodeLine{00120\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{audio_8c_a9cf507c0eb2b983f5009c503e1c73cbc}{audio\_play\_sound}}(\mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3}{SoundType}}\ type)\ \{\ (void)type;\ \}}
+\DoxyCodeLine{00121\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{audio_8c_afef404edac031e74233f9dc0541a2ea8}{audio\_play\_music}}(\mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0}{MusicType}}\ type)\ \{\ (void)type;\ \}}
+\DoxyCodeLine{00122\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{audio_8c_a1c8b27cc3d9fee7c7fb663476e1be0e6}{audio\_set\_volume}}(\textcolor{keywordtype}{float}\ volume)\ \{\ (void)volume;\ \}}
+\DoxyCodeLine{00123\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{audio_8c_a8054fcbfc8beed4aebff49d5bdd48aea}{audio\_get\_volume}}(\textcolor{keywordtype}{void})\ \{\ \textcolor{keywordflow}{return}\ 0.0f;\ \}}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ USE\_SDL}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ AUDIO\_H}}
+
+\end{DoxyCode}

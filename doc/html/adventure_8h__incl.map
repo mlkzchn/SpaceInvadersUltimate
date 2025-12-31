@@ -1,0 +1,7 @@
+<map id="include/adventure.h" name="include/adventure.h">
+<area shape="rect" id="Node000001" title="Gestion du mode Aventure, de la progression, des niveaux et des boss. Ce module gère la logique spéci..." alt="" coords="22,5,173,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,88,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,33,65,69,61,66,87,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="113,79,183,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="108,29,134,66,130,69,104,33"/>
+</map>

@@ -1,0 +1,35 @@
+{
+   SDL3_X11_Keyboard
+   Memcheck:Leak
+   ...
+   fun:X11_InitKeyboard
+}
+
+{
+   SDL3_X11_Modes
+   Memcheck:Leak
+   ...
+   fun:X11_InitModes
+}
+
+{
+   SDL_Mixer_ID3
+   Memcheck:Leak
+   ...
+   fun:MIX_LoadAudio
+}
+{
+   SDL3_X11_ContentScale
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   fun:X11_GetGlobalContentScale
+}
+
+{
+   SDL3_X11_ContentScale_Device
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   fun:X11_GetGlobalContentScaleForDevice
+}

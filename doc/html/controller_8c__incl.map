@@ -1,0 +1,23 @@
+<map id="src/controller/controller.c" name="src/controller/controller.c">
+<area shape="rect" id="Node000001" title="Implémentation du Contrôleur (Logique d&#39;interaction)." alt="" coords="149,5,332,31"/>
+<area shape="rect" id="Node000002" href="$controller_8h.html" title="Définition du Contrôleur (Logique d&#39;interaction)." alt="" coords="73,79,168,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,33,154,74,151,69,220,28"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="205,79,276,104"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="243,31,243,65,238,65,238,31"/>
+<area shape="rect" id="Node000009" href="$adventure_8h.html" title="Gestion du mode Aventure, de la progression, des niveaux et des boss. Ce module gère la logique spéci..." alt="" coords="275,152,375,177"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="253,29,290,77,318,138,313,140,285,80,249,33"/>
+<area shape="rect" id="Node000003" href="$model_8h.html" title="Définition du Modèle (MVC) : Structures de données et logique métier du jeu." alt="" coords="83,152,158,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="123,104,123,138,118,138,118,104"/>
+<area shape="rect" id="Node000004" href="$config_8h.html" title="Fichier de configuration global du jeu. Contient les constantes, les dimensions, les paramètres de ga..." alt="" coords="5,225,79,251"/>
+<area shape="poly" id="edge8_Node000002_Node000004" title=" " alt="" coords="111,106,92,127,74,153,60,184,50,213,45,211,55,182,69,151,88,124,107,103"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="110,179,67,218,63,214,106,175"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="169,299,251,324"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="124,177,130,211,144,249,162,271,182,289,179,293,158,275,140,252,124,213,119,178"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="289,225,360,251"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="154,175,280,218,278,223,153,180"/>
+<area shape="rect" id="Node000007" href="$keybindings_8h.html" title="Gestion de la configuration des touches (persistance et mapping). Définit les structures et fonctions..." alt="" coords="154,225,266,251"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="137,175,186,214,183,219,133,179"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="213,251,213,285,207,285,207,251"/>
+<area shape="poly" id="edge11_Node000009_Node000005" title=" " alt="" coords="341,175,357,191,372,210,380,231,380,242,375,252,353,275,325,291,295,302,266,308,265,303,294,297,323,286,349,271,370,249,374,240,375,231,368,212,353,194,338,179"/>
+<area shape="poly" id="edge12_Node000009_Node000006" title=" " alt="" coords="327,178,327,212,322,212,322,178"/>
+</map>

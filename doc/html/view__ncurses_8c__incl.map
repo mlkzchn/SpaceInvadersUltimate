@@ -1,0 +1,36 @@
+<map id="src/view/view_ncurses.c" name="src/view/view_ncurses.c">
+<area shape="rect" id="Node000001" title="Implémentation de la Vue pour terminaux (Ncurses). Gère l&#39;affichage en caractères ASCII,..." alt="" coords="358,5,536,31"/>
+<area shape="rect" id="Node000002" href="$view_8h.html" title="Interface polymorphique pour les Vues (Ncurses / SDL)." alt="" coords="148,79,212,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="405,33,227,81,225,75,404,28"/>
+<area shape="rect" id="Node000004" href="$config_8h.html" title="Fichier de configuration global du jeu. Contient les constantes, les dimensions, les paramètres de ga..." alt="" coords="9,299,82,324"/>
+<area shape="poly" id="edge13_Node000001_Node000004" title=" " alt="" coords="358,30,251,48,193,63,137,81,69,106,44,123,21,153,11,178,8,199,19,250,34,286,29,288,14,251,3,200,5,177,17,151,40,119,67,101,136,76,191,57,250,43,357,25"/>
+<area shape="rect" id="Node000007" href="$keybindings_8h.html" title="Gestion de la configuration des touches (persistance et mapping). Définit les structures et fonctions..." alt="" coords="346,299,458,324"/>
+<area shape="poly" id="edge18_Node000001_Node000007" title=" " alt="" coords="446,32,435,79,417,194,407,285,401,285,412,193,430,78,441,30"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="445,79,529,104"/>
+<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="456,30,476,65,472,68,451,32"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="553,79,624,104"/>
+<area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="471,28,554,70,552,75,469,33"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="648,79,718,104"/>
+<area shape="poly" id="edge16_Node000001_Node000011" title=" " alt="" coords="486,28,635,73,634,78,484,33"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="742,79,813,104"/>
+<area shape="poly" id="edge17_Node000001_Node000012" title=" " alt="" coords="505,28,730,76,728,81,504,33"/>
+<area shape="rect" id="Node000013" href="$adventure_8h.html" title="Gestion du mode Aventure, de la progression, des niveaux et des boss. Ce module gère la logique spéci..." alt="" coords="269,225,369,251"/>
+<area shape="poly" id="edge19_Node000001_Node000013" title=" " alt="" coords="435,33,413,54,391,80,370,115,353,151,329,213,324,211,348,149,365,112,386,77,409,50,431,29"/>
+<area shape="rect" id="Node000003" href="$model_8h.html" title="Définition du Modèle (MVC) : Structures de données et logique métier du jeu." alt="" coords="119,225,194,251"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="181,105,163,212,158,211,176,104"/>
+<area shape="poly" id="edge12_Node000002_Node000004" title=" " alt="" coords="148,98,120,104,89,114,60,130,37,153,25,186,23,221,29,256,38,285,33,286,24,257,18,222,19,185,33,151,57,126,87,109,118,99,147,93"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="196,299,266,324"/>
+<area shape="poly" id="edge11_Node000002_Node000006" title=" " alt="" coords="186,104,228,284,223,286,181,105"/>
+<area shape="rect" id="Node000008" href="$controller_8h.html" title="Définition du Contrôleur (Logique d&#39;interaction)." alt="" coords="48,152,142,177"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="168,106,121,145,118,141,165,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="140,253,77,293,74,289,137,248"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="267,372,350,397"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="160,251,166,286,174,305,185,322,218,349,255,366,253,371,215,353,181,326,169,307,161,287,155,252"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="170,249,211,287,207,291,167,253"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="195,248,350,292,348,297,193,253"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="388,326,336,366,333,361,385,322"/>
+<area shape="poly" id="edge9_Node000008_Node000003" title=" " alt="" coords="107,176,139,213,135,217,103,179"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="94,179,57,287,51,285,89,177"/>
+<area shape="poly" id="edge20_Node000013_Node000005" title=" " alt="" coords="321,251,313,358,308,358,316,251"/>
+<area shape="poly" id="edge21_Node000013_Node000006" title=" " alt="" coords="307,253,258,292,254,288,303,249"/>
+</map>

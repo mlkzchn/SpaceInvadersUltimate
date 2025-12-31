@@ -1,0 +1,50 @@
+<map id="GameModel" name="GameModel">
+<area shape="rect" id="Node000001" title="Structure principale (Racine) du Modèle. Contient l&#39;intégralité de l&#39;état du jeu." alt="" coords="1039,407,1140,433"/>
+<area shape="rect" id="Node000002" href="$structPlayer.html" title="Structure complète d&#39;un joueur." alt="" coords="307,78,370,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="383,75,507,47,589,36,677,31,769,35,859,53,902,67,943,86,981,110,1017,140,1031,160,1044,191,1066,269,1089,407,1084,408,1060,271,1039,193,1027,163,1013,143,978,114,940,91,900,72,858,58,768,41,677,36,589,41,508,52,384,80"/>
+<area shape="rect" id="Node000003" href="$structPosition.html" title="Représente une position 2D (x, y)." alt="" coords="5,305,80,330"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="41,291,44,253,53,207,72,161,85,140,102,122,126,106,152,94,209,81,263,79,307,83,307,88,263,85,209,87,154,99,129,110,106,126,89,143,76,163,58,208,49,253,47,291"/>
+<area shape="rect" id="Node000004" href="$structEnemy.html" title="Représente un ennemi standard (Alien)." alt="" coords="609,130,676,155"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="49,290,68,246,83,223,102,203,116,195,128,191,156,187,287,166,416,152,609,141,609,146,417,157,287,171,156,192,129,196,118,199,106,207,88,226,73,249,54,293"/>
+<area shape="rect" id="Node000005" href="$structProjectile.html" title="Représente un projectile (Laser)." alt="" coords="297,191,380,217"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="54,291,74,261,103,235,152,214,204,202,255,198,297,198,297,203,255,203,205,208,153,219,105,240,78,265,58,294"/>
+<area shape="rect" id="Node000006" href="$structShield.html" title="Représente un bouclier destructible (Bunker)." alt="" coords="611,243,674,269"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="90,298,104,295,156,289,611,255,611,261,156,295,104,300,92,303"/>
+<area shape="rect" id="Node000007" href="$structExplosion.html" title="Représente une explosion active." alt="" coords="296,338,381,363"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="91,331,105,335,156,343,207,347,296,349,296,354,207,352,155,348,103,340,89,337"/>
+<area shape="rect" id="Node000008" href="$structParticle.html" title="Représente une particule (système SDL)." alt="" coords="179,639,249,665"/>
+<area shape="poly" id="edge12_Node000008_Node000003" title=" " alt="" coords="51,343,69,427,85,476,106,524,128,558,154,590,200,637,196,641,150,594,124,562,102,527,80,478,64,428,45,344"/>
+<area shape="rect" id="Node000010" href="$structPowerUp.html" title="Représente un bonus (PowerUp) au sol ou en chute." alt="" coords="603,411,683,437"/>
+<area shape="poly" id="edge15_Node000010_Node000003" title=" " alt="" coords="80,334,157,370,226,393,296,408,381,418,466,422,602,423,602,428,466,428,381,423,296,413,224,399,155,374,77,339"/>
+<area shape="rect" id="Node000011" href="$structBoss.html" title="Représente un Boss." alt="" coords="187,305,241,330"/>
+<area shape="poly" id="edge17_Node000011_Node000003" title=" " alt="" coords="94,315,187,315,187,320,94,320"/>
+<area shape="rect" id="Node000018" href="$structAdventureBoss.html" title="Données dynamiques d&#39;un boss actif. Étend la structure Boss standard avec des données spécifiques à l..." alt="" coords="418,467,538,493"/>
+<area shape="poly" id="edge26_Node000018_Node000003" title=" " alt="" coords="53,342,72,394,87,422,106,446,129,463,157,471,226,483,296,487,418,484,418,489,296,492,225,488,155,476,126,468,102,450,82,425,67,396,48,344"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="689,131,759,123,846,123,891,129,936,140,978,158,1016,183,1040,208,1058,238,1071,270,1081,302,1090,364,1091,407,1086,407,1084,364,1075,304,1066,271,1053,240,1036,211,1013,187,976,163,934,145,890,134,846,128,760,128,690,136"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="394,198,538,193,723,195,815,202,899,213,968,231,995,243,1016,257,1048,293,1069,335,1082,376,1089,407,1083,408,1077,377,1064,337,1043,296,1013,261,993,248,966,236,898,219,814,207,722,201,538,198,394,203"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="687,247,755,242,841,243,886,249,932,259,975,275,1016,296,1043,321,1064,352,1087,406,1082,408,1059,354,1039,325,1013,301,973,280,930,265,885,255,840,249,755,247,688,252"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="395,351,712,372,887,386,1015,400,1039,405,1038,410,1014,405,887,391,712,377,395,356"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="264,656,430,675,538,685,653,691,766,692,869,685,954,669,987,657,1013,642,1035,620,1053,593,1066,563,1075,532,1084,475,1086,433,1091,433,1089,475,1080,534,1071,565,1057,595,1040,623,1016,646,990,662,956,674,870,690,766,697,653,696,538,690,429,681,263,661"/>
+<area shape="rect" id="Node000009" href="$structVelocity.html" title="Représente un vecteur vitesse 2D." alt="" coords="5,639,80,665"/>
+<area shape="poly" id="edge13_Node000008_Node000009" title=" " alt="" coords="94,649,178,649,178,655,94,655"/>
+<area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="697,421,1039,418,1039,423,697,426"/>
+<area shape="poly" id="edge16_Node000001_Node000011" title=" " alt="" coords="255,316,451,327,711,344,870,360,943,362,975,365,1016,375,1046,389,1072,405,1070,409,1044,393,1014,380,975,370,943,368,869,365,710,349,451,332,255,322"/>
+<area shape="poly" id="edge25_Node000018_Node000011" title=" " alt="" coords="240,337,298,384,378,431,448,465,446,470,375,436,294,389,236,341"/>
+<area shape="rect" id="Node000012" href="$structGameEvents.html" title="Liste des événements survenus durant la frame courante. Utilisé par la Vue et l&#39;Audio pour déclencher..." alt="" coords="749,518,855,543"/>
+<area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="868,528,940,519,978,508,1013,494,1033,480,1051,464,1077,432,1081,435,1055,467,1037,484,1016,498,980,514,942,524,869,533"/>
+<area shape="rect" id="Node000013" href="$structGameStats.html" title="Statistiques de la partie en cours." alt="" coords="755,567,849,593"/>
+<area shape="poly" id="edge19_Node000001_Node000013" title=" " alt="" coords="863,582,899,580,939,575,978,564,1013,546,1040,520,1060,488,1082,432,1087,434,1065,491,1044,523,1016,550,980,569,940,580,900,586,863,587"/>
+<area shape="rect" id="Node000014" href="$structDifficultySettings.html" title="Paramètres ajustables selon la difficulté choisie." alt="" coords="735,617,869,642"/>
+<area shape="poly" id="edge20_Node000001_Node000014" title=" " alt="" coords="883,636,916,635,951,629,984,619,1013,602,1032,584,1047,562,1068,514,1080,467,1085,433,1090,433,1085,468,1073,516,1052,565,1036,587,1016,606,986,624,952,635,917,640,883,641"/>
+<area shape="rect" id="Node000015" href="$structAdventureMode.html" title="État global du mode Aventure. Conteneur principal pour toutes les données du module Aventure." alt="" coords="739,469,865,494"/>
+<area shape="poly" id="edge21_Node000001_Node000015" title=" " alt="" coords="878,474,945,466,1014,451,1063,431,1065,435,1015,456,946,471,879,479"/>
+<area shape="rect" id="Node000016" href="$structAdventureProgress.html" title="État de progression du joueur (sauvegardable). Structure sérialisée pour sauvegarder/charger la parti..." alt="" coords="405,615,551,641"/>
+<area shape="poly" id="edge22_Node000015_Node000016" title=" " alt="" coords="564,637,602,636,640,631,677,619,709,598,718,588,721,577,721,554,721,529,724,516,733,504,748,492,751,496,737,507,729,519,726,530,727,554,727,578,722,590,712,602,679,623,642,636,602,642,564,642"/>
+<area shape="rect" id="Node000017" href="$structAdventureLevel.html" title="Configuration statique d&#39;un niveau. Contient toutes les constantes d&#39;équilibrage pour un niveau donné..." alt="" coords="416,566,540,591"/>
+<area shape="poly" id="edge23_Node000015_Node000017" title=" " alt="" coords="554,578,592,575,632,568,672,556,709,538,717,530,721,522,725,513,733,503,753,492,755,496,736,507,729,516,725,524,721,534,712,542,674,561,634,573,593,580,554,583"/>
+<area shape="poly" id="edge24_Node000015_Node000018" title=" " alt="" coords="552,478,739,478,739,484,552,483"/>
+<area shape="rect" id="Node000019" href="$structWorldTransition.html" title="Gestion de l&#39;animation de transition entre les mondes. Gère l&#39;effet visuel &quot;Warp Speed&quot; ou changement..." alt="" coords="417,517,539,542"/>
+<area shape="poly" id="edge27_Node000015_Node000019" title=" " alt="" coords="553,520,710,499,747,491,748,497,711,504,554,525"/>
+<area shape="rect" id="Node000020" href="$structKeyBindings.html" title="Mapping des touches pour l&#39;interface SDL. Stocke les Scancodes SDL sous forme d&#39;entiers (int) pour év..." alt="" coords="751,718,853,743"/>
+<area shape="poly" id="edge28_Node000001_Node000020" title=" " alt="" coords="867,741,904,743,943,741,980,731,1013,711,1028,691,1041,660,1063,578,1077,493,1084,433,1089,433,1082,494,1068,579,1046,662,1033,694,1016,715,982,736,943,746,904,748,867,746"/>
+</map>

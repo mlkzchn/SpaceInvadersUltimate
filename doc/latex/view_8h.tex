@@ -1,0 +1,83 @@
+\doxysection{include/view.h File Reference}
+\hypertarget{view_8h}{}\label{view_8h}\index{include/view.h@{include/view.h}}
+
+
+Interface polymorphique pour les Vues (Ncurses / SDL).  
+
+
+{\ttfamily \#include "{}model.\+h"{}}\newline
+{\ttfamily \#include "{}controller.\+h"{}}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include "{}config.\+h"{}}\newline
+Include dependency graph for view.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=346pt]{view_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{view_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structView}{View}}
+\begin{DoxyCompactList}\small\item\em Structure définissant le contrat d\textquotesingle{}une Vue (Interface). Contient des pointeurs de fonctions pour simuler le polymorphisme en C. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{structView}{View}} \mbox{\hyperlink{view_8h_a5375fb36a449d2445b3fc4475137fcf0}{View}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{view_8h_a52e19a47302823ddcb4de858da0cefa4}{destroy\+\_\+sdl\+\_\+view}} (\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view)
+\begin{DoxyCompactList}\small\item\em Helper pour détruire proprement une vue SDL depuis l\textquotesingle{}extérieur. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface polymorphique pour les Vues (Ncurses / SDL). 
+
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{view_8h_a5375fb36a449d2445b3fc4475137fcf0}\label{view_8h_a5375fb36a449d2445b3fc4475137fcf0} 
+\index{view.h@{view.h}!View@{View}}
+\index{View@{View}!view.h@{view.h}}
+\doxysubsubsection{\texorpdfstring{View}{View}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structView}{View}} \mbox{\hyperlink{structView}{View}}}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{view_8h_a52e19a47302823ddcb4de858da0cefa4}\label{view_8h_a52e19a47302823ddcb4de858da0cefa4} 
+\index{view.h@{view.h}!destroy\_sdl\_view@{destroy\_sdl\_view}}
+\index{destroy\_sdl\_view@{destroy\_sdl\_view}!view.h@{view.h}}
+\doxysubsubsection{\texorpdfstring{destroy\_sdl\_view()}{destroy\_sdl\_view()}}
+{\footnotesize\ttfamily void destroy\+\_\+sdl\+\_\+view (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}}]{view }\end{DoxyParamCaption})}
+
+
+
+Helper pour détruire proprement une vue SDL depuis l\textquotesingle{}extérieur. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em view} & La vue à détruire.\\
+\hline
+\end{DoxyParams}
+Helper pour détruire proprement une vue SDL depuis l\textquotesingle{}extérieur.
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em view} & Pointeur vers l\textquotesingle{}objet \doxylink{structView}{View} à détruire. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}

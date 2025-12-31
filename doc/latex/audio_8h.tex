@@ -1,0 +1,197 @@
+\doxysection{include/audio.h File Reference}
+\hypertarget{audio_8h}{}\label{audio_8h}\index{include/audio.h@{include/audio.h}}
+
+
+Système audio \+: gestion des bruitages et musiques via SDL\+\_\+\+Mixer.  
+
+
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+Include dependency graph for audio.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=171pt]{audio_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{audio_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3}{Sound\+Type}} \{ \newline
+\mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ababde7868bec2e59fa05b860e5910d6f}{SOUND\+\_\+\+SHOOT\+\_\+\+PLAYER}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a66bcc3ec9eebd52b188d5f24464c7ca2}{SOUND\+\_\+\+SHOOT\+\_\+\+ALIEN}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a77a98b94d60cb057da137ff28087d08b}{SOUND\+\_\+\+SHOOT\+\_\+\+BOSS}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a5ce5d8f9408d6b4f515b3c8a497ac8a2}{SOUND\+\_\+\+ALIEN\+\_\+\+DEAD}}
+, \newline
+\mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a3a35c0d36e8d620b510006e487009dd0}{SOUND\+\_\+\+PLAYER\+\_\+\+DEAD}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3adc58a21f713ecb169dfc59e94ba7c3c9}{SOUND\+\_\+\+BOSS\+\_\+\+DEAD}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3aca725753b6f8f0590d82cb19ef6d1d26}{SOUND\+\_\+\+LEVEL\+\_\+\+COMPLETE}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ae3195872bec866cc45309138f324e347}{SOUND\+\_\+\+GAME\+\_\+\+OVER}}
+, \newline
+\mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ac81226bc943fe817aa87bf5f39ee230d}{SOUND\+\_\+\+NUKE\+\_\+\+SPAWN}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a7a5ef09eec6c88b189ccfcf45d3e6f9b}{SOUND\+\_\+\+NUKE\+\_\+\+EXPLOSION}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3af3d7e4bc70baffce84b7b777f6beae25}{SOUND\+\_\+\+PICKUP\+\_\+\+LIFE}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ad267a75d331fd430b663453a84225fa1}{SOUND\+\_\+\+PICKUP\+\_\+\+SHIELD}}
+, \newline
+\mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ad330faaba60912f6076428d349d791bd}{SOUND\+\_\+\+PICKUP\+\_\+\+RAPID}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a2000cd77e83d39071b7994ef42990f35}{SOUND\+\_\+\+PICKUP\+\_\+\+MULTI}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a1575c4af8dc101f4caea70558dfe1a7b}{SOUND\+\_\+\+PICKUP\+\_\+\+REPAIR}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a71616025cdaaee732522d631a87e3335}{SOUND\+\_\+\+PICKUP\+\_\+\+SPEED}}
+, \newline
+\mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a56d2a122439a03badc6b2075c31ef740}{SOUND\+\_\+\+MENU\+\_\+\+MOVE}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ae6588940875d6518f822612372ada1ff}{SOUND\+\_\+\+MENU\+\_\+\+SELECT}}
+, \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a56fdf300a1dd440469069568b5c5587e}{SOUND\+\_\+\+ALIEN\+\_\+\+MOVE}}
+ \}
+\begin{DoxyCompactList}\small\item\em Identifiants des effets sonores (SFX). \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0}{Music\+Type}} \{ \newline
+\mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0ab4d3d172a7e11aedaf76d8c96aae231a}{MUSIC\+\_\+\+NONE}}
+, \mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0a9a26e33167c3ebc952b545609f6e13ad}{MUSIC\+\_\+\+BACKGROUND}}
+, \mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0a39cbe5da49d9b9e7a62ff6d8d6b07149}{MUSIC\+\_\+\+BOSS}}
+, \mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0ab2ddd126a9b0f79ddf87b33dc446b852}{MUSIC\+\_\+\+MENU}}
+, \newline
+\mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0a99ea4229247a9f4af8dc40d6b49a817e}{MUSIC\+\_\+\+CINEMATIC}}
+ \}
+\begin{DoxyCompactList}\small\item\em Identifiants des pistes musicales. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Système audio \+: gestion des bruitages et musiques via SDL\+\_\+\+Mixer. 
+
+
+\begin{DoxyItemize}
+\item Ce fichier assure l\textquotesingle{}interface entre la logique de jeu et le matériel audio. Il gère la compatibilité binaire \+:
+\item Si USE\+\_\+\+SDL est défini \+: utilise les fonctions réelles d\textquotesingle{}\doxylink{audio_8c}{audio.\+c}.
+\item Sinon \+: utilise des fonctions "{}bouchons"{} (stubs) pour la version Ncurses.
+\item \begin{DoxyNote}{Note}
+Architecture MVC Strict \+: En mode SDL, ces fonctions sont pilotées par la Vue pour synchroniser le matériel avec l\textquotesingle{}état du Modèle. 
+\end{DoxyNote}
+
+\end{DoxyItemize}
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0}\label{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0} 
+\index{audio.h@{audio.h}!MusicType@{MusicType}}
+\index{MusicType@{MusicType}!audio.h@{audio.h}}
+\doxysubsubsection{\texorpdfstring{MusicType}{MusicType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0}{Music\+Type}}}
+
+
+
+Identifiants des pistes musicales. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MUSIC\_NONE@{MUSIC\_NONE}!audio.h@{audio.h}}\index{audio.h@{audio.h}!MUSIC\_NONE@{MUSIC\_NONE}}}\Hypertarget{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0ab4d3d172a7e11aedaf76d8c96aae231a}\label{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0ab4d3d172a7e11aedaf76d8c96aae231a} 
+MUSIC\+\_\+\+NONE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MUSIC\_BACKGROUND@{MUSIC\_BACKGROUND}!audio.h@{audio.h}}\index{audio.h@{audio.h}!MUSIC\_BACKGROUND@{MUSIC\_BACKGROUND}}}\Hypertarget{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0a9a26e33167c3ebc952b545609f6e13ad}\label{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0a9a26e33167c3ebc952b545609f6e13ad} 
+MUSIC\+\_\+\+BACKGROUND&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MUSIC\_BOSS@{MUSIC\_BOSS}!audio.h@{audio.h}}\index{audio.h@{audio.h}!MUSIC\_BOSS@{MUSIC\_BOSS}}}\Hypertarget{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0a39cbe5da49d9b9e7a62ff6d8d6b07149}\label{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0a39cbe5da49d9b9e7a62ff6d8d6b07149} 
+MUSIC\+\_\+\+BOSS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MUSIC\_MENU@{MUSIC\_MENU}!audio.h@{audio.h}}\index{audio.h@{audio.h}!MUSIC\_MENU@{MUSIC\_MENU}}}\Hypertarget{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0ab2ddd126a9b0f79ddf87b33dc446b852}\label{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0ab2ddd126a9b0f79ddf87b33dc446b852} 
+MUSIC\+\_\+\+MENU&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MUSIC\_CINEMATIC@{MUSIC\_CINEMATIC}!audio.h@{audio.h}}\index{audio.h@{audio.h}!MUSIC\_CINEMATIC@{MUSIC\_CINEMATIC}}}\Hypertarget{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0a99ea4229247a9f4af8dc40d6b49a817e}\label{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0a99ea4229247a9f4af8dc40d6b49a817e} 
+MUSIC\+\_\+\+CINEMATIC&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3} 
+\index{audio.h@{audio.h}!SoundType@{SoundType}}
+\index{SoundType@{SoundType}!audio.h@{audio.h}}
+\doxysubsubsection{\texorpdfstring{SoundType}{SoundType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3}{Sound\+Type}}}
+
+
+
+Identifiants des effets sonores (SFX). 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_SHOOT\_PLAYER@{SOUND\_SHOOT\_PLAYER}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_SHOOT\_PLAYER@{SOUND\_SHOOT\_PLAYER}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ababde7868bec2e59fa05b860e5910d6f}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ababde7868bec2e59fa05b860e5910d6f} 
+SOUND\+\_\+\+SHOOT\+\_\+\+PLAYER&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_SHOOT\_ALIEN@{SOUND\_SHOOT\_ALIEN}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_SHOOT\_ALIEN@{SOUND\_SHOOT\_ALIEN}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a66bcc3ec9eebd52b188d5f24464c7ca2}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a66bcc3ec9eebd52b188d5f24464c7ca2} 
+SOUND\+\_\+\+SHOOT\+\_\+\+ALIEN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_SHOOT\_BOSS@{SOUND\_SHOOT\_BOSS}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_SHOOT\_BOSS@{SOUND\_SHOOT\_BOSS}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a77a98b94d60cb057da137ff28087d08b}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a77a98b94d60cb057da137ff28087d08b} 
+SOUND\+\_\+\+SHOOT\+\_\+\+BOSS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_ALIEN\_DEAD@{SOUND\_ALIEN\_DEAD}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_ALIEN\_DEAD@{SOUND\_ALIEN\_DEAD}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a5ce5d8f9408d6b4f515b3c8a497ac8a2}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a5ce5d8f9408d6b4f515b3c8a497ac8a2} 
+SOUND\+\_\+\+ALIEN\+\_\+\+DEAD&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_PLAYER\_DEAD@{SOUND\_PLAYER\_DEAD}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_PLAYER\_DEAD@{SOUND\_PLAYER\_DEAD}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a3a35c0d36e8d620b510006e487009dd0}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a3a35c0d36e8d620b510006e487009dd0} 
+SOUND\+\_\+\+PLAYER\+\_\+\+DEAD&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_BOSS\_DEAD@{SOUND\_BOSS\_DEAD}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_BOSS\_DEAD@{SOUND\_BOSS\_DEAD}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3adc58a21f713ecb169dfc59e94ba7c3c9}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3adc58a21f713ecb169dfc59e94ba7c3c9} 
+SOUND\+\_\+\+BOSS\+\_\+\+DEAD&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_LEVEL\_COMPLETE@{SOUND\_LEVEL\_COMPLETE}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_LEVEL\_COMPLETE@{SOUND\_LEVEL\_COMPLETE}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3aca725753b6f8f0590d82cb19ef6d1d26}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3aca725753b6f8f0590d82cb19ef6d1d26} 
+SOUND\+\_\+\+LEVEL\+\_\+\+COMPLETE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_GAME\_OVER@{SOUND\_GAME\_OVER}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_GAME\_OVER@{SOUND\_GAME\_OVER}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ae3195872bec866cc45309138f324e347}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ae3195872bec866cc45309138f324e347} 
+SOUND\+\_\+\+GAME\+\_\+\+OVER&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_NUKE\_SPAWN@{SOUND\_NUKE\_SPAWN}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_NUKE\_SPAWN@{SOUND\_NUKE\_SPAWN}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ac81226bc943fe817aa87bf5f39ee230d}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ac81226bc943fe817aa87bf5f39ee230d} 
+SOUND\+\_\+\+NUKE\+\_\+\+SPAWN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_NUKE\_EXPLOSION@{SOUND\_NUKE\_EXPLOSION}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_NUKE\_EXPLOSION@{SOUND\_NUKE\_EXPLOSION}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a7a5ef09eec6c88b189ccfcf45d3e6f9b}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a7a5ef09eec6c88b189ccfcf45d3e6f9b} 
+SOUND\+\_\+\+NUKE\+\_\+\+EXPLOSION&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_PICKUP\_LIFE@{SOUND\_PICKUP\_LIFE}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_PICKUP\_LIFE@{SOUND\_PICKUP\_LIFE}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3af3d7e4bc70baffce84b7b777f6beae25}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3af3d7e4bc70baffce84b7b777f6beae25} 
+SOUND\+\_\+\+PICKUP\+\_\+\+LIFE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_PICKUP\_SHIELD@{SOUND\_PICKUP\_SHIELD}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_PICKUP\_SHIELD@{SOUND\_PICKUP\_SHIELD}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ad267a75d331fd430b663453a84225fa1}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ad267a75d331fd430b663453a84225fa1} 
+SOUND\+\_\+\+PICKUP\+\_\+\+SHIELD&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_PICKUP\_RAPID@{SOUND\_PICKUP\_RAPID}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_PICKUP\_RAPID@{SOUND\_PICKUP\_RAPID}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ad330faaba60912f6076428d349d791bd}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ad330faaba60912f6076428d349d791bd} 
+SOUND\+\_\+\+PICKUP\+\_\+\+RAPID&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_PICKUP\_MULTI@{SOUND\_PICKUP\_MULTI}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_PICKUP\_MULTI@{SOUND\_PICKUP\_MULTI}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a2000cd77e83d39071b7994ef42990f35}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a2000cd77e83d39071b7994ef42990f35} 
+SOUND\+\_\+\+PICKUP\+\_\+\+MULTI&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_PICKUP\_REPAIR@{SOUND\_PICKUP\_REPAIR}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_PICKUP\_REPAIR@{SOUND\_PICKUP\_REPAIR}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a1575c4af8dc101f4caea70558dfe1a7b}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a1575c4af8dc101f4caea70558dfe1a7b} 
+SOUND\+\_\+\+PICKUP\+\_\+\+REPAIR&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_PICKUP\_SPEED@{SOUND\_PICKUP\_SPEED}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_PICKUP\_SPEED@{SOUND\_PICKUP\_SPEED}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a71616025cdaaee732522d631a87e3335}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a71616025cdaaee732522d631a87e3335} 
+SOUND\+\_\+\+PICKUP\+\_\+\+SPEED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_MENU\_MOVE@{SOUND\_MENU\_MOVE}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_MENU\_MOVE@{SOUND\_MENU\_MOVE}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a56d2a122439a03badc6b2075c31ef740}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a56d2a122439a03badc6b2075c31ef740} 
+SOUND\+\_\+\+MENU\+\_\+\+MOVE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_MENU\_SELECT@{SOUND\_MENU\_SELECT}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_MENU\_SELECT@{SOUND\_MENU\_SELECT}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ae6588940875d6518f822612372ada1ff}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3ae6588940875d6518f822612372ada1ff} 
+SOUND\+\_\+\+MENU\+\_\+\+SELECT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SOUND\_ALIEN\_MOVE@{SOUND\_ALIEN\_MOVE}!audio.h@{audio.h}}\index{audio.h@{audio.h}!SOUND\_ALIEN\_MOVE@{SOUND\_ALIEN\_MOVE}}}\Hypertarget{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a56fdf300a1dd440469069568b5c5587e}\label{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3a56fdf300a1dd440469069568b5c5587e} 
+SOUND\+\_\+\+ALIEN\+\_\+\+MOVE&\\
+\hline
+
+\end{DoxyEnumFields}

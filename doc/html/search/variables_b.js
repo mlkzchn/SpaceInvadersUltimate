@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['max_5fframes_0',['max_frames',['../structSpaceCinematic.html#a9dc1d230e0562e1638458042cbed07bf',1,'SpaceCinematic::max_frames'],['../structWorldTransition.html#af0d9ed492d66be4d1706392fe9e9f616',1,'WorldTransition::max_frames']]],
+  ['max_5fhealth_1',['max_health',['../structBoss.html#a370c0893f7b064a3e53431e8484cf12c',1,'Boss']]],
+  ['max_5flifetime_2',['max_lifetime',['../structTrail.html#a09ec4c159cb762f2b20c748fcba64e1d',1,'Trail']]],
+  ['menu_5fanimation_5ftime_3',['menu_animation_time',['../structSDLData.html#a71956af7afae68cac6731780ea4f4274',1,'SDLData']]],
+  ['menu_5fmove_4',['menu_move',['../structGameEvents.html#a98bb095f4ec21ff0af2c963d0fa61934',1,'GameEvents']]],
+  ['menu_5fpulse_5',['menu_pulse',['../structSDLData.html#aa6ba5becf5f453fc7f5cc762f646a656',1,'SDLData']]],
+  ['menu_5fselect_6',['menu_select',['../structGameEvents.html#a171d70838e2c6c6a66a6b7ea1d558832',1,'GameEvents']]],
+  ['menu_5fselection_7',['menu_selection',['../structGameModel.html#ae2314f48d8d5022b7eda74dca4275590',1,'GameModel']]],
+  ['minion_5falive_8',['minion_alive',['../structAdventureBoss.html#a6639f50c01d42ebc62359890829b2920',1,'AdventureBoss']]],
+  ['minion_5fhealth_9',['minion_health',['../structAdventureBoss.html#a17499a654b6a5adfd201f9ad85b2ba5b',1,'AdventureBoss']]],
+  ['minion_5fpositions_10',['minion_positions',['../structAdventureBoss.html#a6315dcdfe8b9b1e59f6bb35acc080824',1,'AdventureBoss']]],
+  ['mode_5f2d_11',['mode_2D',['../structGameModel.html#ad1ed708ce76c65f8f8232a3e29d886bb',1,'GameModel']]],
+  ['model_12',['model',['../structController.html#a5b629327276443cd39ab44a7b5d8e542',1,'Controller']]],
+  ['multi_5fshot_5fend_13',['multi_shot_end',['../structPlayer.html#a8c78bbce46e722b68943071ccc44261e',1,'Player']]],
+  ['mushroom_5fscale_14',['mushroom_scale',['../structGameModel.html#a2799c85f76b88328222b99bea90e0077',1,'GameModel']]],
+  ['mushroom_5ftimer_15',['mushroom_timer',['../structGameModel.html#a141ed72e7e83b608f8189c3514bec44e',1,'GameModel']]]
+];

@@ -1,0 +1,13 @@
+<map id="src/utils.c" name="src/utils.c">
+<area shape="rect" id="Node000001" title="Fonctions utilitaires pour la gestion du temps (Time/Sleep). Fournit une couche d&#39;abstraction pour ré..." alt="" coords="151,5,235,31"/>
+<area shape="rect" id="Node000002" href="$utils_8h.html" title="Fonctions utilitaires génériques (temps, système)." alt="" coords="9,79,72,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,33,79,75,77,70,167,28"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="97,79,187,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="186,33,160,69,156,66,182,29"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="211,79,275,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="203,29,229,66,225,69,199,33"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="299,79,374,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="217,28,302,70,300,75,215,33"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,152,76,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="43,104,43,138,38,138,38,104"/>
+</map>

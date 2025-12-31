@@ -1,0 +1,88 @@
+\doxysection{keybindings.\+h}
+\hypertarget{keybindings_8h_source}{}\label{keybindings_8h_source}\index{include/keybindings.h@{include/keybindings.h}}
+\mbox{\hyperlink{keybindings_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ KEYBINDINGS\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ KEYBINDINGS\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ On\ n'inclut\ PAS\ SDL3/SDL.h\ ici\ pour\ que\ ce\ fichier\ soit\ lisible\ par\ la\ version\ Ncurses.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Si\ on\ a\ besoin\ de\ types\ SDL\ spécifiques,\ on\ utilise\ des\ forward\ declarations\ ou\ des\ int.}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ STRUCTURES\ DE\ DONNÉES}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_abd0bdc91b95bf066891702855871651c}{p1\_left}};}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_ab0861ffb3913b3525ffa4bb8a1bb38ad}{p1\_right}};}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_acd7c8adcf3af93ada003b4c568a16484}{p1\_up}};}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_a370cafdc7733b8ee09aab1e3be66c133}{p1\_down}};}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_a0d0aa74b6e9a38b6784223ee854de5e1}{p1\_shoot}};}
+\DoxyCodeLine{00031\ \ \ \ \ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_a2b3e6444d51e42a4228c6a9e0db8e617}{p2\_left}};}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_add9298922f0615e8cca80ee72266b338}{p2\_right}};}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_a6c30a701c772061fffacfb4ec066c7ae}{p2\_up}};}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_a3ef445434b8262dbdc67cb051832db35}{p2\_down}};}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_a3c1aee24bc49a5197185912a577c6e7a}{p2\_shoot}};}
+\DoxyCodeLine{00037\ \ \ \ \ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_a80ad3171f74e5b3e04a305600aa1b18f}{pause}};}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_abe267138c032c9e4da8d5b7cc681fd0a}{restart}};}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structKeyBindings_a7f07b65326ff225e2f3b563799438672}{quit}};}
+\DoxyCodeLine{00041\ \}\ \mbox{\hyperlink{structKeyBindings}{KeyBindings}};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_a336d0d16d822a6cb5cba33d194f52cae}{p1\_left}};}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_a866f4c951c428c60628b3d4bef4d5198}{p1\_right}};}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_a17396ca7847010ea4d992b8f60b560ad}{p1\_up}};}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_a3731e16149a71904b5b5b9a9eba28c97}{p1\_down}};}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_a351a807d86ee084bf0d639bb6c5f7a2f}{p1\_shoot}};}
+\DoxyCodeLine{00053\ \ \ \ \ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_a56425f4e78e605332247c9370dc519f5}{p2\_left}};}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_a4f15cf8b6b428b1ba7cc1748ddfe5624}{p2\_right}};}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_a50e95e239f1fbe3dbcd2d49f3825dc1c}{p2\_up}};}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_ac2db38d14584eb704ae9c87c721052c9}{p2\_down}};}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_a3172233360c6f7f5cf4b0377621b42ca}{p2\_shoot}};}
+\DoxyCodeLine{00059\ \ \ \ \ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_aa0b733841ff5370c7a24aed4dcb1ec8f}{pause}};}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_a5a6796fb794cf212ed67e733593a62f4}{restart}};}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structNCursesKeyBindings_a5f1603d63794eef2407bb9d1653c65d6}{quit}};}
+\DoxyCodeLine{00063\ \}\ \mbox{\hyperlink{structNCursesKeyBindings}{NCursesKeyBindings}};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00067\ \textcolor{comment}{//\ FONCTIONS\ SDL\ (Actives\ uniquement\ avec\ USE\_SDL)}}
+\DoxyCodeLine{00068\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#ifdef\ USE\_SDL}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00075\ \textcolor{keywordtype}{void}\ keybindings\_init\_default(\mbox{\hyperlink{structKeyBindings}{KeyBindings}}\ *kb);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00081\ \textcolor{keywordtype}{void}\ keybindings\_save(\textcolor{keyword}{const}\ \mbox{\hyperlink{structKeyBindings}{KeyBindings}}\ *kb);}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00088\ \textcolor{keywordtype}{bool}\ keybindings\_load(\mbox{\hyperlink{structKeyBindings}{KeyBindings}}\ *kb);}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00095\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ keybindings\_scancode\_to\_string(\textcolor{keywordtype}{int}\ code);}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ USE\_SDL}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00101\ \textcolor{comment}{//\ FONCTIONS\ NCURSES\ (Actives\ uniquement\ avec\ USE\_NCURSES)}}
+\DoxyCodeLine{00102\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#ifdef\ USE\_NCURSES}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00109\ \textcolor{keywordtype}{void}\ ncurses\_keybindings\_init\_default(\mbox{\hyperlink{structNCursesKeyBindings}{NCursesKeyBindings}}\ *kb);}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00115\ \textcolor{keywordtype}{void}\ ncurses\_keybindings\_save(\textcolor{keyword}{const}\ \mbox{\hyperlink{structNCursesKeyBindings}{NCursesKeyBindings}}\ *kb);}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00122\ \textcolor{keywordtype}{bool}\ ncurses\_keybindings\_load(\mbox{\hyperlink{structNCursesKeyBindings}{NCursesKeyBindings}}\ *kb);}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00129\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ ncurses\_key\_to\_string(\textcolor{keywordtype}{int}\ key);}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ USE\_NCURSES}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ KEYBINDINGS\_H}}
+
+\end{DoxyCode}

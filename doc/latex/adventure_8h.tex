@@ -1,0 +1,933 @@
+\doxysection{include/adventure.h File Reference}
+\hypertarget{adventure_8h}{}\label{adventure_8h}\index{include/adventure.h@{include/adventure.h}}
+
+
+Gestion du mode Aventure, de la progression, des niveaux et des boss. Ce module gère la logique spécifique au mode histoire \+: enchaînement des niveaux, sauvegarde de la progression, comportements des boss et cinématiques.  
+
+
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+Include dependency graph for adventure.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=214pt]{adventure_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{adventure_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structAdventureLevel}{Adventure\+Level}}
+\begin{DoxyCompactList}\small\item\em Configuration statique d\textquotesingle{}un niveau. Contient toutes les constantes d\textquotesingle{}équilibrage pour un niveau donné. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structAdventureProgress}{Adventure\+Progress}}
+\begin{DoxyCompactList}\small\item\em État de progression du joueur (sauvegardable). Structure sérialisée pour sauvegarder/charger la partie. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structWorldTransition}{World\+Transition}}
+\begin{DoxyCompactList}\small\item\em Gestion de l\textquotesingle{}animation de transition entre les mondes. Gère l\textquotesingle{}effet visuel "{}\+Warp Speed"{} ou changement de décor. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structAdventureBoss}{Adventure\+Boss}}
+\begin{DoxyCompactList}\small\item\em Données dynamiques d\textquotesingle{}un boss actif. Étend la structure \doxylink{structBoss}{Boss} standard avec des données spécifiques à l\textquotesingle{}aventure. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structAdventureMode}{Adventure\+Mode}}
+\begin{DoxyCompactList}\small\item\em État global du mode Aventure. Conteneur principal pour toutes les données du module Aventure. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structSpaceCinematic}{Space\+Cinematic}}
+\begin{DoxyCompactList}\small\item\em Données pour le rendu des cinématiques. Structure intermédiaire passée à la Vue pour afficher les cutscenes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{adventure_8h_ae576bbb2d4e234164e73c1aae117ea20}{MAX\+\_\+\+ADVENTURE\+\_\+\+LEVELS}}~15
+\item 
+\#define \mbox{\hyperlink{adventure_8h_a3a98d45e67a23e8a0a8afda5c0a07f9f}{WORLDS\+\_\+\+COUNT}}~5
+\item 
+\#define \mbox{\hyperlink{adventure_8h_a45eaaa88b1656aa94840417cc1369368}{LEVELS\+\_\+\+PER\+\_\+\+WORLD}}~3
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{structGameModel}{Game\+Model}} \mbox{\hyperlink{adventure_8h_aaba63598bbac0d7f7d108ff8bfcdf34d}{Game\+Model}}
+\item 
+typedef struct \mbox{\hyperlink{structAdventureLevel}{Adventure\+Level}} \mbox{\hyperlink{adventure_8h_a87f7a94960e3530923463b5be009dc77}{Adventure\+Level}}
+\begin{DoxyCompactList}\small\item\em Configuration statique d\textquotesingle{}un niveau. Contient toutes les constantes d\textquotesingle{}équilibrage pour un niveau donné. \end{DoxyCompactList}\item 
+typedef struct \mbox{\hyperlink{structAdventureProgress}{Adventure\+Progress}} \mbox{\hyperlink{adventure_8h_a399f1436456ea8f7f5ddfe67b7bd0b8a}{Adventure\+Progress}}
+\begin{DoxyCompactList}\small\item\em État de progression du joueur (sauvegardable). Structure sérialisée pour sauvegarder/charger la partie. \end{DoxyCompactList}\item 
+typedef struct \mbox{\hyperlink{structWorldTransition}{World\+Transition}} \mbox{\hyperlink{adventure_8h_a9a2ce516adfd75a74ab54dd9bb197060}{World\+Transition}}
+\begin{DoxyCompactList}\small\item\em Gestion de l\textquotesingle{}animation de transition entre les mondes. Gère l\textquotesingle{}effet visuel "{}\+Warp Speed"{} ou changement de décor. \end{DoxyCompactList}\item 
+typedef struct \mbox{\hyperlink{structAdventureBoss}{Adventure\+Boss}} \mbox{\hyperlink{adventure_8h_aa25bc03fedb91e9cc758703026ce6f82}{Adventure\+Boss}}
+\begin{DoxyCompactList}\small\item\em Données dynamiques d\textquotesingle{}un boss actif. Étend la structure \doxylink{structBoss}{Boss} standard avec des données spécifiques à l\textquotesingle{}aventure. \end{DoxyCompactList}\item 
+typedef struct \mbox{\hyperlink{structAdventureMode}{Adventure\+Mode}} \mbox{\hyperlink{adventure_8h_a4536283b0b372c3b1a27e5d0be6af257}{Adventure\+Mode}}
+\begin{DoxyCompactList}\small\item\em État global du mode Aventure. Conteneur principal pour toutes les données du module Aventure. \end{DoxyCompactList}\item 
+typedef struct \mbox{\hyperlink{structSpaceCinematic}{Space\+Cinematic}} \mbox{\hyperlink{adventure_8h_a091ce3c27b217bd2884a5915b4b239f0}{Space\+Cinematic}}
+\begin{DoxyCompactList}\small\item\em Données pour le rendu des cinématiques. Structure intermédiaire passée à la Vue pour afficher les cutscenes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}} \{ \newline
+\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569a67bcc720866cca856529cd1567c54037}{WORLD\+\_\+\+EARTH}}
+, \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569a88dbe227b7014bebf3561bfa66a8cbef}{WORLD\+\_\+\+MOON}}
+, \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569ac8d4c3ec33b44b268a1a36c55d20449e}{WORLD\+\_\+\+ASTEROID}}
+, \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569adc6b88892bcdadd5b2f81c25ad9f376f}{WORLD\+\_\+\+PORTAL}}
+, \newline
+\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569a53c58c2d3fbac878f619b32029122f4e}{WORLD\+\_\+\+VOID}}
+ \}
+\begin{DoxyCompactList}\small\item\em Thèmes visuels des mondes. Définit l\textquotesingle{}ambiance graphique et sonore de chaque étape du voyage. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{Boss\+Type}} \{ \newline
+\mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96affc25443400e451d4ea6b435440b668a}{BOSS\+\_\+\+COMMANDER}}
+, \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96acecf0fc0d02c7c3781cf107684e16934}{BOSS\+\_\+\+EXTRACTOR}}
+, \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96a03561876aeb029b175f3eb95b8f202e7}{BOSS\+\_\+\+DESTROYER}}
+, \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96a7df678b834c949ee081c46fd6f2ff41d}{BOSS\+\_\+\+GUARDIAN}}
+, \newline
+\mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96ab7e84e7d24d5b72d3ddb5d3ef1157b04}{BOSS\+\_\+\+EMPEROR}}
+ \}
+\begin{DoxyCompactList}\small\item\em Types de \doxylink{structBoss}{Boss} rencontrés. Chaque boss possède une IA et des patterns d\textquotesingle{}attaque spécifiques. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27}{Boss\+Ability}} \{ \newline
+\mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27af2beeb26d8600833bb0dd25e3349f069}{BOSS\+\_\+\+ABILITY\+\_\+\+NONE}} = 0
+, \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27add0e3b0aa9252ebba5a327ddb8caed71}{BOSS\+\_\+\+ABILITY\+\_\+\+RAPID\+\_\+\+FIRE}} = 1 \texorpdfstring{$<$}{<}\texorpdfstring{$<$}{<} 0
+, \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a559940731a9a6ecc737644d6e40cc7f0}{BOSS\+\_\+\+ABILITY\+\_\+\+SHIELD}} = 1 \texorpdfstring{$<$}{<}\texorpdfstring{$<$}{<} 1
+, \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a38679e6243db03c40dd2a7dc5eb1cf3a}{BOSS\+\_\+\+ABILITY\+\_\+\+TELEPORT}} = 1 \texorpdfstring{$<$}{<}\texorpdfstring{$<$}{<} 2
+, \newline
+\mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a7c648b95944e0fe0c3caa3a39dfc3ff8}{BOSS\+\_\+\+ABILITY\+\_\+\+SUMMON}} = 1 \texorpdfstring{$<$}{<}\texorpdfstring{$<$}{<} 3
+, \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a049e7d6a265c920868d5f9293d7848c4}{BOSS\+\_\+\+ABILITY\+\_\+\+LASER}} = 1 \texorpdfstring{$<$}{<}\texorpdfstring{$<$}{<} 4
+ \}
+\begin{DoxyCompactList}\small\item\em Capacités spéciales des boss (Flags binaires). Permet de combiner plusieurs pouvoirs pour un même boss. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524c}{Cinematic\+Type}} \{ \newline
+\mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524cabe6dbc79de15a909f91b6dc24e705d14}{CINEMATIC\+\_\+\+NONE}}
+, \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca0191d329a0b3fcd225b082ddb97f931d}{CINEMATIC\+\_\+\+OPENING}}
+, \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca356fca4e55ba95bac0cf5f3286a4cde0}{CINEMATIC\+\_\+\+TO\+\_\+\+MOON}}
+, \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca9ae211bd68c91293278a7a17da359ebd}{CINEMATIC\+\_\+\+TO\+\_\+\+ASTEROID}}
+, \newline
+\mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca8dbdb8b98598a01b9ff25fb5f8668a24}{CINEMATIC\+\_\+\+TO\+\_\+\+PORTAL}}
+, \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca285aa342a673c6c481ccdbfdc3cdc1ec}{CINEMATIC\+\_\+\+TO\+\_\+\+VOID}}
+, \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524cae96d6819c839fd916df0b351bfde58ca}{CINEMATIC\+\_\+\+VICTORY}}
+ \}
+\begin{DoxyCompactList}\small\item\em Types de cinématiques scénarisées. Identifie la séquence narrative à jouer entre les niveaux. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{adventure_8h_ab32fbd4e0400ad931a80daf92c2c9ac7}{adventure\+\_\+init}} (\mbox{\hyperlink{structAdventureMode}{Adventure\+Mode}} \texorpdfstring{$\ast$}{*}adv)
+\begin{DoxyCompactList}\small\item\em Initialise le mode aventure avec les valeurs par défaut. Prépare la structure pour une nouvelle session (ne charge pas la sauvegarde). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{adventure_8h_ad9ffb6e46d0808fece8cd441a0629cef}{adventure\+\_\+load\+\_\+progress}} (\mbox{\hyperlink{structAdventureProgress}{Adventure\+Progress}} \texorpdfstring{$\ast$}{*}progress)
+\begin{DoxyCompactList}\small\item\em Charge la progression depuis un fichier ou la mémoire persistante. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{adventure_8h_aacb4c3a58e608bb9e4592ef6aeef5454}{adventure\+\_\+save\+\_\+progress}} (const \mbox{\hyperlink{structAdventureProgress}{Adventure\+Progress}} \texorpdfstring{$\ast$}{*}progress)
+\begin{DoxyCompactList}\small\item\em Sauvegarde la progression actuelle. Écrit l\textquotesingle{}état complet dans le fichier de sauvegarde. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{structAdventureLevel}{Adventure\+Level}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{adventure_8h_a535aa63a0b029ec376391a52db644654}{adventure\+\_\+get\+\_\+level\+\_\+config}} (int level)
+\begin{DoxyCompactList}\small\item\em Récupère la configuration d\textquotesingle{}un niveau spécifique. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}} \mbox{\hyperlink{adventure_8h_a2956afed66844992ec3948fb6beaa820}{adventure\+\_\+get\+\_\+world\+\_\+for\+\_\+level}} (int level)
+\begin{DoxyCompactList}\small\item\em Obtient le thème du monde associé à un niveau. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{adventure_8h_a40ed41e4af3e15305b64505916827192}{adventure\+\_\+is\+\_\+boss\+\_\+level}} (int level)
+\begin{DoxyCompactList}\small\item\em Vérifie si un niveau est un combat de boss. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{adventure_8h_af1afa602cd01ae8523e1be089ae99228}{adventure\+\_\+start\+\_\+level}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model, int level)
+\begin{DoxyCompactList}\small\item\em Configure le modèle pour démarrer un niveau spécifique. Initialise les ennemis, le boss (si nécessaire) et le décor. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{adventure_8h_abdcabe0ee24951109a2e05f6c02a55eb}{adventure\+\_\+complete\+\_\+level}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model)
+\begin{DoxyCompactList}\small\item\em Marque le niveau actuel comme terminé et prépare le suivant. Met à jour la progression et déclenche les transitions. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{adventure_8h_a824c14badd3175b4b5f3a935662cf4af}{adventure\+\_\+boss\+\_\+init}} (\mbox{\hyperlink{structAdventureBoss}{Adventure\+Boss}} \texorpdfstring{$\ast$}{*}boss, \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{Boss\+Type}} type, int level)
+\begin{DoxyCompactList}\small\item\em Initialise une structure de boss pour le combat. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{adventure_8h_a9d8a2017cb8a4060f4d93762f1fa7f89}{adventure\+\_\+boss\+\_\+update}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model, uint64\+\_\+t current\+\_\+time)
+\begin{DoxyCompactList}\small\item\em Met à jour l\textquotesingle{}IA et les actions du boss. Gère les mouvements, tirs et capacités spéciales. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{adventure_8h_a864a9118015c78fb5f381f64d11eb43a}{adventure\+\_\+boss\+\_\+take\+\_\+damage}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model, int damage)
+\begin{DoxyCompactList}\small\item\em Applique des dégâts au boss actif. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{adventure_8h_a17549a226c83153a538745369593d06f}{adventure\+\_\+start\+\_\+transition}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model, \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}} to\+\_\+world)
+\begin{DoxyCompactList}\small\item\em Démarre une transition visuelle entre deux mondes. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{adventure_8h_adb1b2d93384960e231feeabcda070bf4}{adventure\+\_\+update\+\_\+transition}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model)
+\begin{DoxyCompactList}\small\item\em Met à jour l\textquotesingle{}animation de transition. Doit être appelé à chaque frame durant une transition. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{adventure_8h_ae9a7a61c4a33ae9f4dde7a788864ebb6}{adventure\+\_\+is\+\_\+transitioning}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model)
+\begin{DoxyCompactList}\small\item\em Vérifie si une transition de monde est en cours. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{adventure_8h_ae2d9bcc0afa3364a748323bb1f2a98a3}{adventure\+\_\+update}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model, uint64\+\_\+t current\+\_\+time)
+\begin{DoxyCompactList}\small\item\em Mise à jour générale du mode aventure (appelée à chaque frame). Orchestre les updates de boss, de transitions et de cinématiques. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{adventure_8h_a8b5e38b0275c5091e99b4814b528944d}{adventure\+\_\+get\+\_\+world\+\_\+colors}} (\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}} world, int \texorpdfstring{$\ast$}{*}r, int \texorpdfstring{$\ast$}{*}g, int \texorpdfstring{$\ast$}{*}b)
+\begin{DoxyCompactList}\small\item\em Récupère les couleurs dominantes d\textquotesingle{}un monde. Utile pour adapter l\textquotesingle{}interface ou les effets de particules au thème. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{adventure_8h_a5e4440375eebc1caeb9293253302d76c}{adventure\+\_\+get\+\_\+world\+\_\+name}} (\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}} world)
+\begin{DoxyCompactList}\small\item\em Retourne le nom lisible d\textquotesingle{}un monde. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{adventure_8h_a32e06db393506e69eda3fd80532e404f}{adventure\+\_\+get\+\_\+boss\+\_\+name}} (\mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{Boss\+Type}} type)
+\begin{DoxyCompactList}\small\item\em Retourne le nom lisible d\textquotesingle{}un boss. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{adventure_8h_a56604dfbadcc05bc90f8149ed6c919a2}{adventure\+\_\+trigger\+\_\+opening\+\_\+cinematic}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model)
+\begin{DoxyCompactList}\small\item\em Déclenche la cinématique d\textquotesingle{}ouverture du jeu. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{adventure_8h_a63790bdeec3453fccd3e878f0d1e6d89}{adventure\+\_\+is\+\_\+cinematic\+\_\+active}} (void)
+\begin{DoxyCompactList}\small\item\em Vérifie si une cinématique est en cours de lecture. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{adventure_8h_a80240fd33034f2fe6fc2aed069933979}{adventure\+\_\+get\+\_\+cinematic\+\_\+data}} (\mbox{\hyperlink{structSpaceCinematic}{Space\+Cinematic}} \texorpdfstring{$\ast$}{*}out)
+\begin{DoxyCompactList}\small\item\em Récupère les données de rendu de la cinématique en cours. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Gestion du mode Aventure, de la progression, des niveaux et des boss. Ce module gère la logique spécifique au mode histoire \+: enchaînement des niveaux, sauvegarde de la progression, comportements des boss et cinématiques. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{adventure_8h_a45eaaa88b1656aa94840417cc1369368}\label{adventure_8h_a45eaaa88b1656aa94840417cc1369368} 
+\index{adventure.h@{adventure.h}!LEVELS\_PER\_WORLD@{LEVELS\_PER\_WORLD}}
+\index{LEVELS\_PER\_WORLD@{LEVELS\_PER\_WORLD}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{LEVELS\_PER\_WORLD}{LEVELS\_PER\_WORLD}}
+{\footnotesize\ttfamily \#define LEVELS\+\_\+\+PER\+\_\+\+WORLD~3}
+
+Nombre de niveaux par monde (2 normaux + 1 boss). \Hypertarget{adventure_8h_ae576bbb2d4e234164e73c1aae117ea20}\label{adventure_8h_ae576bbb2d4e234164e73c1aae117ea20} 
+\index{adventure.h@{adventure.h}!MAX\_ADVENTURE\_LEVELS@{MAX\_ADVENTURE\_LEVELS}}
+\index{MAX\_ADVENTURE\_LEVELS@{MAX\_ADVENTURE\_LEVELS}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_ADVENTURE\_LEVELS}{MAX\_ADVENTURE\_LEVELS}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+ADVENTURE\+\_\+\+LEVELS~15}
+
+Nombre total de niveaux dans le mode aventure. \Hypertarget{adventure_8h_a3a98d45e67a23e8a0a8afda5c0a07f9f}\label{adventure_8h_a3a98d45e67a23e8a0a8afda5c0a07f9f} 
+\index{adventure.h@{adventure.h}!WORLDS\_COUNT@{WORLDS\_COUNT}}
+\index{WORLDS\_COUNT@{WORLDS\_COUNT}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{WORLDS\_COUNT}{WORLDS\_COUNT}}
+{\footnotesize\ttfamily \#define WORLDS\+\_\+\+COUNT~5}
+
+Nombre de mondes différents (thèmes). 
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{adventure_8h_aa25bc03fedb91e9cc758703026ce6f82}\label{adventure_8h_aa25bc03fedb91e9cc758703026ce6f82} 
+\index{adventure.h@{adventure.h}!AdventureBoss@{AdventureBoss}}
+\index{AdventureBoss@{AdventureBoss}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{AdventureBoss}{AdventureBoss}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structAdventureBoss}{Adventure\+Boss}} \mbox{\hyperlink{structAdventureBoss}{Adventure\+Boss}}}
+
+
+
+Données dynamiques d\textquotesingle{}un boss actif. Étend la structure \doxylink{structBoss}{Boss} standard avec des données spécifiques à l\textquotesingle{}aventure. 
+
+\Hypertarget{adventure_8h_a87f7a94960e3530923463b5be009dc77}\label{adventure_8h_a87f7a94960e3530923463b5be009dc77} 
+\index{adventure.h@{adventure.h}!AdventureLevel@{AdventureLevel}}
+\index{AdventureLevel@{AdventureLevel}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{AdventureLevel}{AdventureLevel}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structAdventureLevel}{Adventure\+Level}} \mbox{\hyperlink{structAdventureLevel}{Adventure\+Level}}}
+
+
+
+Configuration statique d\textquotesingle{}un niveau. Contient toutes les constantes d\textquotesingle{}équilibrage pour un niveau donné. 
+
+\Hypertarget{adventure_8h_a4536283b0b372c3b1a27e5d0be6af257}\label{adventure_8h_a4536283b0b372c3b1a27e5d0be6af257} 
+\index{adventure.h@{adventure.h}!AdventureMode@{AdventureMode}}
+\index{AdventureMode@{AdventureMode}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{AdventureMode}{AdventureMode}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structAdventureMode}{Adventure\+Mode}} \mbox{\hyperlink{structAdventureMode}{Adventure\+Mode}}}
+
+
+
+État global du mode Aventure. Conteneur principal pour toutes les données du module Aventure. 
+
+\Hypertarget{adventure_8h_a399f1436456ea8f7f5ddfe67b7bd0b8a}\label{adventure_8h_a399f1436456ea8f7f5ddfe67b7bd0b8a} 
+\index{adventure.h@{adventure.h}!AdventureProgress@{AdventureProgress}}
+\index{AdventureProgress@{AdventureProgress}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{AdventureProgress}{AdventureProgress}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structAdventureProgress}{Adventure\+Progress}} \mbox{\hyperlink{structAdventureProgress}{Adventure\+Progress}}}
+
+
+
+État de progression du joueur (sauvegardable). Structure sérialisée pour sauvegarder/charger la partie. 
+
+\Hypertarget{adventure_8h_aaba63598bbac0d7f7d108ff8bfcdf34d}\label{adventure_8h_aaba63598bbac0d7f7d108ff8bfcdf34d} 
+\index{adventure.h@{adventure.h}!GameModel@{GameModel}}
+\index{GameModel@{GameModel}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{GameModel}{GameModel}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structGameModel}{Game\+Model}} \mbox{\hyperlink{structGameModel}{Game\+Model}}}
+
+\Hypertarget{adventure_8h_a091ce3c27b217bd2884a5915b4b239f0}\label{adventure_8h_a091ce3c27b217bd2884a5915b4b239f0} 
+\index{adventure.h@{adventure.h}!SpaceCinematic@{SpaceCinematic}}
+\index{SpaceCinematic@{SpaceCinematic}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{SpaceCinematic}{SpaceCinematic}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structSpaceCinematic}{Space\+Cinematic}} \mbox{\hyperlink{structSpaceCinematic}{Space\+Cinematic}}}
+
+
+
+Données pour le rendu des cinématiques. Structure intermédiaire passée à la Vue pour afficher les cutscenes. 
+
+\Hypertarget{adventure_8h_a9a2ce516adfd75a74ab54dd9bb197060}\label{adventure_8h_a9a2ce516adfd75a74ab54dd9bb197060} 
+\index{adventure.h@{adventure.h}!WorldTransition@{WorldTransition}}
+\index{WorldTransition@{WorldTransition}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{WorldTransition}{WorldTransition}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structWorldTransition}{World\+Transition}} \mbox{\hyperlink{structWorldTransition}{World\+Transition}}}
+
+
+
+Gestion de l\textquotesingle{}animation de transition entre les mondes. Gère l\textquotesingle{}effet visuel "{}\+Warp Speed"{} ou changement de décor. 
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27}\label{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27} 
+\index{adventure.h@{adventure.h}!BossAbility@{BossAbility}}
+\index{BossAbility@{BossAbility}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{BossAbility}{BossAbility}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27}{Boss\+Ability}}}
+
+
+
+Capacités spéciales des boss (Flags binaires). Permet de combiner plusieurs pouvoirs pour un même boss. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOSS\_ABILITY\_NONE@{BOSS\_ABILITY\_NONE}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!BOSS\_ABILITY\_NONE@{BOSS\_ABILITY\_NONE}}}\Hypertarget{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27af2beeb26d8600833bb0dd25e3349f069}\label{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27af2beeb26d8600833bb0dd25e3349f069} 
+BOSS\+\_\+\+ABILITY\+\_\+\+NONE&Aucune capacité spéciale. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOSS\_ABILITY\_RAPID\_FIRE@{BOSS\_ABILITY\_RAPID\_FIRE}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!BOSS\_ABILITY\_RAPID\_FIRE@{BOSS\_ABILITY\_RAPID\_FIRE}}}\Hypertarget{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27add0e3b0aa9252ebba5a327ddb8caed71}\label{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27add0e3b0aa9252ebba5a327ddb8caed71} 
+BOSS\+\_\+\+ABILITY\+\_\+\+RAPID\+\_\+\+FIRE&Tir rapide temporaire. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOSS\_ABILITY\_SHIELD@{BOSS\_ABILITY\_SHIELD}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!BOSS\_ABILITY\_SHIELD@{BOSS\_ABILITY\_SHIELD}}}\Hypertarget{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a559940731a9a6ecc737644d6e40cc7f0}\label{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a559940731a9a6ecc737644d6e40cc7f0} 
+BOSS\+\_\+\+ABILITY\+\_\+\+SHIELD&Bouclier temporaire invulnérable. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOSS\_ABILITY\_TELEPORT@{BOSS\_ABILITY\_TELEPORT}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!BOSS\_ABILITY\_TELEPORT@{BOSS\_ABILITY\_TELEPORT}}}\Hypertarget{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a38679e6243db03c40dd2a7dc5eb1cf3a}\label{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a38679e6243db03c40dd2a7dc5eb1cf3a} 
+BOSS\+\_\+\+ABILITY\+\_\+\+TELEPORT&Téléportation aléatoire sur l\textquotesingle{}écran. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOSS\_ABILITY\_SUMMON@{BOSS\_ABILITY\_SUMMON}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!BOSS\_ABILITY\_SUMMON@{BOSS\_ABILITY\_SUMMON}}}\Hypertarget{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a7c648b95944e0fe0c3caa3a39dfc3ff8}\label{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a7c648b95944e0fe0c3caa3a39dfc3ff8} 
+BOSS\+\_\+\+ABILITY\+\_\+\+SUMMON&Invoque des sbires (minions). \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOSS\_ABILITY\_LASER@{BOSS\_ABILITY\_LASER}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!BOSS\_ABILITY\_LASER@{BOSS\_ABILITY\_LASER}}}\Hypertarget{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a049e7d6a265c920868d5f9293d7848c4}\label{adventure_8h_ad57ff51e75cc491d89e7ea90d42d4c27a049e7d6a265c920868d5f9293d7848c4} 
+BOSS\+\_\+\+ABILITY\+\_\+\+LASER&Tir laser continu ou à balayage. \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{adventure_8h_af75f53750ffcde869545d08348fb7f96}\label{adventure_8h_af75f53750ffcde869545d08348fb7f96} 
+\index{adventure.h@{adventure.h}!BossType@{BossType}}
+\index{BossType@{BossType}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{BossType}{BossType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{Boss\+Type}}}
+
+
+
+Types de \doxylink{structBoss}{Boss} rencontrés. Chaque boss possède une IA et des patterns d\textquotesingle{}attaque spécifiques. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOSS\_COMMANDER@{BOSS\_COMMANDER}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!BOSS\_COMMANDER@{BOSS\_COMMANDER}}}\Hypertarget{adventure_8h_af75f53750ffcde869545d08348fb7f96affc25443400e451d4ea6b435440b668a}\label{adventure_8h_af75f53750ffcde869545d08348fb7f96affc25443400e451d4ea6b435440b668a} 
+BOSS\+\_\+\+COMMANDER&Le Commandant \+: Premier boss \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOSS\_EXTRACTOR@{BOSS\_EXTRACTOR}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!BOSS\_EXTRACTOR@{BOSS\_EXTRACTOR}}}\Hypertarget{adventure_8h_af75f53750ffcde869545d08348fb7f96acecf0fc0d02c7c3781cf107684e16934}\label{adventure_8h_af75f53750ffcde869545d08348fb7f96acecf0fc0d02c7c3781cf107684e16934} 
+BOSS\+\_\+\+EXTRACTOR&L\textquotesingle{}Extracteur. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOSS\_DESTROYER@{BOSS\_DESTROYER}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!BOSS\_DESTROYER@{BOSS\_DESTROYER}}}\Hypertarget{adventure_8h_af75f53750ffcde869545d08348fb7f96a03561876aeb029b175f3eb95b8f202e7}\label{adventure_8h_af75f53750ffcde869545d08348fb7f96a03561876aeb029b175f3eb95b8f202e7} 
+BOSS\+\_\+\+DESTROYER&Le Destructeur \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOSS\_GUARDIAN@{BOSS\_GUARDIAN}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!BOSS\_GUARDIAN@{BOSS\_GUARDIAN}}}\Hypertarget{adventure_8h_af75f53750ffcde869545d08348fb7f96a7df678b834c949ee081c46fd6f2ff41d}\label{adventure_8h_af75f53750ffcde869545d08348fb7f96a7df678b834c949ee081c46fd6f2ff41d} 
+BOSS\+\_\+\+GUARDIAN&Le Gardien \+: Protège le portail avec des boucliers. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOSS\_EMPEROR@{BOSS\_EMPEROR}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!BOSS\_EMPEROR@{BOSS\_EMPEROR}}}\Hypertarget{adventure_8h_af75f53750ffcde869545d08348fb7f96ab7e84e7d24d5b72d3ddb5d3ef1157b04}\label{adventure_8h_af75f53750ffcde869545d08348fb7f96ab7e84e7d24d5b72d3ddb5d3ef1157b04} 
+BOSS\+\_\+\+EMPEROR&L\textquotesingle{}Empereur \+: \doxylink{structBoss}{Boss} final utilisant toutes les capacités. \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{adventure_8h_ad840e3bf884721d4a92ceda9a813524c}\label{adventure_8h_ad840e3bf884721d4a92ceda9a813524c} 
+\index{adventure.h@{adventure.h}!CinematicType@{CinematicType}}
+\index{CinematicType@{CinematicType}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{CinematicType}{CinematicType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{adventure_8h_ad840e3bf884721d4a92ceda9a813524c}{Cinematic\+Type}}}
+
+
+
+Types de cinématiques scénarisées. Identifie la séquence narrative à jouer entre les niveaux. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CINEMATIC\_NONE@{CINEMATIC\_NONE}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!CINEMATIC\_NONE@{CINEMATIC\_NONE}}}\Hypertarget{adventure_8h_ad840e3bf884721d4a92ceda9a813524cabe6dbc79de15a909f91b6dc24e705d14}\label{adventure_8h_ad840e3bf884721d4a92ceda9a813524cabe6dbc79de15a909f91b6dc24e705d14} 
+CINEMATIC\+\_\+\+NONE&Pas de cinématique en cours. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CINEMATIC\_OPENING@{CINEMATIC\_OPENING}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!CINEMATIC\_OPENING@{CINEMATIC\_OPENING}}}\Hypertarget{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca0191d329a0b3fcd225b082ddb97f931d}\label{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca0191d329a0b3fcd225b082ddb97f931d} 
+CINEMATIC\+\_\+\+OPENING&Introduction du jeu. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CINEMATIC\_TO\_MOON@{CINEMATIC\_TO\_MOON}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!CINEMATIC\_TO\_MOON@{CINEMATIC\_TO\_MOON}}}\Hypertarget{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca356fca4e55ba95bac0cf5f3286a4cde0}\label{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca356fca4e55ba95bac0cf5f3286a4cde0} 
+CINEMATIC\+\_\+\+TO\+\_\+\+MOON&Transition Terre -\/\texorpdfstring{$>$}{>} Lune. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CINEMATIC\_TO\_ASTEROID@{CINEMATIC\_TO\_ASTEROID}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!CINEMATIC\_TO\_ASTEROID@{CINEMATIC\_TO\_ASTEROID}}}\Hypertarget{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca9ae211bd68c91293278a7a17da359ebd}\label{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca9ae211bd68c91293278a7a17da359ebd} 
+CINEMATIC\+\_\+\+TO\+\_\+\+ASTEROID&Transition Lune -\/\texorpdfstring{$>$}{>} Astéroïdes. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CINEMATIC\_TO\_PORTAL@{CINEMATIC\_TO\_PORTAL}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!CINEMATIC\_TO\_PORTAL@{CINEMATIC\_TO\_PORTAL}}}\Hypertarget{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca8dbdb8b98598a01b9ff25fb5f8668a24}\label{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca8dbdb8b98598a01b9ff25fb5f8668a24} 
+CINEMATIC\+\_\+\+TO\+\_\+\+PORTAL&Transition Astéroïdes -\/\texorpdfstring{$>$}{>} Portail. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CINEMATIC\_TO\_VOID@{CINEMATIC\_TO\_VOID}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!CINEMATIC\_TO\_VOID@{CINEMATIC\_TO\_VOID}}}\Hypertarget{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca285aa342a673c6c481ccdbfdc3cdc1ec}\label{adventure_8h_ad840e3bf884721d4a92ceda9a813524ca285aa342a673c6c481ccdbfdc3cdc1ec} 
+CINEMATIC\+\_\+\+TO\+\_\+\+VOID&Transition Portail -\/\texorpdfstring{$>$}{>} Néant. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CINEMATIC\_VICTORY@{CINEMATIC\_VICTORY}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!CINEMATIC\_VICTORY@{CINEMATIC\_VICTORY}}}\Hypertarget{adventure_8h_ad840e3bf884721d4a92ceda9a813524cae96d6819c839fd916df0b351bfde58ca}\label{adventure_8h_ad840e3bf884721d4a92ceda9a813524cae96d6819c839fd916df0b351bfde58ca} 
+CINEMATIC\+\_\+\+VICTORY&Cinématique de fin de jeu. \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}\label{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569} 
+\index{adventure.h@{adventure.h}!WorldTheme@{WorldTheme}}
+\index{WorldTheme@{WorldTheme}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{WorldTheme}{WorldTheme}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}}}
+
+
+
+Thèmes visuels des mondes. Définit l\textquotesingle{}ambiance graphique et sonore de chaque étape du voyage. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{WORLD\_EARTH@{WORLD\_EARTH}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!WORLD\_EARTH@{WORLD\_EARTH}}}\Hypertarget{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569a67bcc720866cca856529cd1567c54037}\label{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569a67bcc720866cca856529cd1567c54037} 
+WORLD\+\_\+\+EARTH&La Terre (Départ). \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{WORLD\_MOON@{WORLD\_MOON}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!WORLD\_MOON@{WORLD\_MOON}}}\Hypertarget{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569a88dbe227b7014bebf3561bfa66a8cbef}\label{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569a88dbe227b7014bebf3561bfa66a8cbef} 
+WORLD\+\_\+\+MOON&La Lune. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{WORLD\_ASTEROID@{WORLD\_ASTEROID}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!WORLD\_ASTEROID@{WORLD\_ASTEROID}}}\Hypertarget{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569ac8d4c3ec33b44b268a1a36c55d20449e}\label{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569ac8d4c3ec33b44b268a1a36c55d20449e} 
+WORLD\+\_\+\+ASTEROID&Champ d\textquotesingle{}astéroïdes. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{WORLD\_PORTAL@{WORLD\_PORTAL}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!WORLD\_PORTAL@{WORLD\_PORTAL}}}\Hypertarget{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569adc6b88892bcdadd5b2f81c25ad9f376f}\label{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569adc6b88892bcdadd5b2f81c25ad9f376f} 
+WORLD\+\_\+\+PORTAL&Portail dimensionnel. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{WORLD\_VOID@{WORLD\_VOID}!adventure.h@{adventure.h}}\index{adventure.h@{adventure.h}!WORLD\_VOID@{WORLD\_VOID}}}\Hypertarget{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569a53c58c2d3fbac878f619b32029122f4e}\label{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569a53c58c2d3fbac878f619b32029122f4e} 
+WORLD\+\_\+\+VOID&Le Néant (Monde final). \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{adventure_8h_a824c14badd3175b4b5f3a935662cf4af}\label{adventure_8h_a824c14badd3175b4b5f3a935662cf4af} 
+\index{adventure.h@{adventure.h}!adventure\_boss\_init@{adventure\_boss\_init}}
+\index{adventure\_boss\_init@{adventure\_boss\_init}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_boss\_init()}{adventure\_boss\_init()}}
+{\footnotesize\ttfamily void adventure\+\_\+boss\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structAdventureBoss}{Adventure\+Boss}} \texorpdfstring{$\ast$}{*}}]{boss,  }\item[{\mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{Boss\+Type}}}]{type,  }\item[{int}]{level }\end{DoxyParamCaption})}
+
+
+
+Initialise une structure de boss pour le combat. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em boss} & Pointeur vers le boss à initialiser. \\
+\hline
+{\em type} & Le type de boss. \\
+\hline
+{\em level} & Le niveau de difficulté ou niveau de jeu associé (pour scaling).\\
+\hline
+\end{DoxyParams}
+Initialise une structure de boss pour le combat.
+
+
+\begin{DoxyParams}{Parameters}
+{\em boss} & Pointeur vers la structure \doxylink{structAdventureBoss}{Adventure\+Boss} à initialiser. \\
+\hline
+{\em type} & Le type d\textquotesingle{}ennemi (COMMANDER, EXTRACTOR, etc.). \\
+\hline
+{\em level} & Le niveau actuel (pour le scaling des PV). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{adventure_8h_a864a9118015c78fb5f381f64d11eb43a}\label{adventure_8h_a864a9118015c78fb5f381f64d11eb43a} 
+\index{adventure.h@{adventure.h}!adventure\_boss\_take\_damage@{adventure\_boss\_take\_damage}}
+\index{adventure\_boss\_take\_damage@{adventure\_boss\_take\_damage}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_boss\_take\_damage()}{adventure\_boss\_take\_damage()}}
+{\footnotesize\ttfamily void adventure\+\_\+boss\+\_\+take\+\_\+damage (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model,  }\item[{int}]{damage }\end{DoxyParamCaption})}
+
+
+
+Applique des dégâts au boss actif. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+{\em damage} & Quantité de dégâts à infliger.\\
+\hline
+\end{DoxyParams}
+Applique des dégâts au boss actif.
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+{\em damage} & Quantité de dégâts à infliger. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{adventure_8h_a9d8a2017cb8a4060f4d93762f1fa7f89}\label{adventure_8h_a9d8a2017cb8a4060f4d93762f1fa7f89} 
+\index{adventure.h@{adventure.h}!adventure\_boss\_update@{adventure\_boss\_update}}
+\index{adventure\_boss\_update@{adventure\_boss\_update}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_boss\_update()}{adventure\_boss\_update()}}
+{\footnotesize\ttfamily void adventure\+\_\+boss\+\_\+update (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model,  }\item[{uint64\+\_\+t}]{current\+\_\+time }\end{DoxyParamCaption})}
+
+
+
+Met à jour l\textquotesingle{}IA et les actions du boss. Gère les mouvements, tirs et capacités spéciales. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu contenant le boss. \\
+\hline
+{\em current\+\_\+time} & Temps actuel en millisecondes.\\
+\hline
+\end{DoxyParams}
+Met à jour l\textquotesingle{}IA et les actions du boss. Gère les mouvements, tirs et capacités spéciales.
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Modèle du jeu. \\
+\hline
+{\em current\+\_\+time} & Timestamp actuel en millisecondes. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{adventure_8h_abdcabe0ee24951109a2e05f6c02a55eb}\label{adventure_8h_abdcabe0ee24951109a2e05f6c02a55eb} 
+\index{adventure.h@{adventure.h}!adventure\_complete\_level@{adventure\_complete\_level}}
+\index{adventure\_complete\_level@{adventure\_complete\_level}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_complete\_level()}{adventure\_complete\_level()}}
+{\footnotesize\ttfamily void adventure\+\_\+complete\+\_\+level (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Marque le niveau actuel comme terminé et prépare le suivant. Met à jour la progression et déclenche les transitions. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu.\\
+\hline
+\end{DoxyParams}
+Marque le niveau actuel comme terminé et prépare le suivant. Met à jour la progression et déclenche les transitions.
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{adventure_8h_a32e06db393506e69eda3fd80532e404f}\label{adventure_8h_a32e06db393506e69eda3fd80532e404f} 
+\index{adventure.h@{adventure.h}!adventure\_get\_boss\_name@{adventure\_get\_boss\_name}}
+\index{adventure\_get\_boss\_name@{adventure\_get\_boss\_name}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_get\_boss\_name()}{adventure\_get\_boss\_name()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} adventure\+\_\+get\+\_\+boss\+\_\+name (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{adventure_8h_af75f53750ffcde869545d08348fb7f96}{Boss\+Type}}}]{type }\end{DoxyParamCaption})}
+
+
+
+Retourne le nom lisible d\textquotesingle{}un boss. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em type} & Le type de boss. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Chaîne de caractères du nom.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em type} & Le type de boss. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Chaîne de caractères constante contenant le nom. 
+\end{DoxyReturn}
+\Hypertarget{adventure_8h_a80240fd33034f2fe6fc2aed069933979}\label{adventure_8h_a80240fd33034f2fe6fc2aed069933979} 
+\index{adventure.h@{adventure.h}!adventure\_get\_cinematic\_data@{adventure\_get\_cinematic\_data}}
+\index{adventure\_get\_cinematic\_data@{adventure\_get\_cinematic\_data}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_get\_cinematic\_data()}{adventure\_get\_cinematic\_data()}}
+{\footnotesize\ttfamily bool adventure\+\_\+get\+\_\+cinematic\+\_\+data (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpaceCinematic}{Space\+Cinematic}} \texorpdfstring{$\ast$}{*}}]{out }\end{DoxyParamCaption})}
+
+
+
+Récupère les données de rendu de la cinématique en cours. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & Pointeur vers la structure \doxylink{structSpaceCinematic}{Space\+Cinematic} à remplir. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si les données ont été récupérées, false si aucune cinématique active.
+\end{DoxyReturn}
+Récupère les données de rendu de la cinématique en cours.
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & Pointeur vers la structure \doxylink{structSpaceCinematic}{Space\+Cinematic} à remplir. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si une cinématique est active et que les données sont valides. 
+\end{DoxyReturn}
+\Hypertarget{adventure_8h_a535aa63a0b029ec376391a52db644654}\label{adventure_8h_a535aa63a0b029ec376391a52db644654} 
+\index{adventure.h@{adventure.h}!adventure\_get\_level\_config@{adventure\_get\_level\_config}}
+\index{adventure\_get\_level\_config@{adventure\_get\_level\_config}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_get\_level\_config()}{adventure\_get\_level\_config()}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{structAdventureLevel}{Adventure\+Level}} \texorpdfstring{$\ast$}{*} adventure\+\_\+get\+\_\+level\+\_\+config (\begin{DoxyParamCaption}\item[{int}]{level }\end{DoxyParamCaption})}
+
+
+
+Récupère la configuration d\textquotesingle{}un niveau spécifique. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & Numéro du niveau (1-\/15). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointeur constant vers la configuration du niveau (table statique).
+\end{DoxyReturn}
+Récupère la configuration d\textquotesingle{}un niveau spécifique.
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & Le numéro du niveau (1-\/based index). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointeur constant vers la structure \doxylink{structAdventureLevel}{Adventure\+Level} correspondante, ou NULL si invalide. 
+\end{DoxyReturn}
+\Hypertarget{adventure_8h_a8b5e38b0275c5091e99b4814b528944d}\label{adventure_8h_a8b5e38b0275c5091e99b4814b528944d} 
+\index{adventure.h@{adventure.h}!adventure\_get\_world\_colors@{adventure\_get\_world\_colors}}
+\index{adventure\_get\_world\_colors@{adventure\_get\_world\_colors}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_get\_world\_colors()}{adventure\_get\_world\_colors()}}
+{\footnotesize\ttfamily void adventure\+\_\+get\+\_\+world\+\_\+colors (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}}}]{world,  }\item[{int \texorpdfstring{$\ast$}{*}}]{r,  }\item[{int \texorpdfstring{$\ast$}{*}}]{g,  }\item[{int \texorpdfstring{$\ast$}{*}}]{b }\end{DoxyParamCaption})}
+
+
+
+Récupère les couleurs dominantes d\textquotesingle{}un monde. Utile pour adapter l\textquotesingle{}interface ou les effets de particules au thème. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+ & {\em world} & Le thème du monde. \\
+\hline
+\mbox{\texttt{ out}}  & {\em r} & Pointeur vers la composante rouge (0-\/255). \\
+\hline
+\mbox{\texttt{ out}}  & {\em g} & Pointeur vers la composante verte (0-\/255). \\
+\hline
+\mbox{\texttt{ out}}  & {\em b} & Pointeur vers la composante bleue (0-\/255).\\
+\hline
+\end{DoxyParams}
+Récupère les couleurs dominantes d\textquotesingle{}un monde. Utile pour adapter l\textquotesingle{}interface ou les effets de particules au thème.
+
+
+\begin{DoxyParams}[1]{Parameters}
+ & {\em world} & L\textquotesingle{}ID du monde (enum World\+Theme). \\
+\hline
+\mbox{\texttt{ out}}  & {\em r} & Pointeur vers la composante rouge. \\
+\hline
+\mbox{\texttt{ out}}  & {\em g} & Pointeur vers la composante verte. \\
+\hline
+\mbox{\texttt{ out}}  & {\em b} & Pointeur vers la composante bleue. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{adventure_8h_a2956afed66844992ec3948fb6beaa820}\label{adventure_8h_a2956afed66844992ec3948fb6beaa820} 
+\index{adventure.h@{adventure.h}!adventure\_get\_world\_for\_level@{adventure\_get\_world\_for\_level}}
+\index{adventure\_get\_world\_for\_level@{adventure\_get\_world\_for\_level}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_get\_world\_for\_level()}{adventure\_get\_world\_for\_level()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}} adventure\+\_\+get\+\_\+world\+\_\+for\+\_\+level (\begin{DoxyParamCaption}\item[{int}]{level }\end{DoxyParamCaption})}
+
+
+
+Obtient le thème du monde associé à un niveau. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & Numéro du niveau. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Le thème (WORLD\+\_\+\+EARTH, WORLD\+\_\+\+MOON, etc.).
+\end{DoxyReturn}
+Obtient le thème du monde associé à un niveau.
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & Le numéro du niveau. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Le thème World\+Theme (Terre, Lune, etc.). 
+\end{DoxyReturn}
+\Hypertarget{adventure_8h_a5e4440375eebc1caeb9293253302d76c}\label{adventure_8h_a5e4440375eebc1caeb9293253302d76c} 
+\index{adventure.h@{adventure.h}!adventure\_get\_world\_name@{adventure\_get\_world\_name}}
+\index{adventure\_get\_world\_name@{adventure\_get\_world\_name}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_get\_world\_name()}{adventure\_get\_world\_name()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} adventure\+\_\+get\+\_\+world\+\_\+name (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}}}]{world }\end{DoxyParamCaption})}
+
+
+
+Retourne le nom lisible d\textquotesingle{}un monde. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em world} & Le thème du monde. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Chaîne de caractères du nom (ex\+: "{}\+The Moon"{}).
+\end{DoxyReturn}
+Retourne le nom lisible d\textquotesingle{}un monde.
+
+
+\begin{DoxyParams}{Parameters}
+{\em world} & Le thème du monde. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Chaîne de caractères constante contenant le nom. 
+\end{DoxyReturn}
+\Hypertarget{adventure_8h_ab32fbd4e0400ad931a80daf92c2c9ac7}\label{adventure_8h_ab32fbd4e0400ad931a80daf92c2c9ac7} 
+\index{adventure.h@{adventure.h}!adventure\_init@{adventure\_init}}
+\index{adventure\_init@{adventure\_init}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_init()}{adventure\_init()}}
+{\footnotesize\ttfamily void adventure\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structAdventureMode}{Adventure\+Mode}} \texorpdfstring{$\ast$}{*}}]{adv }\end{DoxyParamCaption})}
+
+
+
+Initialise le mode aventure avec les valeurs par défaut. Prépare la structure pour une nouvelle session (ne charge pas la sauvegarde). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em adv} & Pointeur vers la structure \doxylink{structAdventureMode}{Adventure\+Mode} à initialiser.\\
+\hline
+\end{DoxyParams}
+Initialise le mode aventure avec les valeurs par défaut. Prépare la structure pour une nouvelle session (ne charge pas la sauvegarde).
+
+
+\begin{DoxyParams}{Parameters}
+{\em adv} & Pointeur vers la structure \doxylink{structAdventureMode}{Adventure\+Mode} à initialiser. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{adventure_8h_a40ed41e4af3e15305b64505916827192}\label{adventure_8h_a40ed41e4af3e15305b64505916827192} 
+\index{adventure.h@{adventure.h}!adventure\_is\_boss\_level@{adventure\_is\_boss\_level}}
+\index{adventure\_is\_boss\_level@{adventure\_is\_boss\_level}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_is\_boss\_level()}{adventure\_is\_boss\_level()}}
+{\footnotesize\ttfamily bool adventure\+\_\+is\+\_\+boss\+\_\+level (\begin{DoxyParamCaption}\item[{int}]{level }\end{DoxyParamCaption})}
+
+
+
+Vérifie si un niveau est un combat de boss. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & Numéro du niveau. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si c\textquotesingle{}est un niveau boss, false sinon.
+\end{DoxyReturn}
+Vérifie si un niveau est un combat de boss.
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & Le numéro du niveau. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si c\textquotesingle{}est un boss, false sinon. 
+\end{DoxyReturn}
+\Hypertarget{adventure_8h_a63790bdeec3453fccd3e878f0d1e6d89}\label{adventure_8h_a63790bdeec3453fccd3e878f0d1e6d89} 
+\index{adventure.h@{adventure.h}!adventure\_is\_cinematic\_active@{adventure\_is\_cinematic\_active}}
+\index{adventure\_is\_cinematic\_active@{adventure\_is\_cinematic\_active}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_is\_cinematic\_active()}{adventure\_is\_cinematic\_active()}}
+{\footnotesize\ttfamily bool adventure\+\_\+is\+\_\+cinematic\+\_\+active (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Vérifie si une cinématique est en cours de lecture. 
+
+\begin{DoxyNote}{Note}
+Cette fonction vérifie l\textquotesingle{}état global, indépendamment d\textquotesingle{}un modèle spécifique. 
+\end{DoxyNote}
+\begin{DoxyReturn}{Returns}
+true si une cinématique est active.
+\end{DoxyReturn}
+Vérifie si une cinématique est en cours de lecture.
+
+\begin{DoxyReturn}{Returns}
+true si une cinématique est en cours de lecture. 
+\end{DoxyReturn}
+\Hypertarget{adventure_8h_ae9a7a61c4a33ae9f4dde7a788864ebb6}\label{adventure_8h_ae9a7a61c4a33ae9f4dde7a788864ebb6} 
+\index{adventure.h@{adventure.h}!adventure\_is\_transitioning@{adventure\_is\_transitioning}}
+\index{adventure\_is\_transitioning@{adventure\_is\_transitioning}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_is\_transitioning()}{adventure\_is\_transitioning()}}
+{\footnotesize\ttfamily bool adventure\+\_\+is\+\_\+transitioning (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Vérifie si une transition de monde est en cours. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si une transition est active.
+\end{DoxyReturn}
+Vérifie si une transition de monde est en cours.
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true si une transition est active, false sinon. 
+\end{DoxyReturn}
+\Hypertarget{adventure_8h_ad9ffb6e46d0808fece8cd441a0629cef}\label{adventure_8h_ad9ffb6e46d0808fece8cd441a0629cef} 
+\index{adventure.h@{adventure.h}!adventure\_load\_progress@{adventure\_load\_progress}}
+\index{adventure\_load\_progress@{adventure\_load\_progress}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_load\_progress()}{adventure\_load\_progress()}}
+{\footnotesize\ttfamily void adventure\+\_\+load\+\_\+progress (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structAdventureProgress}{Adventure\+Progress}} \texorpdfstring{$\ast$}{*}}]{progress }\end{DoxyParamCaption})}
+
+
+
+Charge la progression depuis un fichier ou la mémoire persistante. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em progress} & Pointeur vers la structure où charger les données.\\
+\hline
+\end{DoxyParams}
+Charge la progression depuis un fichier ou la mémoire persistante.
+
+
+\begin{DoxyParams}{Parameters}
+{\em progress} & Pointeur vers la structure \doxylink{structAdventureProgress}{Adventure\+Progress} où stocker les données chargées. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{adventure_8h_aacb4c3a58e608bb9e4592ef6aeef5454}\label{adventure_8h_aacb4c3a58e608bb9e4592ef6aeef5454} 
+\index{adventure.h@{adventure.h}!adventure\_save\_progress@{adventure\_save\_progress}}
+\index{adventure\_save\_progress@{adventure\_save\_progress}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_save\_progress()}{adventure\_save\_progress()}}
+{\footnotesize\ttfamily void adventure\+\_\+save\+\_\+progress (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structAdventureProgress}{Adventure\+Progress}} \texorpdfstring{$\ast$}{*}}]{progress }\end{DoxyParamCaption})}
+
+
+
+Sauvegarde la progression actuelle. Écrit l\textquotesingle{}état complet dans le fichier de sauvegarde. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em progress} & Pointeur vers les données à sauvegarder.\\
+\hline
+\end{DoxyParams}
+Sauvegarde la progression actuelle. Écrit l\textquotesingle{}état complet dans le fichier de sauvegarde.
+
+
+\begin{DoxyParams}{Parameters}
+{\em progress} & Pointeur vers la structure \doxylink{structAdventureProgress}{Adventure\+Progress} contenant les données à sauvegarder. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{adventure_8h_af1afa602cd01ae8523e1be089ae99228}\label{adventure_8h_af1afa602cd01ae8523e1be089ae99228} 
+\index{adventure.h@{adventure.h}!adventure\_start\_level@{adventure\_start\_level}}
+\index{adventure\_start\_level@{adventure\_start\_level}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_start\_level()}{adventure\_start\_level()}}
+{\footnotesize\ttfamily void adventure\+\_\+start\+\_\+level (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model,  }\item[{int}]{level }\end{DoxyParamCaption})}
+
+
+
+Configure le modèle pour démarrer un niveau spécifique. Initialise les ennemis, le boss (si nécessaire) et le décor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+{\em level} & Le numéro du niveau à lancer.\\
+\hline
+\end{DoxyParams}
+Configure le modèle pour démarrer un niveau spécifique. Initialise les ennemis, le boss (si nécessaire) et le décor.
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Pointeur vers le modèle de jeu global. \\
+\hline
+{\em level} & Le numéro du niveau à charger (1-\/15). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{adventure_8h_a17549a226c83153a538745369593d06f}\label{adventure_8h_a17549a226c83153a538745369593d06f} 
+\index{adventure.h@{adventure.h}!adventure\_start\_transition@{adventure\_start\_transition}}
+\index{adventure\_start\_transition@{adventure\_start\_transition}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_start\_transition()}{adventure\_start\_transition()}}
+{\footnotesize\ttfamily void adventure\+\_\+start\+\_\+transition (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model,  }\item[{\mbox{\hyperlink{adventure_8h_af1d936c6a2bb4cb8f97df9f4c3243569}{World\+Theme}}}]{to\+\_\+world }\end{DoxyParamCaption})}
+
+
+
+Démarre une transition visuelle entre deux mondes. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+{\em to\+\_\+world} & Le monde de destination.\\
+\hline
+\end{DoxyParams}
+Démarre une transition visuelle entre deux mondes.
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+{\em to\+\_\+world} & Le monde de destination. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{adventure_8h_a56604dfbadcc05bc90f8149ed6c919a2}\label{adventure_8h_a56604dfbadcc05bc90f8149ed6c919a2} 
+\index{adventure.h@{adventure.h}!adventure\_trigger\_opening\_cinematic@{adventure\_trigger\_opening\_cinematic}}
+\index{adventure\_trigger\_opening\_cinematic@{adventure\_trigger\_opening\_cinematic}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_trigger\_opening\_cinematic()}{adventure\_trigger\_opening\_cinematic()}}
+{\footnotesize\ttfamily void adventure\+\_\+trigger\+\_\+opening\+\_\+cinematic (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Déclenche la cinématique d\textquotesingle{}ouverture du jeu. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu.\\
+\hline
+\end{DoxyParams}
+Déclenche la cinématique d\textquotesingle{}ouverture du jeu.
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{adventure_8h_ae2d9bcc0afa3364a748323bb1f2a98a3}\label{adventure_8h_ae2d9bcc0afa3364a748323bb1f2a98a3} 
+\index{adventure.h@{adventure.h}!adventure\_update@{adventure\_update}}
+\index{adventure\_update@{adventure\_update}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_update()}{adventure\_update()}}
+{\footnotesize\ttfamily void adventure\+\_\+update (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model,  }\item[{uint64\+\_\+t}]{current\+\_\+time }\end{DoxyParamCaption})}
+
+
+
+Mise à jour générale du mode aventure (appelée à chaque frame). Orchestre les updates de boss, de transitions et de cinématiques. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+{\em current\+\_\+time} & Temps actuel en ms.\\
+\hline
+\end{DoxyParams}
+Mise à jour générale du mode aventure (appelée à chaque frame). Orchestre les updates de boss, de transitions et de cinématiques.
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+{\em current\+\_\+time} & Temps actuel en millisecondes. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{adventure_8h_adb1b2d93384960e231feeabcda070bf4}\label{adventure_8h_adb1b2d93384960e231feeabcda070bf4} 
+\index{adventure.h@{adventure.h}!adventure\_update\_transition@{adventure\_update\_transition}}
+\index{adventure\_update\_transition@{adventure\_update\_transition}!adventure.h@{adventure.h}}
+\doxysubsubsection{\texorpdfstring{adventure\_update\_transition()}{adventure\_update\_transition()}}
+{\footnotesize\ttfamily void adventure\+\_\+update\+\_\+transition (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{model }\end{DoxyParamCaption})}
+
+
+
+Met à jour l\textquotesingle{}animation de transition. Doit être appelé à chaque frame durant une transition. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu.\\
+\hline
+\end{DoxyParams}
+Met à jour l\textquotesingle{}animation de transition. Doit être appelé à chaque frame durant une transition.
+
+
+\begin{DoxyParams}{Parameters}
+{\em model} & Le modèle du jeu. \\
+\hline
+\end{DoxyParams}

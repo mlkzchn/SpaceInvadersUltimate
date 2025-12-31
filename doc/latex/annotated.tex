@@ -1,0 +1,35 @@
+\doxysection{Data Structures}
+Here are the data structures with brief descriptions\+:\begin{DoxyCompactList}
+\item\contentsline{section}{\mbox{\hyperlink{structAdventureBoss}{Adventure\+Boss}} \\*Données dynamiques d\textquotesingle{}un boss actif. Étend la structure \doxylink{structBoss}{Boss} standard avec des données spécifiques à l\textquotesingle{}aventure }{\pageref{structAdventureBoss}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structAdventureLevel}{Adventure\+Level}} \\*Configuration statique d\textquotesingle{}un niveau. Contient toutes les constantes d\textquotesingle{}équilibrage pour un niveau donné }{\pageref{structAdventureLevel}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structAdventureMode}{Adventure\+Mode}} \\*État global du mode Aventure. Conteneur principal pour toutes les données du module Aventure }{\pageref{structAdventureMode}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structAdventureProgress}{Adventure\+Progress}} \\*État de progression du joueur (sauvegardable). Structure sérialisée pour sauvegarder/charger la partie }{\pageref{structAdventureProgress}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structBoss}{Boss}} \\*Représente un \doxylink{structBoss}{Boss} }{\pageref{structBoss}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structCinematicStar}{Cinematic\+Star}} \\*Structure représentant une étoile 3D pour l\textquotesingle{}effet de Warp (hyperespace). Utilisée uniquement lors des cinématiques de transition }{\pageref{structCinematicStar}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structController}{Controller}} \\*Structure interne représentant l\textquotesingle{}état du contrôleur }{\pageref{structController}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structDifficultySettings}{Difficulty\+Settings}} \\*Paramètres ajustables selon la difficulté choisie }{\pageref{structDifficultySettings}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structEnemy}{Enemy}} \\*Représente un ennemi standard (Alien) }{\pageref{structEnemy}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structExplosion}{Explosion}} \\*Représente une explosion active }{\pageref{structExplosion}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structGameEvents}{Game\+Events}} \\*Liste des événements survenus durant la frame courante. Utilisé par la Vue et l\textquotesingle{}Audio pour déclencher des sons ou des effets visuels }{\pageref{structGameEvents}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structGameModel}{Game\+Model}} \\*Structure principale (Racine) du Modèle. Contient l\textquotesingle{}intégralité de l\textquotesingle{}état du jeu }{\pageref{structGameModel}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structGameStats}{Game\+Stats}} \\*Statistiques de la partie en cours }{\pageref{structGameStats}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structGlow}{Glow}} \\*Structure pour un effet de lueur (\doxylink{structGlow}{Glow}) autour des objets. Simule un halo lumineux autour des tirs et des bonus }{\pageref{structGlow}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structKeyBindings}{Key\+Bindings}} \\*Mapping des touches pour l\textquotesingle{}interface SDL. Stocke les Scancodes SDL sous forme d\textquotesingle{}entiers (int) pour éviter la dépendance directe au header SDL dans le Modèle }{\pageref{structKeyBindings}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structMoonCrater}{Moon\+Crater}} }{\pageref{structMoonCrater}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structMoonFeature}{Moon\+Feature}} }{\pageref{structMoonFeature}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structNCursesData}{NCurses\+Data}} \\*Structure interne contenant les données spécifiques à Ncurses. Cette structure est stockée dans le pointeur opaque {\ttfamily view-\/\texorpdfstring{$>$}{>}data} }{\pageref{structNCursesData}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structNCursesKeyBindings}{NCurses\+Key\+Bindings}} \\*Mapping des touches pour l\textquotesingle{}interface Ncurses (Codes ASCII/\+KEY\+\_\+\texorpdfstring{$\ast$}{*}). Structure séparée car les codes touches ne sont pas compatibles }{\pageref{structNCursesKeyBindings}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structParticle}{Particle}} \\*Représente une particule (système SDL) }{\pageref{structParticle}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structPlayer}{Player}} \\*Structure complète d\textquotesingle{}un joueur }{\pageref{structPlayer}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structPosition}{Position}} \\*Représente une position 2D (x, y) }{\pageref{structPosition}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structPowerUp}{Power\+Up}} \\*Représente un bonus (\doxylink{structPowerUp}{Power\+Up}) au sol ou en chute }{\pageref{structPowerUp}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structProjectile}{Projectile}} \\*Représente un projectile (Laser) }{\pageref{structProjectile}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structSDLData}{SDLData}} \\*Structure principale contenant les données SDL. Stockée dans {\ttfamily view-\/\texorpdfstring{$>$}{>}data} pour accès persistant }{\pageref{structSDLData}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structShield}{Shield}} \\*Représente un bouclier destructible (Bunker) }{\pageref{structShield}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structSpaceCinematic}{Space\+Cinematic}} \\*Données pour le rendu des cinématiques. Structure intermédiaire passée à la Vue pour afficher les cutscenes }{\pageref{structSpaceCinematic}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structStar}{Star}} \\*Structure pour une étoile de l\textquotesingle{}arrière-\/plan (Parallax) }{\pageref{structStar}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structTrail}{Trail}} \\*Structure pour une traînée de particule (réacteur vaisseau, explosions). Utilisée pour créer des effets de mouvement fluides }{\pageref{structTrail}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structVelocity}{Velocity}} \\*Représente un vecteur vitesse 2D }{\pageref{structVelocity}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structView}{View}} \\*Structure définissant le contrat d\textquotesingle{}une Vue (Interface). Contient des pointeurs de fonctions pour simuler le polymorphisme en C }{\pageref{structView}}{}
+\item\contentsline{section}{\mbox{\hyperlink{structWorldTransition}{World\+Transition}} \\*Gestion de l\textquotesingle{}animation de transition entre les mondes. Gère l\textquotesingle{}effet visuel "{}\+Warp Speed"{} ou changement de décor }{\pageref{structWorldTransition}}{}
+\end{DoxyCompactList}

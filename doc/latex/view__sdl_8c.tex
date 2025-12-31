@@ -1,0 +1,137 @@
+\doxysection{src/view/view\+\_\+sdl.c File Reference}
+\hypertarget{view__sdl_8c}{}\label{view__sdl_8c}\index{src/view/view\_sdl.c@{src/view/view\_sdl.c}}
+
+
+Implémentation de la Vue graphique avec SDL3. Gère le rendu haute définition, les sprites en pixel art, les effets de lumière (glow), les particules et les entrées (Clavier/\+Manette).  
+
+
+{\ttfamily \#include "{}view.\+h"{}}\newline
+{\ttfamily \#include "{}config.\+h"{}}\newline
+{\ttfamily \#include "{}audio.\+h"{}}\newline
+{\ttfamily \#include $<$SDL3/\+SDL.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$ctype.\+h$>$}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include "{}adventure.\+h"{}}\newline
+{\ttfamily \#include "{}keybindings.\+h"{}}\newline
+Include dependency graph for view\+\_\+sdl.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{view__sdl_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structTrail}{Trail}}
+\begin{DoxyCompactList}\small\item\em Structure pour une traînée de particule (réacteur vaisseau, explosions). Utilisée pour créer des effets de mouvement fluides. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structGlow}{Glow}}
+\begin{DoxyCompactList}\small\item\em Structure pour un effet de lueur (\doxylink{structGlow}{Glow}) autour des objets. Simule un halo lumineux autour des tirs et des bonus. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structStar}{Star}}
+\begin{DoxyCompactList}\small\item\em Structure pour une étoile de l\textquotesingle{}arrière-\/plan (Parallax). \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structSDLData}{SDLData}}
+\begin{DoxyCompactList}\small\item\em Structure principale contenant les données SDL. Stockée dans {\ttfamily view-\/\texorpdfstring{$>$}{>}data} pour accès persistant. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structCinematicStar}{Cinematic\+Star}}
+\begin{DoxyCompactList}\small\item\em Structure représentant une étoile 3D pour l\textquotesingle{}effet de Warp (hyperespace). Utilisée uniquement lors des cinématiques de transition. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structMoonCrater}{Moon\+Crater}}
+\item 
+struct \mbox{\hyperlink{structMoonFeature}{Moon\+Feature}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{view__sdl_8c_a4fc750d2070de67ed5d7262eaadf4c3a}{MAX\+\_\+\+TRAILS}}~500
+\item 
+\#define \mbox{\hyperlink{view__sdl_8c_a6a422324575f083eb85642563d55b38e}{MAX\+\_\+\+GLOWS}}~100
+\item 
+\#define \mbox{\hyperlink{view__sdl_8c_a3d64e02a909639b0d9d38b20f6ac45de}{NUM\+\_\+\+STARS}}~200
+\item 
+\#define \mbox{\hyperlink{view__sdl_8c_aec946c8910812aad048b4167157b21cc}{CINEMATIC\+\_\+\+STARS}}~300
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{view__sdl_8c_a52e19a47302823ddcb4de858da0cefa4}{destroy\+\_\+sdl\+\_\+view}} (\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}view)
+\begin{DoxyCompactList}\small\item\em Détruit l\textquotesingle{}objet \doxylink{structView}{View} et appelle sa fonction de nettoyage interne. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{view__sdl_8c_a55b9a018fa990b3cec0b2398ce943341}{create\+\_\+sdl\+\_\+view}} (void)
+\begin{DoxyCompactList}\small\item\em Crée et initialise une nouvelle instance de la vue SDL. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implémentation de la Vue graphique avec SDL3. Gère le rendu haute définition, les sprites en pixel art, les effets de lumière (glow), les particules et les entrées (Clavier/\+Manette). 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{view__sdl_8c_aec946c8910812aad048b4167157b21cc}\label{view__sdl_8c_aec946c8910812aad048b4167157b21cc} 
+\index{view\_sdl.c@{view\_sdl.c}!CINEMATIC\_STARS@{CINEMATIC\_STARS}}
+\index{CINEMATIC\_STARS@{CINEMATIC\_STARS}!view\_sdl.c@{view\_sdl.c}}
+\doxysubsubsection{\texorpdfstring{CINEMATIC\_STARS}{CINEMATIC\_STARS}}
+{\footnotesize\ttfamily \#define CINEMATIC\+\_\+\+STARS~300}
+
+\Hypertarget{view__sdl_8c_a6a422324575f083eb85642563d55b38e}\label{view__sdl_8c_a6a422324575f083eb85642563d55b38e} 
+\index{view\_sdl.c@{view\_sdl.c}!MAX\_GLOWS@{MAX\_GLOWS}}
+\index{MAX\_GLOWS@{MAX\_GLOWS}!view\_sdl.c@{view\_sdl.c}}
+\doxysubsubsection{\texorpdfstring{MAX\_GLOWS}{MAX\_GLOWS}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+GLOWS~100}
+
+\Hypertarget{view__sdl_8c_a4fc750d2070de67ed5d7262eaadf4c3a}\label{view__sdl_8c_a4fc750d2070de67ed5d7262eaadf4c3a} 
+\index{view\_sdl.c@{view\_sdl.c}!MAX\_TRAILS@{MAX\_TRAILS}}
+\index{MAX\_TRAILS@{MAX\_TRAILS}!view\_sdl.c@{view\_sdl.c}}
+\doxysubsubsection{\texorpdfstring{MAX\_TRAILS}{MAX\_TRAILS}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+TRAILS~500}
+
+\Hypertarget{view__sdl_8c_a3d64e02a909639b0d9d38b20f6ac45de}\label{view__sdl_8c_a3d64e02a909639b0d9d38b20f6ac45de} 
+\index{view\_sdl.c@{view\_sdl.c}!NUM\_STARS@{NUM\_STARS}}
+\index{NUM\_STARS@{NUM\_STARS}!view\_sdl.c@{view\_sdl.c}}
+\doxysubsubsection{\texorpdfstring{NUM\_STARS}{NUM\_STARS}}
+{\footnotesize\ttfamily \#define NUM\+\_\+\+STARS~200}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{view__sdl_8c_a55b9a018fa990b3cec0b2398ce943341}\label{view__sdl_8c_a55b9a018fa990b3cec0b2398ce943341} 
+\index{view\_sdl.c@{view\_sdl.c}!create\_sdl\_view@{create\_sdl\_view}}
+\index{create\_sdl\_view@{create\_sdl\_view}!view\_sdl.c@{view\_sdl.c}}
+\doxysubsubsection{\texorpdfstring{create\_sdl\_view()}{create\_sdl\_view()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*} create\+\_\+sdl\+\_\+view (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Crée et initialise une nouvelle instance de la vue SDL. 
+
+Crée et initialise une instance de vue utilisant SDL3.
+
+
+\begin{DoxyItemize}
+\item Alloue la structure \doxylink{structView}{View} et lie les pointeurs de fonctions vers les implémentations spécifiques à SDL (init, render, input, etc.).
+\item \begin{DoxyReturn}{Returns}
+View\texorpdfstring{$\ast$}{*} Pointeur vers la nouvelle instance \doxylink{structView}{View}, ou NULL en cas d\textquotesingle{}échec d\textquotesingle{}allocation. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}\Hypertarget{view__sdl_8c_a52e19a47302823ddcb4de858da0cefa4}\label{view__sdl_8c_a52e19a47302823ddcb4de858da0cefa4} 
+\index{view\_sdl.c@{view\_sdl.c}!destroy\_sdl\_view@{destroy\_sdl\_view}}
+\index{destroy\_sdl\_view@{destroy\_sdl\_view}!view\_sdl.c@{view\_sdl.c}}
+\doxysubsubsection{\texorpdfstring{destroy\_sdl\_view()}{destroy\_sdl\_view()}}
+{\footnotesize\ttfamily void destroy\+\_\+sdl\+\_\+view (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structView}{View}} \texorpdfstring{$\ast$}{*}}]{view }\end{DoxyParamCaption})}
+
+
+
+Détruit l\textquotesingle{}objet \doxylink{structView}{View} et appelle sa fonction de nettoyage interne. 
+
+Détruit spécifiquement une vue SDL (Wrapper).
+
+Helper pour détruire proprement une vue SDL depuis l\textquotesingle{}extérieur.
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em view} & Pointeur vers l\textquotesingle{}objet \doxylink{structView}{View} à détruire. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}

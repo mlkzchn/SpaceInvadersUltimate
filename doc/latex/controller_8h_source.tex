@@ -1,0 +1,50 @@
+\doxysection{controller.\+h}
+\hypertarget{controller_8h_source}{}\label{controller_8h_source}\index{include/controller.h@{include/controller.h}}
+\mbox{\hyperlink{controller_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifndef\ CONTROLLER\_H}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ CONTROLLER\_H}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{model_8h}{model.h}}"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{config_8h}{config.h}}"{}}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \mbox{\hyperlink{controller_8h_a467386d41067b285e13551fd3becd60fa61cd52a8d43dfcb602c53b4584f9a675}{VIEW\_UNKNOWN}},\ }
+\DoxyCodeLine{00024\ \ \ \ \ \mbox{\hyperlink{controller_8h_a467386d41067b285e13551fd3becd60fa54f6c01d4894fba30431f0195cd48fa2}{VIEW\_NCURSES}},\ }
+\DoxyCodeLine{00025\ \ \ \ \ \mbox{\hyperlink{controller_8h_a467386d41067b285e13551fd3becd60faa074f94b47251638002d6357a47cdc40}{VIEW\_SDL}}\ \ \ \ \ \ }
+\DoxyCodeLine{00026\ \}\ \mbox{\hyperlink{controller_8h_a467386d41067b285e13551fd3becd60f}{ViewType}};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structController}{Controller}}\ \mbox{\hyperlink{structController}{Controller}};}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ DÉFINITIONS\ POUR\ L'INJECTION\ DE\ DÉPENDANCES\ (CALLBACKS)}}
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{typedef}\ int\ (*\mbox{\hyperlink{controller_8h_a3efd5598afded5d936f5f9027d0d801a}{GetKeyCallback}})(\textcolor{keywordtype}{void}\ *context);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00056\ \textcolor{keyword}{typedef}\ void\ (*\mbox{\hyperlink{controller_8h_a405cbc076f8bd1387dadfdab8e4da29a}{SetKeyCallback}})(\textcolor{keywordtype}{void}\ *context,\ \textcolor{keywordtype}{int}\ action,\ \textcolor{keywordtype}{int}\ key);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00059\ \textcolor{comment}{//\ FONCTIONS\ PUBLIQUES\ DU\ CONTRÔLEUR}}
+\DoxyCodeLine{00060\ \textcolor{comment}{//\ ============================================================}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00069\ \mbox{\hyperlink{structController}{Controller}}*\ \mbox{\hyperlink{controller_8h_a735ce35b1cc4a5eedda434ef91580432}{controller\_create}}(\mbox{\hyperlink{structGameModel}{GameModel}}\ *\mbox{\hyperlink{structController_a5b629327276443cd39ab44a7b5d8e542}{model}},\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structController_a8a696ea4e1450100b549a0b9bd86a504}{speed\_multiplier}},\ \mbox{\hyperlink{controller_8h_a467386d41067b285e13551fd3becd60f}{ViewType}}\ view\_type);}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00075\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{controller_8h_abd69090463b03c04bb67d86fcca05493}{controller\_destroy}}(\mbox{\hyperlink{structController}{Controller}}\ *ctrl);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00084\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{controller_8h_a0514b42a96c57c09d38ee593c1c52af3}{controller\_set\_view}}(\mbox{\hyperlink{structController}{Controller}}\ *ctrl,\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{structController_a1a295a441eb94a67212948c3694a25b2}{view}});}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00094\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{controller_8h_a504bece602767eaac048b7dfdc6f0f32}{controller\_set\_keybinding\_callbacks}}(\mbox{\hyperlink{structController}{Controller}}\ *ctrl,\ \mbox{\hyperlink{controller_8h_a3efd5598afded5d936f5f9027d0d801a}{GetKeyCallback}}\ get\_fn,\ \mbox{\hyperlink{controller_8h_a405cbc076f8bd1387dadfdab8e4da29a}{SetKeyCallback}}\ set\_fn);}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00105\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{controller_8h_a1adb279fdee83202d0e90cc421cd2d7e}{controller\_process\_command}}(\mbox{\hyperlink{structController}{Controller}}\ *ctrl,\ \mbox{\hyperlink{config_8h_a2afce0a47a93eee73a314d53e4890153}{Command}}\ cmd,\ uint64\_t\ current\_time);}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00113\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{controller_8h_aef11576553c2b7cf0f465aa05b298fc2}{controller\_process\_view\_updates}}(\mbox{\hyperlink{structController}{Controller}}\ *ctrl);}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00121\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{controller_8h_a6e43e3e022bd0b514498d9a841749575}{controller\_clear\_events}}(\mbox{\hyperlink{structController}{Controller}}\ *ctrl);}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00129\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{controller_8h_aca0b9189675f7642fcbfd7998357ec19}{controller\_is\_running}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structController}{Controller}}\ *ctrl);}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CONTROLLER\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,18 @@
+<map id="include/controller.h" name="include/controller.h">
+<area shape="rect" id="Node000001" title="Définition du Contrôleur (Logique d&#39;interaction)." alt="" coords="645,5,792,31"/>
+<area shape="rect" id="Node000002" href="$view_8h.html" title="Interface polymorphique pour les Vues (Ncurses / SDL)." alt="" coords="496,79,611,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="681,38,581,81,579,76,679,34"/>
+<area shape="rect" id="Node000005" href="$main_8c.html" title="Point d&#39;entrée du jeu Space Invaders Ultimate. Gère l&#39;initialisation des composants MVC (Modèle,..." alt="" coords="746,152,835,177"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="727,43,735,73,748,103,765,129,782,150,778,154,760,132,743,105,730,74,722,45"/>
+<area shape="rect" id="Node000008" href="$controller_8c.html" title="Implémentation du Contrôleur (Logique d&#39;interaction)." alt="" coords="757,79,939,104"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="753,35,828,76,826,81,750,40"/>
+<area shape="rect" id="Node000003" href="$view__ncurses_8h.html" title="Constructeur pour l&#39;implémentation Ncurses de la Vue." alt="" coords="5,152,179,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="483,106,167,155,166,149,482,101"/>
+<area shape="rect" id="Node000004" href="$view__sdl_8h.html" title="Constructeur pour l&#39;implémentation SDL de la Vue." alt="" coords="203,152,346,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="496,110,320,154,319,149,495,105"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="605,105,753,149,751,154,604,110"/>
+<area shape="rect" id="Node000006" href="$view__ncurses_8c.html" title="Implémentation de la Vue pour terminaux (Ncurses). Gère l&#39;affichage en caractères ASCII,..." alt="" coords="371,152,549,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="529,114,477,154,474,150,526,110"/>
+<area shape="rect" id="Node000007" href="$view__sdl_8c.html" title="Implémentation de la Vue graphique avec SDL3. Gère le rendu haute définition, les sprites en pixel ar..." alt="" coords="574,152,722,177"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="581,110,634,150,631,154,578,114"/>
+</map>

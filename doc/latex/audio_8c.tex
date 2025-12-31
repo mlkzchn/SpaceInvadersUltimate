@@ -1,0 +1,293 @@
+\doxysection{src/view/audio.c File Reference}
+\hypertarget{audio_8c}{}\label{audio_8c}\index{src/view/audio.c@{src/view/audio.c}}
+
+
+Implémentation du système audio via SDL3.  
+
+
+{\ttfamily \#include "{}audio.\+h"{}}\newline
+{\ttfamily \#include $<$SDL3/\+SDL.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+Include dependency graph for audio.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{audio_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{audio_8c_a2a40bedcaf4d3b9ec30b1350016c644a}{BOSS\+\_\+\+MUSIC\+\_\+\+DURATION\+\_\+\+MS}}~1600
+\item 
+\#define \mbox{\hyperlink{audio_8c_ab8f087b3a6593e1672aa97b31405025e}{BG\+\_\+\+MUSIC\+\_\+\+DURATION\+\_\+\+MS}}~160000
+\item 
+\#define \mbox{\hyperlink{audio_8c_a8d291c6d24fa992ef6c0a2f70a1f9dfc}{MENU\+\_\+\+MUSIC\+\_\+\+DURATION\+\_\+\+MS}}~8000
+\item 
+\#define \mbox{\hyperlink{audio_8c_a75abd6dc665ad21ec6fa5bf34a102e48}{CINEMATIC\+\_\+\+MUSIC\+\_\+\+DURATION\+\_\+\+MS}}~6500
+\item 
+\#define \mbox{\hyperlink{audio_8c_a469fbe62f830d6b0a8282364ef963ec6}{MIX\+\_\+\+INIT\+\_\+\+FLAC}}~0x00000001
+\item 
+\#define \mbox{\hyperlink{audio_8c_a3b4e8d9134d124f9362c240c17cbb2a0}{MIX\+\_\+\+INIT\+\_\+\+MOD}}~0x00000002
+\item 
+\#define \mbox{\hyperlink{audio_8c_a85fbdaeb03038dde60466cf1be47169a}{MIX\+\_\+\+INIT\+\_\+\+MP3}}~0x00000008
+\item 
+\#define \mbox{\hyperlink{audio_8c_a631a48532852c75602314740eceb3a24}{MIX\+\_\+\+INIT\+\_\+\+OGG}}~0x00000010
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}}
+\item 
+typedef struct \mbox{\hyperlink{audio_8c_af54faa74ce7f5158fd4db8a936f7872f}{MIX\+\_\+\+Audio}} \mbox{\hyperlink{audio_8c_af54faa74ce7f5158fd4db8a936f7872f}{MIX\+\_\+\+Audio}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void SDLCALL \mbox{\hyperlink{audio_8c_ab6f67b2a13d1102d2119566987d136a8}{MIX\+\_\+\+Stop\+All\+Tracks}} (\mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \texorpdfstring{$\ast$}{*}mixer)
+\item 
+void SDLCALL \mbox{\hyperlink{audio_8c_a2adb6f5790f282c4d65bd2b136b2695f}{MIX\+\_\+\+Set\+Master\+Gain}} (\mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \texorpdfstring{$\ast$}{*}mixer, float gain)
+\item 
+bool SDLCALL \mbox{\hyperlink{audio_8c_a93259c398a853610c873bb44f43902dc}{MIX\+\_\+\+Init}} (int flags)
+\item 
+void SDLCALL \mbox{\hyperlink{audio_8c_a3e38054522d909fe9cc94e2bdaf4c2cf}{MIX\+\_\+\+Quit}} (void)
+\item 
+\mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \texorpdfstring{$\ast$}{*}SDLCALL \mbox{\hyperlink{audio_8c_ae754217e77207bcc174085eac953bc92}{MIX\+\_\+\+Create\+Mixer\+Device}} (SDL\+\_\+\+Audio\+Device\+ID devid, const SDL\+\_\+\+Audio\+Spec \texorpdfstring{$\ast$}{*}spec)
+\item 
+void SDLCALL \mbox{\hyperlink{audio_8c_abb4c251557397734fc7465ecc17a254a}{MIX\+\_\+\+Destroy\+Mixer}} (\mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \texorpdfstring{$\ast$}{*}mixer)
+\item 
+\mbox{\hyperlink{audio_8c_af54faa74ce7f5158fd4db8a936f7872f}{MIX\+\_\+\+Audio}} \texorpdfstring{$\ast$}{*}SDLCALL \mbox{\hyperlink{audio_8c_a7674a67b55501ee9596fa195cf80a396}{MIX\+\_\+\+Load\+Audio}} (\mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \texorpdfstring{$\ast$}{*}mixer, const char \texorpdfstring{$\ast$}{*}file, bool predecode)
+\item 
+void SDLCALL \mbox{\hyperlink{audio_8c_a34c8ff254b0f81667686f966d93e7f80}{MIX\+\_\+\+Destroy\+Audio}} (\mbox{\hyperlink{audio_8c_af54faa74ce7f5158fd4db8a936f7872f}{MIX\+\_\+\+Audio}} \texorpdfstring{$\ast$}{*}audio)
+\item 
+bool SDLCALL \mbox{\hyperlink{audio_8c_a90f7132f009feb137ca0942107ba09c0}{MIX\+\_\+\+Play\+Audio}} (\mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \texorpdfstring{$\ast$}{*}mixer, \mbox{\hyperlink{audio_8c_af54faa74ce7f5158fd4db8a936f7872f}{MIX\+\_\+\+Audio}} \texorpdfstring{$\ast$}{*}audio)
+\item 
+void \mbox{\hyperlink{audio_8c_a1c8b27cc3d9fee7c7fb663476e1be0e6}{audio\+\_\+set\+\_\+volume}} (float volume)
+\begin{DoxyCompactList}\small\item\em Règle le volume global (Master Gain) du périphérique audio. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{audio_8c_a8054fcbfc8beed4aebff49d5bdd48aea}{audio\+\_\+get\+\_\+volume}} (void)
+\begin{DoxyCompactList}\small\item\em Récupère le volume matériel actuel. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{audio_8c_a2aea3b1c0f739873400b1e67aa64ab91}{audio\+\_\+init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialise le moteur audio et charge les ressources. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{audio_8c_a651f2f285e83fbc730ac0bc610ed6b60}{audio\+\_\+cleanup}} (void)
+\begin{DoxyCompactList}\small\item\em Libère toutes les ressources et ferme le mixer. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{audio_8c_a9cf507c0eb2b983f5009c503e1c73cbc}{audio\+\_\+play\+\_\+sound}} (\mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3}{Sound\+Type}} type)
+\begin{DoxyCompactList}\small\item\em Joue un effet sonore ponctuel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{audio_8c_afef404edac031e74233f9dc0541a2ea8}{audio\+\_\+play\+\_\+music}} (\mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0}{Music\+Type}} type)
+\begin{DoxyCompactList}\small\item\em Gère la lecture et le bouclage de la musique. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implémentation du système audio via SDL3. 
+
+
+\begin{DoxyItemize}
+\item Gère l\textquotesingle{}initialisation du mixer, le chargement des ressources (WAV, MP3, OGG), le réglage du volume et la lecture des sons/musiques.
+\item \begin{DoxyNote}{Note}
+Architecture MVC Strict \+: Ce module représente la sortie sonore (Output). Il est piloté par la Vue pour synchroniser le matériel avec l\textquotesingle{}état du Modèle. 
+\end{DoxyNote}
+
+\end{DoxyItemize}
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{audio_8c_ab8f087b3a6593e1672aa97b31405025e}\label{audio_8c_ab8f087b3a6593e1672aa97b31405025e} 
+\index{audio.c@{audio.c}!BG\_MUSIC\_DURATION\_MS@{BG\_MUSIC\_DURATION\_MS}}
+\index{BG\_MUSIC\_DURATION\_MS@{BG\_MUSIC\_DURATION\_MS}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{BG\_MUSIC\_DURATION\_MS}{BG\_MUSIC\_DURATION\_MS}}
+{\footnotesize\ttfamily \#define BG\+\_\+\+MUSIC\+\_\+\+DURATION\+\_\+\+MS~160000}
+
+\Hypertarget{audio_8c_a2a40bedcaf4d3b9ec30b1350016c644a}\label{audio_8c_a2a40bedcaf4d3b9ec30b1350016c644a} 
+\index{audio.c@{audio.c}!BOSS\_MUSIC\_DURATION\_MS@{BOSS\_MUSIC\_DURATION\_MS}}
+\index{BOSS\_MUSIC\_DURATION\_MS@{BOSS\_MUSIC\_DURATION\_MS}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{BOSS\_MUSIC\_DURATION\_MS}{BOSS\_MUSIC\_DURATION\_MS}}
+{\footnotesize\ttfamily \#define BOSS\+\_\+\+MUSIC\+\_\+\+DURATION\+\_\+\+MS~1600}
+
+\Hypertarget{audio_8c_a75abd6dc665ad21ec6fa5bf34a102e48}\label{audio_8c_a75abd6dc665ad21ec6fa5bf34a102e48} 
+\index{audio.c@{audio.c}!CINEMATIC\_MUSIC\_DURATION\_MS@{CINEMATIC\_MUSIC\_DURATION\_MS}}
+\index{CINEMATIC\_MUSIC\_DURATION\_MS@{CINEMATIC\_MUSIC\_DURATION\_MS}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{CINEMATIC\_MUSIC\_DURATION\_MS}{CINEMATIC\_MUSIC\_DURATION\_MS}}
+{\footnotesize\ttfamily \#define CINEMATIC\+\_\+\+MUSIC\+\_\+\+DURATION\+\_\+\+MS~6500}
+
+\Hypertarget{audio_8c_a8d291c6d24fa992ef6c0a2f70a1f9dfc}\label{audio_8c_a8d291c6d24fa992ef6c0a2f70a1f9dfc} 
+\index{audio.c@{audio.c}!MENU\_MUSIC\_DURATION\_MS@{MENU\_MUSIC\_DURATION\_MS}}
+\index{MENU\_MUSIC\_DURATION\_MS@{MENU\_MUSIC\_DURATION\_MS}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MENU\_MUSIC\_DURATION\_MS}{MENU\_MUSIC\_DURATION\_MS}}
+{\footnotesize\ttfamily \#define MENU\+\_\+\+MUSIC\+\_\+\+DURATION\+\_\+\+MS~8000}
+
+\Hypertarget{audio_8c_a469fbe62f830d6b0a8282364ef963ec6}\label{audio_8c_a469fbe62f830d6b0a8282364ef963ec6} 
+\index{audio.c@{audio.c}!MIX\_INIT\_FLAC@{MIX\_INIT\_FLAC}}
+\index{MIX\_INIT\_FLAC@{MIX\_INIT\_FLAC}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_INIT\_FLAC}{MIX\_INIT\_FLAC}}
+{\footnotesize\ttfamily \#define MIX\+\_\+\+INIT\+\_\+\+FLAC~0x00000001}
+
+\Hypertarget{audio_8c_a3b4e8d9134d124f9362c240c17cbb2a0}\label{audio_8c_a3b4e8d9134d124f9362c240c17cbb2a0} 
+\index{audio.c@{audio.c}!MIX\_INIT\_MOD@{MIX\_INIT\_MOD}}
+\index{MIX\_INIT\_MOD@{MIX\_INIT\_MOD}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_INIT\_MOD}{MIX\_INIT\_MOD}}
+{\footnotesize\ttfamily \#define MIX\+\_\+\+INIT\+\_\+\+MOD~0x00000002}
+
+\Hypertarget{audio_8c_a85fbdaeb03038dde60466cf1be47169a}\label{audio_8c_a85fbdaeb03038dde60466cf1be47169a} 
+\index{audio.c@{audio.c}!MIX\_INIT\_MP3@{MIX\_INIT\_MP3}}
+\index{MIX\_INIT\_MP3@{MIX\_INIT\_MP3}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_INIT\_MP3}{MIX\_INIT\_MP3}}
+{\footnotesize\ttfamily \#define MIX\+\_\+\+INIT\+\_\+\+MP3~0x00000008}
+
+\Hypertarget{audio_8c_a631a48532852c75602314740eceb3a24}\label{audio_8c_a631a48532852c75602314740eceb3a24} 
+\index{audio.c@{audio.c}!MIX\_INIT\_OGG@{MIX\_INIT\_OGG}}
+\index{MIX\_INIT\_OGG@{MIX\_INIT\_OGG}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_INIT\_OGG}{MIX\_INIT\_OGG}}
+{\footnotesize\ttfamily \#define MIX\+\_\+\+INIT\+\_\+\+OGG~0x00000010}
+
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{audio_8c_af54faa74ce7f5158fd4db8a936f7872f}\label{audio_8c_af54faa74ce7f5158fd4db8a936f7872f} 
+\index{audio.c@{audio.c}!MIX\_Audio@{MIX\_Audio}}
+\index{MIX\_Audio@{MIX\_Audio}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_Audio}{MIX\_Audio}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{audio_8c_af54faa74ce7f5158fd4db8a936f7872f}{MIX\+\_\+\+Audio}} \mbox{\hyperlink{audio_8c_af54faa74ce7f5158fd4db8a936f7872f}{MIX\+\_\+\+Audio}}}
+
+\Hypertarget{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}\label{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc} 
+\index{audio.c@{audio.c}!MIX\_Mixer@{MIX\_Mixer}}
+\index{MIX\_Mixer@{MIX\_Mixer}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_Mixer}{MIX\_Mixer}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}}}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{audio_8c_a651f2f285e83fbc730ac0bc610ed6b60}\label{audio_8c_a651f2f285e83fbc730ac0bc610ed6b60} 
+\index{audio.c@{audio.c}!audio\_cleanup@{audio\_cleanup}}
+\index{audio\_cleanup@{audio\_cleanup}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{audio\_cleanup()}{audio\_cleanup()}}
+{\footnotesize\ttfamily void audio\+\_\+cleanup (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Libère toutes les ressources et ferme le mixer. 
+
+\Hypertarget{audio_8c_a8054fcbfc8beed4aebff49d5bdd48aea}\label{audio_8c_a8054fcbfc8beed4aebff49d5bdd48aea} 
+\index{audio.c@{audio.c}!audio\_get\_volume@{audio\_get\_volume}}
+\index{audio\_get\_volume@{audio\_get\_volume}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{audio\_get\_volume()}{audio\_get\_volume()}}
+{\footnotesize\ttfamily float audio\+\_\+get\+\_\+volume (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Récupère le volume matériel actuel. 
+
+\begin{DoxyReturn}{Returns}
+Volume actuel entre 0.\+0 et 1.\+0. 
+\end{DoxyReturn}
+\Hypertarget{audio_8c_a2aea3b1c0f739873400b1e67aa64ab91}\label{audio_8c_a2aea3b1c0f739873400b1e67aa64ab91} 
+\index{audio.c@{audio.c}!audio\_init@{audio\_init}}
+\index{audio\_init@{audio\_init}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{audio\_init()}{audio\_init()}}
+{\footnotesize\ttfamily bool audio\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Initialise le moteur audio et charge les ressources. 
+
+\begin{DoxyReturn}{Returns}
+true si succès, false en cas d\textquotesingle{}erreur. 
+\end{DoxyReturn}
+\Hypertarget{audio_8c_afef404edac031e74233f9dc0541a2ea8}\label{audio_8c_afef404edac031e74233f9dc0541a2ea8} 
+\index{audio.c@{audio.c}!audio\_play\_music@{audio\_play\_music}}
+\index{audio\_play\_music@{audio\_play\_music}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{audio\_play\_music()}{audio\_play\_music()}}
+{\footnotesize\ttfamily void audio\+\_\+play\+\_\+music (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{audio_8h_a2c7a7d8e8d5842bc071d21d2877830d0}{Music\+Type}}}]{type }\end{DoxyParamCaption})}
+
+
+
+Gère la lecture et le bouclage de la musique. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em type} & Identifiant de la piste. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{audio_8c_a9cf507c0eb2b983f5009c503e1c73cbc}\label{audio_8c_a9cf507c0eb2b983f5009c503e1c73cbc} 
+\index{audio.c@{audio.c}!audio\_play\_sound@{audio\_play\_sound}}
+\index{audio\_play\_sound@{audio\_play\_sound}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{audio\_play\_sound()}{audio\_play\_sound()}}
+{\footnotesize\ttfamily void audio\+\_\+play\+\_\+sound (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{audio_8h_ad2af16bf27c1b83797f1c32686caf1a3}{Sound\+Type}}}]{type }\end{DoxyParamCaption})}
+
+
+
+Joue un effet sonore ponctuel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em type} & Identifiant du son. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{audio_8c_a1c8b27cc3d9fee7c7fb663476e1be0e6}\label{audio_8c_a1c8b27cc3d9fee7c7fb663476e1be0e6} 
+\index{audio.c@{audio.c}!audio\_set\_volume@{audio\_set\_volume}}
+\index{audio\_set\_volume@{audio\_set\_volume}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{audio\_set\_volume()}{audio\_set\_volume()}}
+{\footnotesize\ttfamily void audio\+\_\+set\+\_\+volume (\begin{DoxyParamCaption}\item[{float}]{volume }\end{DoxyParamCaption})}
+
+
+
+Règle le volume global (Master Gain) du périphérique audio. 
+
+Cette fonction est appelée par la Vue pour synchroniser le volume matériel avec la donnée stockée dans le Modèle. 
+\begin{DoxyParams}{Parameters}
+{\em volume} & Valeur flottante entre 0.\+0 (muet) et 1.\+0 (max). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{audio_8c_ae754217e77207bcc174085eac953bc92}\label{audio_8c_ae754217e77207bcc174085eac953bc92} 
+\index{audio.c@{audio.c}!MIX\_CreateMixerDevice@{MIX\_CreateMixerDevice}}
+\index{MIX\_CreateMixerDevice@{MIX\_CreateMixerDevice}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_CreateMixerDevice()}{MIX\_CreateMixerDevice()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \texorpdfstring{$\ast$}{*}SDLCALL MIX\+\_\+\+Create\+Mixer\+Device (\begin{DoxyParamCaption}\item[{SDL\+\_\+\+Audio\+Device\+ID}]{devid,  }\item[{const SDL\+\_\+\+Audio\+Spec \texorpdfstring{$\ast$}{*}}]{spec }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+\Hypertarget{audio_8c_a34c8ff254b0f81667686f966d93e7f80}\label{audio_8c_a34c8ff254b0f81667686f966d93e7f80} 
+\index{audio.c@{audio.c}!MIX\_DestroyAudio@{MIX\_DestroyAudio}}
+\index{MIX\_DestroyAudio@{MIX\_DestroyAudio}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_DestroyAudio()}{MIX\_DestroyAudio()}}
+{\footnotesize\ttfamily void SDLCALL MIX\+\_\+\+Destroy\+Audio (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{audio_8c_af54faa74ce7f5158fd4db8a936f7872f}{MIX\+\_\+\+Audio}} \texorpdfstring{$\ast$}{*}}]{audio }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+\Hypertarget{audio_8c_abb4c251557397734fc7465ecc17a254a}\label{audio_8c_abb4c251557397734fc7465ecc17a254a} 
+\index{audio.c@{audio.c}!MIX\_DestroyMixer@{MIX\_DestroyMixer}}
+\index{MIX\_DestroyMixer@{MIX\_DestroyMixer}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_DestroyMixer()}{MIX\_DestroyMixer()}}
+{\footnotesize\ttfamily void SDLCALL MIX\+\_\+\+Destroy\+Mixer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \texorpdfstring{$\ast$}{*}}]{mixer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+\Hypertarget{audio_8c_a93259c398a853610c873bb44f43902dc}\label{audio_8c_a93259c398a853610c873bb44f43902dc} 
+\index{audio.c@{audio.c}!MIX\_Init@{MIX\_Init}}
+\index{MIX\_Init@{MIX\_Init}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_Init()}{MIX\_Init()}}
+{\footnotesize\ttfamily bool SDLCALL MIX\+\_\+\+Init (\begin{DoxyParamCaption}\item[{int}]{flags }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+\Hypertarget{audio_8c_a7674a67b55501ee9596fa195cf80a396}\label{audio_8c_a7674a67b55501ee9596fa195cf80a396} 
+\index{audio.c@{audio.c}!MIX\_LoadAudio@{MIX\_LoadAudio}}
+\index{MIX\_LoadAudio@{MIX\_LoadAudio}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_LoadAudio()}{MIX\_LoadAudio()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{audio_8c_af54faa74ce7f5158fd4db8a936f7872f}{MIX\+\_\+\+Audio}} \texorpdfstring{$\ast$}{*}SDLCALL MIX\+\_\+\+Load\+Audio (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \texorpdfstring{$\ast$}{*}}]{mixer,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{file,  }\item[{bool}]{predecode }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+\Hypertarget{audio_8c_a90f7132f009feb137ca0942107ba09c0}\label{audio_8c_a90f7132f009feb137ca0942107ba09c0} 
+\index{audio.c@{audio.c}!MIX\_PlayAudio@{MIX\_PlayAudio}}
+\index{MIX\_PlayAudio@{MIX\_PlayAudio}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_PlayAudio()}{MIX\_PlayAudio()}}
+{\footnotesize\ttfamily bool SDLCALL MIX\+\_\+\+Play\+Audio (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \texorpdfstring{$\ast$}{*}}]{mixer,  }\item[{\mbox{\hyperlink{audio_8c_af54faa74ce7f5158fd4db8a936f7872f}{MIX\+\_\+\+Audio}} \texorpdfstring{$\ast$}{*}}]{audio }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+\Hypertarget{audio_8c_a3e38054522d909fe9cc94e2bdaf4c2cf}\label{audio_8c_a3e38054522d909fe9cc94e2bdaf4c2cf} 
+\index{audio.c@{audio.c}!MIX\_Quit@{MIX\_Quit}}
+\index{MIX\_Quit@{MIX\_Quit}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_Quit()}{MIX\_Quit()}}
+{\footnotesize\ttfamily void SDLCALL MIX\+\_\+\+Quit (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+\Hypertarget{audio_8c_a2adb6f5790f282c4d65bd2b136b2695f}\label{audio_8c_a2adb6f5790f282c4d65bd2b136b2695f} 
+\index{audio.c@{audio.c}!MIX\_SetMasterGain@{MIX\_SetMasterGain}}
+\index{MIX\_SetMasterGain@{MIX\_SetMasterGain}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_SetMasterGain()}{MIX\_SetMasterGain()}}
+{\footnotesize\ttfamily void SDLCALL MIX\+\_\+\+Set\+Master\+Gain (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \texorpdfstring{$\ast$}{*}}]{mixer,  }\item[{float}]{gain }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
+\Hypertarget{audio_8c_ab6f67b2a13d1102d2119566987d136a8}\label{audio_8c_ab6f67b2a13d1102d2119566987d136a8} 
+\index{audio.c@{audio.c}!MIX\_StopAllTracks@{MIX\_StopAllTracks}}
+\index{MIX\_StopAllTracks@{MIX\_StopAllTracks}!audio.c@{audio.c}}
+\doxysubsubsection{\texorpdfstring{MIX\_StopAllTracks()}{MIX\_StopAllTracks()}}
+{\footnotesize\ttfamily void SDLCALL MIX\+\_\+\+Stop\+All\+Tracks (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{audio_8c_aab1ab02f4552006d7a8d45b274b08ffc}{MIX\+\_\+\+Mixer}} \texorpdfstring{$\ast$}{*}}]{mixer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [extern]}}
+
