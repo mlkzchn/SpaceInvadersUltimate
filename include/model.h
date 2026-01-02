@@ -231,13 +231,12 @@ typedef struct GameModel {
     Shield shields[NUM_SHIELDS];
     int num_players;                    /**< 1 ou 2 */
     
-    // Effets visuels gérés par le modèle
     Explosion explosions[MAX_EXPLOSIONS];
     Particle particles[MAX_PARTICLES];
-    int flash_timer;                    /**< Flash blanc écran (dégâts) */
-    int shake_timer;                    /**< Tremblement écran (explosions) */
+    int flash_timer;                    
+    int shake_timer;                   
     float shake_intensity;
-    int mushroom_timer;                 /**< Effet visuel "Nuke" */
+    int mushroom_timer;               
     float mushroom_scale;
     
     PowerUp powerups[MAX_POWERUPS];

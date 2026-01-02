@@ -304,8 +304,7 @@ static void render_adventure_select(WINDOW *win, int selection, const AdventureP
     mvwprintw(win, info_y, 5, "Current Progress:");
     mvwprintw(win, info_y + 1, 8, "Level:  %d/15", progress->current_level);
     mvwprintw(win, info_y + 2, 8, "Score:  %d", progress->total_score);
-    mvwprintw(win, info_y + 3, 8, "Bosses: %d/5", progress->total_bosses_defeated);
-    
+        
     // Barre de progression visuelle des niveaux
     if (has_colors()) wattron(win, COLOR_PAIR(1));
     float prog = (float)progress->current_level / 15.0f;
@@ -355,9 +354,9 @@ static void render_difficulty_select(WINDOW *win, int selection) {
     
     const char *difficulties[] = {"EASY", "NORMAL", "HARD"};
     const char *desc1[] = {
-        "5 Lives | 50% Powerups | Slower Enemies",
-        "3 Lives | 25% Powerups | Standard Speed",
-        "2 Lives | 12% Powerups | Fast & Accurate"
+        "5 Lives | 50 per Powerups | Slower Enemies",
+        "4 Lives | 30 per Powerups | Standard Speed",
+        "3 Lives | 20 per Powerups | Fast & Accurate"
     };
     int colors[] = {1, 3, 2}; // Vert, Jaune, Rouge
     
@@ -439,7 +438,6 @@ static void render_game(WINDOW *game_win, WINDOW *info_win, const GameModel *mod
         int bar_width = GAME_WIDTH - 10;
         mvwprintw(game_win, bar_y, 2, "HP:");
         draw_progress_bar(game_win, bar_y, 5, bar_width, hp_ratio, 2);
-        mvwprintw(game_win, bar_y, bar_width + 8, "%d/%d", model->boss.health, model->boss.max_health);
         
         // Indicateur de bouclier invulnérable
         if (model->adventure->enabled && model->adventure->boss.shield_active) {

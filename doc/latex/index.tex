@@ -3,7 +3,7 @@
 \label{index_md_README}%
 \Hypertarget{index_md_README}%
  Une implémentation moderne et complète du classique Space Invaders en C, avec support double interface (Terminal/\+Graphique) et architecture MVC stricte.\hypertarget{index_autotoc_md1}{}\doxysection{\texorpdfstring{🎮 Présentation}{🎮 Présentation}}\label{index_autotoc_md1}
-{\bfseries{Space Invaders Ultimate}} est une adaptation poussée du jeu d\textquotesingle{}arcade légendaire de 1978, développée en langage C avec une architecture MVC (Modèle-\/\+Vue-\/\+Contrôleur). Le projet propose deux interfaces utilisateur interchangeables\+:
+{\bfseries{Space Invaders Ultimate}} est une adaptation du jeu d\textquotesingle{}arcade de 1978, développée en langage C avec une architecture MVC (Modèle-\/\+Vue-\/\+Contrôleur). Le projet propose deux interfaces utilisateur interchangeables\+:
 
 
 \begin{DoxyItemize}
@@ -41,17 +41,16 @@ Injection de dépendances \+: Utilise des callbacks pour interagir avec la vue (
 
 include/ \+: Interfaces et configurations globales.
 
-assets/ \+: Ressources audio, configurations de touches et sauvegardes
-
-┌──────────────────────────────────────────────────────────────┐ │ CONTRÔ\+LEUR │ │ ┌────────────────────────────────────────────────────────┐ │ │ │ • Capture des événements (SDL/\+Ncurses) │ │ │ │ • Traduction \+: Input → Commande abstraite │ │ │ │ • Injection de dépendances (Callbacks void\texorpdfstring{$\ast$}{*}) │ │ │ │ • Débouncing et gestion des timers │ │ │ └────────────────────────────────────────────────────────┘ │ └───────────────┬──────────────────────────┬──────────────────┘ │ │ Commandes Observation (write) (read-\/only) │ │ ▼ ▼ ┌───────────────────────────┐ ┌─────────────────────────────┐ │ MODÈ\+LE │ │ VUES │ │ ┌─────────────────────┐ │ │ ┌───────────────────────┐ │ │ │ Physique (pure) │ │ │ │ \doxylink{structView}{View} Ncurses │ │ │ │ Collisions │ │ │ │ ┌─────────────────┐ │ │ │ │ États de jeu │ │ │ │ │ Rendu ASCII │ │ │ │ │ Mode Aventure │ │ │ │ │ Input Terminal │ │ │ │ │ Systèmes bonus │ │ │ │ └─────────────────┘ │ │ │ │ Événements (flags) │ │ │ └───────────────────────┘ │ │ └─────────────────────┘ │ │ ┌───────────────────────┐ │ │ │ │ │ \doxylink{structView}{View} SDL │ │ │ NO DEPENDENCIES\+: │ │ │ ┌─────────────────┐ │ │ │ ✗ SDL.\+h │ │ │ │ Rendu 2D │ │ │ │ ✗ ncurses.\+h │ │ │ │ Input Clavier │ │ │ │ ✗ \doxylink{audio_8h}{audio.\+h} │ │ │ │ Input Manette │ │ │ │ │ │ │ │ Effets visuels │ │ │ └───────────────────────────┘ │ │ └─────────────────┘ │ │ │ │ ┌─────────────────┐ │ │ │ │ │ Audio │ │ │ │ │ │ (SDL\+\_\+mixer) │ │ │ │ │ └─────────────────┘ │ │ │ └───────────────────────┘ │ └─────────────────────────────┘ \hypertarget{index_autotoc_md5}{}\doxysubsection{\texorpdfstring{Principes respectés}{Principes respectés}}\label{index_autotoc_md5}
+assets/ \+: Ressources audio, configurations de touches et sauvegardes\hypertarget{index_autotoc_md5}{}\doxysection{\texorpdfstring{📁 Structure du projet}{📁 Structure du projet}}\label{index_autotoc_md5}
+Space\+Invaders\+Ultimate/ ├── assets/ \# Ressources (sons, configs, saves) │ ├── sounds/ \# Effets sonores et musiques (WAV/\+OGG/\+MP3) │ ├── keybindings.\+cfg \# Config touches SDL │ ├── keybindings\+\_\+ncurses.\+cfg \# Config touches Ncurses │ ├── scores.\+txt\# High scores (mode arcade) │ └── adventure\+\_\+progress.\+dat\# Sauvegarde aventure (binaire) │ ├── include/\# En-\/têtes (.h) │ ├── \doxylink{model_8h}{model.\+h} \# Interface du modèle │ ├── \doxylink{adventure_8h}{adventure.\+h} \# Système du mode aventure │ ├── \doxylink{controller_8h}{controller.\+h}\# Interface du contrôleur │ ├── \doxylink{view_8h}{view.\+h}\# Interface générique des vues │ ├── \doxylink{audio_8h}{audio.\+h} \# Système audio │ ├── \doxylink{keybindings_8h}{keybindings.\+h} \# Gestion des touches │ ├── \doxylink{config_8h}{config.\+h}\# Constantes globales │ ├── \doxylink{view__sdl_8h}{view\+\_\+sdl.\+h}\# vue sdl │ ├── \doxylink{view__ncurses_8h}{view\+\_\+ncurses.\+h}\# vue ncurses │ └── \doxylink{utils_8h}{utils.\+h} \# Fonctions utilitaires (temps) │ ├── src/\# Sources (.c) │ ├── \doxylink{main_8c}{main.\+c}\# Point d\textquotesingle{}entrée + injection dépendances │ ├── \doxylink{utils_8c}{utils.\+c} \# Implémentation utils (get\+\_\+time\+\_\+ms, sleep\+\_\+ms) │ │ │ ├── model/ │ │ ├── \doxylink{model_8c}{model.\+c} \# Logique métier pure │ │ └── \doxylink{adventure_8c}{adventure.\+c} \# \doxylink{structBoss}{Boss}, niveaux │ │ │ ├── controller/ │ │ ├── \doxylink{controller_8c}{controller.\+c}\# Traduction Input → Commande │ │ └── \doxylink{keybindings_8c}{keybindings.\+c} \# Chargement/\+Sauvegarde touches │ │ │ └── view/ │ ├── \doxylink{view__sdl_8c}{view\+\_\+sdl.\+c}\# Rendu SDL3 + Inputs + cinématiques + design alien │ ├── \doxylink{view__ncurses_8c}{view\+\_\+ncurses.\+c}\# Rendu Ncurses + Inputs │ └── \doxylink{audio_8c}{audio.\+c} \# Moteur audio (SDL\+\_\+mixer) │ ├── build/\# Fichiers objets (.o) générés │ ├── sdl/\# Objets version SDL │ └── ncurses/\# Objets version Ncurses │ ├── bin/\# Exécutables générés │ ├── space\+\_\+invaders\+\_\+sdl │ └── space\+\_\+invaders\+\_\+ncurses │ ├── Makefile\# Système de build ├── sdl\+\_\+valgrind.\+supp \# Suppressions Valgrind (SDL) ├── \doxylink{README_8md}{README.\+md} \# Readme ├── rapport\+Space\+Invaders\+Ultimate.\+pdf \# Rapport └── LICENSE \# Licence MIT\hypertarget{index_autotoc_md6}{}\doxysubsection{\texorpdfstring{Principes respectés}{Principes respectés}}\label{index_autotoc_md6}
 
 \begin{DoxyItemize}
 \item ✅ Le {\bfseries{Modèle}} ne dépend d\textquotesingle{}aucune bibliothèque graphique (pas d\textquotesingle{}includes SDL/\+Ncurses)
 \item ✅ Les {\bfseries{Vues}} observent le Modèle mais ne contiennent pas de logique métier
 \item ✅ Le {\bfseries{Contrôleur}} traduit les inputs en commandes abstraites
-\end{DoxyItemize}\hypertarget{index_autotoc_md6}{}\doxysection{\texorpdfstring{🌟 Fonctionnalités}{🌟 Fonctionnalités}}\label{index_autotoc_md6}
-\hypertarget{index_autotoc_md7}{}\doxysubsection{\texorpdfstring{Modes de jeu}{Modes de jeu}}\label{index_autotoc_md7}
-\hypertarget{index_autotoc_md8}{}\doxysubsubsection{\texorpdfstring{🎯 Mode Arcade}{🎯 Mode Arcade}}\label{index_autotoc_md8}
+\end{DoxyItemize}\hypertarget{index_autotoc_md7}{}\doxysection{\texorpdfstring{🌟 Fonctionnalités}{🌟 Fonctionnalités}}\label{index_autotoc_md7}
+\hypertarget{index_autotoc_md8}{}\doxysubsection{\texorpdfstring{Modes de jeu}{Modes de jeu}}\label{index_autotoc_md8}
+\hypertarget{index_autotoc_md9}{}\doxysubsubsection{\texorpdfstring{🎯 Mode Arcade}{🎯 Mode Arcade}}\label{index_autotoc_md9}
 
 \begin{DoxyItemize}
 \item {\bfseries{Vagues infinies}} d\textquotesingle{}ennemis avec difficulté progressive
@@ -59,7 +58,7 @@ assets/ \+: Ressources audio, configurations de touches et sauvegardes
 \item Modes {\bfseries{1D}} (horizontal) et {\bfseries{2D}} (déplacement libre)
 \item Multijoueur local ({\bfseries{2 joueurs simultanés}})
 \item Système de {\bfseries{high scores}} persistant
-\end{DoxyItemize}\hypertarget{index_autotoc_md9}{}\doxysubsubsection{\texorpdfstring{🗺️ Mode Aventure}{🗺️ Mode Aventure}}\label{index_autotoc_md9}
+\end{DoxyItemize}\hypertarget{index_autotoc_md10}{}\doxysubsubsection{\texorpdfstring{🗺️ Mode Aventure}{🗺️ Mode Aventure}}\label{index_autotoc_md10}
 
 \begin{DoxyItemize}
 \item {\bfseries{15 niveaux}} répartis en {\bfseries{5 mondes}} \+:
@@ -84,7 +83,7 @@ assets/ \+: Ressources audio, configurations de touches et sauvegardes
 \end{DoxyItemize}
 
 Possibilité de jouer avec 1 ou 2 manettes, et 1 ou 2 claviers (et 1 manette 1 clavier)
-\end{DoxyItemize}\hypertarget{index_autotoc_md10}{}\doxysubsection{\texorpdfstring{Powerups}{Powerups}}\label{index_autotoc_md10}
+\end{DoxyItemize}\hypertarget{index_autotoc_md11}{}\doxysubsection{\texorpdfstring{Powerups}{Powerups}}\label{index_autotoc_md11}
 
 \begin{DoxyItemize}
 \item {\bfseries{Boucliers destructibles}} \+: Protection progressive par bloc
@@ -96,7 +95,7 @@ Possibilité de jouer avec 1 ou 2 manettes, et 1 ou 2 claviers (et 1 manette 1 c
 \item 🔱 Triple tir
 \item ⚡ Boost de vitesse
 \item 💣 Bombe nucléaire (détruit tous les ennemis)
-\end{DoxyItemize}\hypertarget{index_autotoc_md11}{}\doxysubsection{\texorpdfstring{Personnalisation}{Personnalisation}}\label{index_autotoc_md11}
+\end{DoxyItemize}\hypertarget{index_autotoc_md12}{}\doxysubsection{\texorpdfstring{Personnalisation}{Personnalisation}}\label{index_autotoc_md12}
 
 \begin{DoxyItemize}
 \item {\bfseries{4 skins de vaisseau}} (Classic/\+Heavy/\+Stealth/\+Alien)
@@ -109,26 +108,26 @@ Possibilité de jouer avec 1 ou 2 manettes, et 1 ou 2 claviers (et 1 manette 1 c
 
 
 \DoxyHorRuler{0}
-\hypertarget{index_autotoc_md14}{}\doxysection{\texorpdfstring{💻 Prérequis}{💻 Prérequis}}\label{index_autotoc_md14}
-\hypertarget{index_autotoc_md15}{}\doxysubsection{\texorpdfstring{Système d\textquotesingle{}exploitation}{Système d'exploitation}}\label{index_autotoc_md15}
+\hypertarget{index_autotoc_md15}{}\doxysection{\texorpdfstring{💻 Prérequis}{💻 Prérequis}}\label{index_autotoc_md15}
+\hypertarget{index_autotoc_md16}{}\doxysubsection{\texorpdfstring{Système d\textquotesingle{}exploitation}{Système d'exploitation}}\label{index_autotoc_md16}
 
 \begin{DoxyItemize}
 \item Linux (Debian/\+Ubuntu recommandé)
-\end{DoxyItemize}\hypertarget{index_autotoc_md16}{}\doxysubsection{\texorpdfstring{Outils de compilation et de base}{Outils de compilation et de base}}\label{index_autotoc_md16}
+\end{DoxyItemize}\hypertarget{index_autotoc_md17}{}\doxysubsection{\texorpdfstring{Outils de compilation et de base}{Outils de compilation et de base}}\label{index_autotoc_md17}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{sudo\ apt\ update}
 \DoxyCodeLine{sudo\ apt\ install\ build-\/essential\ gcc\ make\ pkg-\/config\ -\/y}
 
 \end{DoxyCode}
-\hypertarget{index_autotoc_md17}{}\doxysubsection{\texorpdfstring{Bibliothèques requises}{Bibliothèques requises}}\label{index_autotoc_md17}
-\hypertarget{index_autotoc_md18}{}\doxysubsubsection{\texorpdfstring{Pour la version Terminal (\+Ncurses)}{Pour la version Terminal (Ncurses)}}\label{index_autotoc_md18}
+\hypertarget{index_autotoc_md18}{}\doxysubsection{\texorpdfstring{Bibliothèques requises}{Bibliothèques requises}}\label{index_autotoc_md18}
+\hypertarget{index_autotoc_md19}{}\doxysubsubsection{\texorpdfstring{Pour la version Terminal (\+Ncurses)}{Pour la version Terminal (Ncurses)}}\label{index_autotoc_md19}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{sudo\ apt\ install\ libncurses5-\/dev\ libncursesw5-\/dev\ -\/y}
 
 \end{DoxyCode}
-\hypertarget{index_autotoc_md19}{}\doxysubsubsection{\texorpdfstring{Pour la version Graphique (\+SDL3)}{Pour la version Graphique (SDL3)}}\label{index_autotoc_md19}
+\hypertarget{index_autotoc_md20}{}\doxysubsubsection{\texorpdfstring{Pour la version Graphique (\+SDL3)}{Pour la version Graphique (SDL3)}}\label{index_autotoc_md20}
 (si on part de 0) 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{sudo\ apt\ install\ build-\/essential\ git\ cmake\ pkg-\/config\ \(\backslash\)}
@@ -176,7 +175,7 @@ Possibilité de jouer avec 1 ou 2 manettes, et 1 ou 2 claviers (et 1 manette 1 c
 \DoxyCodeLine{sudo\ ln\ -\/s\ /usr/local/lib/pkgconfig/sdl3-\/mixer.pc\ /usr/local/lib/pkgconfig/SDL3\_mixer.pc}
 
 \end{DoxyCode}
-\hypertarget{index_autotoc_md20}{}\doxysubsubsection{\texorpdfstring{Vérification des dépendances}{Vérification des dépendances}}\label{index_autotoc_md20}
+\hypertarget{index_autotoc_md21}{}\doxysubsubsection{\texorpdfstring{Vérification des dépendances}{Vérification des dépendances}}\label{index_autotoc_md21}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\#\ Test\ ncurses}
@@ -186,7 +185,7 @@ Possibilité de jouer avec 1 ou 2 manettes, et 1 ou 2 claviers (et 1 manette 1 c
 \DoxyCodeLine{pkg-\/config\ -\/-\/modversion\ sdl3}
 
 \end{DoxyCode}
-\hypertarget{index_autotoc_md21}{}\doxysubsection{\texorpdfstring{Optionnel \+: Tests mémoire, manette,...}{Optionnel : Tests mémoire, manette,...}}\label{index_autotoc_md21}
+\hypertarget{index_autotoc_md22}{}\doxysubsection{\texorpdfstring{Optionnel \+: Tests mémoire, manette,...}{Optionnel : Tests mémoire, manette,...}}\label{index_autotoc_md22}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{sudo\ apt\ install\ valgrind}
@@ -195,9 +194,9 @@ Possibilité de jouer avec 1 ou 2 manettes, et 1 ou 2 claviers (et 1 manette 1 c
 
 
 \DoxyHorRuler{0}
-\hypertarget{index_autotoc_md23}{}\doxysection{\texorpdfstring{📦 Installation}{📦 Installation}}\label{index_autotoc_md23}
-\hypertarget{index_autotoc_md24}{}\doxysubsection{\texorpdfstring{1. Télécharger le projet}{1. Télécharger le projet}}\label{index_autotoc_md24}
-\hypertarget{index_autotoc_md25}{}\doxysubsection{\texorpdfstring{2. Compiler les deux versions}{2. Compiler les deux versions}}\label{index_autotoc_md25}
+\hypertarget{index_autotoc_md24}{}\doxysection{\texorpdfstring{📦 Installation}{📦 Installation}}\label{index_autotoc_md24}
+\hypertarget{index_autotoc_md25}{}\doxysubsection{\texorpdfstring{1. Télécharger le projet}{1. Télécharger le projet}}\label{index_autotoc_md25}
+\hypertarget{index_autotoc_md26}{}\doxysubsection{\texorpdfstring{2. Compiler les deux versions}{2. Compiler les deux versions}}\label{index_autotoc_md26}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{make}
@@ -209,7 +208,7 @@ Cette commande génère \+:
 \begin{DoxyItemize}
 \item {\ttfamily bin/space\+\_\+invaders\+\_\+sdl} (version graphique)
 \item {\ttfamily bin/space\+\_\+invaders\+\_\+ncurses} (version terminal)
-\end{DoxyItemize}\hypertarget{index_autotoc_md26}{}\doxysubsection{\texorpdfstring{3. Nettoyage}{3. Nettoyage}}\label{index_autotoc_md26}
+\end{DoxyItemize}\hypertarget{index_autotoc_md27}{}\doxysubsection{\texorpdfstring{3. Nettoyage}{3. Nettoyage}}\label{index_autotoc_md27}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\#\ Supprimer\ les\ fichiers\ temporaires}
@@ -335,62 +334,6 @@ Monde 5 \+: LE VIDE 🕳️ ├─ Niveau 5-\/1 ~\newline
 \DoxyCodeLine{}
 \DoxyCodeLine{-\/-\/-\/}
 \DoxyCodeLine{}
-\DoxyCodeLine{\#\#\ 📁\ Structure\ du\ projet}
-\DoxyCodeLine{}
-\DoxyCodeLine{}
-\DoxyCodeLine{space-\/invaders-\/ultimate/}
-\DoxyCodeLine{├──\ assets/\ \#\ Ressources\ (sons,\ configs,\ saves)}
-\DoxyCodeLine{│\ ├──\ sounds/\ \#\ Effets\ sonores\ et\ musiques\ (WAV/OGG/MP3)}
-\DoxyCodeLine{│\ ├──\ keybindings.cfg\ \#\ Config\ touches\ SDL}
-\DoxyCodeLine{│\ ├──\ keybindings\_ncurses.cfg\ \#\ Config\ touches\ Ncurses}
-\DoxyCodeLine{│\ ├──\ scores.txt\#\ High\ scores\ (mode\ arcade)}
-\DoxyCodeLine{│\ └──\ adventure\_progress.dat\#\ Sauvegarde\ aventure\ (binaire)}
-\DoxyCodeLine{│}
-\DoxyCodeLine{├──\ include/\#\ En-\/têtes\ (.h)}
-\DoxyCodeLine{│\ ├──\ model.h\ \#\ Interface\ du\ modèle}
-\DoxyCodeLine{│\ ├──\ adventure.h\ \#\ Système\ du\ mode\ aventure}
-\DoxyCodeLine{│\ ├──\ controller.h\#\ Interface\ du\ contrôleur}
-\DoxyCodeLine{│\ ├──\ view.h\#\ Interface\ générique\ des\ vues}
-\DoxyCodeLine{│\ ├──\ audio.h\ \#\ Système\ audio}
-\DoxyCodeLine{│\ ├──\ keybindings.h\ \#\ Gestion\ des\ touches}
-\DoxyCodeLine{│\ ├──\ config.h\#\ Constantes\ globales}
-\DoxyCodeLine{│\ ├──\ view\_sdl.h\#\ vue\ sdl}
-\DoxyCodeLine{│\ ├──\ view\_ncurses.h\#\ vue\ ncurses}
-\DoxyCodeLine{│\ └──\ utils.h\ \#\ Fonctions\ utilitaires\ (temps)}
-\DoxyCodeLine{│}
-\DoxyCodeLine{├──\ src/\#\ Sources\ (.c)}
-\DoxyCodeLine{│\ ├──\ main.c\#\ Point\ d'entrée\ +\ injection\ dépendances}
-\DoxyCodeLine{│\ ├──\ utils.c\ \#\ Implémentation\ utils\ (get\_time\_ms,\ sleep\_ms)}
-\DoxyCodeLine{│\ │}
-\DoxyCodeLine{│\ ├──\ model/}
-\DoxyCodeLine{│\ │\ ├──\ model.c\ \#\ Logique\ métier\ pure}
-\DoxyCodeLine{│\ │\ └──\ adventure.c\ \#\ Boss,\ niveaux,\ cinématiques}
-\DoxyCodeLine{│\ │}
-\DoxyCodeLine{│\ ├──\ controller/}
-\DoxyCodeLine{│\ │\ ├──\ controller.c\#\ Traduction\ Input\ →\ Commande}
-\DoxyCodeLine{│\ │\ └──\ keybindings.c\ \#\ Chargement/Sauvegarde\ touches}
-\DoxyCodeLine{│\ │}
-\DoxyCodeLine{│\ └──\ view/}
-\DoxyCodeLine{│\ ├──\ view\_sdl.c\#\ Rendu\ SDL3\ +\ Inputs}
-\DoxyCodeLine{│\ ├──\ view\_ncurses.c\#\ Rendu\ Ncurses\ +\ Inputs}
-\DoxyCodeLine{│\ └──\ audio.c\ \#\ Moteur\ audio\ (SDL\_mixer)}
-\DoxyCodeLine{│}
-\DoxyCodeLine{├──\ build/\#\ Fichiers\ objets\ (.o)\ générés}
-\DoxyCodeLine{│\ ├──\ sdl/\#\ Objets\ version\ SDL}
-\DoxyCodeLine{│\ └──\ ncurses/\#\ Objets\ version\ Ncurses}
-\DoxyCodeLine{│}
-\DoxyCodeLine{├──\ bin/\#\ Exécutables\ générés}
-\DoxyCodeLine{│\ ├──\ space\_invaders\_sdl}
-\DoxyCodeLine{│\ └──\ space\_invaders\_ncurses}
-\DoxyCodeLine{│}
-\DoxyCodeLine{├──\ Makefile\#\ Système\ de\ build}
-\DoxyCodeLine{├──\ sdl\_valgrind.supp\ \#\ Suppressions\ Valgrind\ (SDL)}
-\DoxyCodeLine{├──\ README.md\ \#\ Ce\ fichier}
-\DoxyCodeLine{└──\ LICENSE\ \#\ Licence\ MIT}
-\DoxyCodeLine{}
-\DoxyCodeLine{}
-\DoxyCodeLine{-\/-\/-\/}
-\DoxyCodeLine{}
 \DoxyCodeLine{\#\#\ 🧪\ Tests\ mémoire}
 \DoxyCodeLine{}
 \DoxyCodeLine{Le\ projet\ a\ été\ validé\ **sans\ fuite\ mémoire**\ avec\ Valgrind.}
@@ -398,23 +341,22 @@ Monde 5 \+: LE VIDE 🕳️ ├─ Niveau 5-\/1 ~\newline
 \DoxyCodeLine{\#\#\#\ Lancer\ les\ tests}
 
 \end{DoxyCode}
- bash \hypertarget{index_autotoc_md27}{}\doxysection{\texorpdfstring{Analyse complète (\+Ncurses + SDL)}{Analyse complète (Ncurses + SDL)}}\label{index_autotoc_md27}
-make valgrind\hypertarget{index_autotoc_md28}{}\doxysection{\texorpdfstring{Ou séparément \+:}{Ou séparément :}}\label{index_autotoc_md28}
+ bash \hypertarget{index_autotoc_md28}{}\doxysection{\texorpdfstring{Analyse complète (\+Ncurses + SDL)}{Analyse complète (Ncurses + SDL)}}\label{index_autotoc_md28}
+make valgrind\hypertarget{index_autotoc_md29}{}\doxysection{\texorpdfstring{Ou séparément \+:}{Ou séparément :}}\label{index_autotoc_md29}
 make valgrind-\/ncurses\# Génère valgrind-\/ncurses.\+txt make valgrind-\/sdl\# Génère valgrind-\/sdl.\+txt \`{}\`{}\`{}
 
 \DoxyHorRuler{0}
-\hypertarget{index_autotoc_md30}{}\doxysubsubsection{\texorpdfstring{Bibliothèques utilisées}{Bibliothèques utilisées}}\label{index_autotoc_md30}
+\hypertarget{index_autotoc_md31}{}\doxysubsubsection{\texorpdfstring{Bibliothèques utilisées}{Bibliothèques utilisées}}\label{index_autotoc_md31}
 
 \begin{DoxyItemize}
 \item \mbox{[}SDL3\mbox{]} Graphisme/\+Audio/\+Input
 \item \mbox{[}SDL3\+\_\+mixer\mbox{]} Gestion de l\textquotesingle{}audio
 \item \mbox{[}Ncurses\mbox{]} Interface terminal avancée
-\end{DoxyItemize}\hypertarget{index_autotoc_md31}{}\doxysubsubsection{\texorpdfstring{Ressources sonores}{Ressources sonores}}\label{index_autotoc_md31}
+\end{DoxyItemize}\hypertarget{index_autotoc_md32}{}\doxysubsubsection{\texorpdfstring{Ressources sonores}{Ressources sonores}}\label{index_autotoc_md32}
 
 \begin{DoxyItemize}
-\item Effets sonores et musiques \+: opengameart, freesound et bfxr
-\end{DoxyItemize}
-
+\item Effets sonores et musiques (modifiée par nos soins avec Audacity) \+: opengameart, freesound et bfxr
+\end{DoxyItemize}\hypertarget{index_autotoc_md33}{}\doxysubsection{\texorpdfstring{📖 Documentation disponible (doc/)}{📖 Documentation disponible (doc/)}}\label{index_autotoc_md33}
 \DoxyHorRuler{0}
-\hypertarget{index_autotoc_md33}{}\doxysubsection{\texorpdfstring{📄 Licence}{📄 Licence}}\label{index_autotoc_md33}
+\hypertarget{index_autotoc_md35}{}\doxysubsection{\texorpdfstring{📄 Licence}{📄 Licence}}\label{index_autotoc_md35}
 Ce projet est distribué sous licence {\bfseries{MIT}}. 

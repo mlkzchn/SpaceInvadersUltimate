@@ -6,9 +6,9 @@ var searchData=
   ['readme_2emd_3',['README.md',['../README_8md.html',1,'']]],
   ['render_4',['render',['../structView.html#a134cd828d2882b13c3f850aadb39a6ed',1,'View']]],
   ['renderer_5',['renderer',['../structSDLData.html#af81c9a896f756a50319bc5e2c07d222d',1,'SDLData']]],
-  ['requises_6',['Bibliothèques requises',['../index.html#autotoc_md17',1,'']]],
-  ['respectés_7',['Principes respectés',['../index.html#autotoc_md5',1,'']]],
-  ['ressources_20sonores_8',['Ressources sonores',['../index.html#autotoc_md31',1,'']]],
+  ['requises_6',['Bibliothèques requises',['../index.html#autotoc_md18',1,'']]],
+  ['respectés_7',['Principes respectés',['../index.html#autotoc_md6',1,'']]],
+  ['ressources_20sonores_8',['Ressources sonores',['../index.html#autotoc_md32',1,'']]],
   ['restart_9',['restart',['../structKeyBindings.html#abe267138c032c9e4da8d5b7cc681fd0a',1,'KeyBindings::restart'],['../structNCursesKeyBindings.html#a5a6796fb794cf212ed67e733593a62f4',1,'NCursesKeyBindings::restart']]],
   ['running_10',['running',['../structController.html#a4635785803aacea1c38cbbe91fc52da3',1,'Controller']]]
 ];

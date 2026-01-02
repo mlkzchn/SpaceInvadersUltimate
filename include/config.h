@@ -51,7 +51,7 @@
 #define ENEMY_ROWS 4
 
 /** @brief Nombre de colonnes d'ennemis. */
-#define ENEMY_COLS 7
+#define ENEMY_COLS 10
 
 /** @brief Position Y de départ de la première rangée. */
 #define ENEMY_START_Y 2

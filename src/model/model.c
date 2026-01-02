@@ -28,7 +28,7 @@ static const DifficultySettings DIFFICULTY_PRESETS[3] = {
     // FACILE
     {
         .enemy_speed_mult = 0.6f,
-        .projectile_speed_mult = 0.7f,
+        .projectile_speed_mult = 0.5f,
         .shoot_chance_mult = 0.4f,
         .shoot_accuracy = 0.2f,
         .enemy_rows = 3,
@@ -42,30 +42,30 @@ static const DifficultySettings DIFFICULTY_PRESETS[3] = {
     // NORMAL
     {
         .enemy_speed_mult = 1.0f,
-        .projectile_speed_mult = 1.0f,
+        .projectile_speed_mult = 0.7f,
         .shoot_chance_mult = 1.0f,
         .shoot_accuracy = 0.4f,
-        .enemy_rows = 5,
-        .enemy_cols = 11,
+        .enemy_rows = 3,
+        .enemy_cols = 10,
         .boss_health_mult = 100,
         .boss_speed_mult = 1.0f,
-        .powerup_drop_chance = 0.25f,
+        .powerup_drop_chance = 0.3f,
         .powerup_duration_mult = 100,
-        .player_starting_lives = 3
+        .player_starting_lives = 4
     },
     // DIFFICILE
     {
         .enemy_speed_mult = 1.5f,
-        .projectile_speed_mult = 1.3f,
-        .shoot_chance_mult = 2.0f,
+        .projectile_speed_mult = 1.0f,
+        .shoot_chance_mult = 1.5f,
         .shoot_accuracy = 0.6f,
-        .enemy_rows = 6,
-        .enemy_cols = 13,
+        .enemy_rows = 4,
+        .enemy_cols = 10,
         .boss_health_mult = 120,
-        .boss_speed_mult = 1.4f,
-        .powerup_drop_chance = 0.12f,
-        .powerup_duration_mult = 70,
-        .player_starting_lives = 2
+        .boss_speed_mult = 1.3f,
+        .powerup_drop_chance = 0.2f,
+        .powerup_duration_mult = 80,
+        .player_starting_lives = 3
     }
 };
 
@@ -756,17 +756,19 @@ static void update_explosions(GameModel *m) {
  * @param current_time Temps actuel en ms.
  */
 static void update_enemies(GameModel *m, uint64_t current_time) {
-    // vitesse inversement proportionnel au nbr d'ennemis
+    // 1. Calcul de la vitesse adaptative (Rage mode)
+    // On utilise les macros ENEMY_ROWS/COLS définies dans config.h
     float total = (float)(ENEMY_ROWS * ENEMY_COLS);
     float ratio = (float)m->enemies_alive / total;
     float rage_multiplier = 1.0f + (1.0f - ratio) * 3.0f;
 
+    // Gestion du délai de déplacement
     if (current_time - m->last_enemy_move < (ENEMY_MOVE_DELAY / (m->enemy_speed * rage_multiplier))) return;
     
     m->last_enemy_move = current_time;
-    m->events.alien_move = true; // Déclenche le son
+    m->events.alien_move = true; // Déclenche le son de marche
     
-    // Animation
+    // 2. Animation des sprites
     for(int r=0; r<ENEMY_ROWS; r++) {
         for(int c=0; c<ENEMY_COLS; c++) {
             if(m->enemies[r][c].alive) {
@@ -775,44 +777,81 @@ static void update_enemies(GameModel *m, uint64_t current_time) {
         }
     }
     
-    // --- Phase de Descente ---
+    // 3. Phase de Descente
     if (m->enemy_should_descend) {
         for(int r=0; r<ENEMY_ROWS; r++)
             for(int c=0; c<ENEMY_COLS; c++)
                 if(m->enemies[r][c].alive) m->enemies[r][c].pos.y += 1.0f;
         
         m->enemy_should_descend = false; 
-        m->enemy_direction *= -1; // Changement de direction après la descente
+        m->enemy_direction *= -1;
         return;
     }
     
-    // --- Phase de Déplacement Horizontal ---
+    // 4. Phase de Déplacement Horizontal + Collisions Joueurs
     bool descend = false;
     for(int r=0; r<ENEMY_ROWS; r++) {
         for(int c=0; c<ENEMY_COLS; c++) {
             if(m->enemies[r][c].alive) {
+                // Déplacement
                 m->enemies[r][c].pos.x += m->enemy_direction;
                 
-                // Game Over si les ennemis atteignent le niveau du joueur
-                if(m->enemies[r][c].pos.y >= m->player.pos.y - 2) {
-                    if (!m->player.has_shield) { 
-                        m->state = GAME_OVER; 
-                        m->events.game_over = true; 
-                    } else { // sauf si il a un shield
+                float alien_x = m->enemies[r][c].pos.x;
+                float alien_y = m->enemies[r][c].pos.y;
+
+                // --- GESTION COLLISION JOUEUR 1 ---
+                // On vérifie collision SEULEMENT si le joueur est vivant
+                if (m->player.lives > 0 && alien_y >= m->player.pos.y - 2) {
+                    if (m->player.has_shield) {
                         m->enemies[r][c].alive = false; 
                         m->enemies_alive--; 
                         m->events.alien_dead = true;
-                        model_spawn_explosion(m, m->enemies[r][c].pos.x, m->enemies[r][c].pos.y); 
+                        model_spawn_explosion(m, alien_x, alien_y); 
+                    } else {
+                        // Le joueur meurt, mais pas Game Over immédiat
+                        m->player.lives = 0; 
+                        model_spawn_explosion(m, m->player.pos.x, m->player.pos.y);
+                        m->events.player_dead = true;
                     }
                 }
 
-                // Détection des bords de l'écran
-                if(m->enemy_direction > 0 && m->enemies[r][c].pos.x >= GAME_WIDTH - 4) descend = true;
-                if(m->enemy_direction < 0 && m->enemies[r][c].pos.x <= 1.0f) descend = true;
+                // --- GESTION COLLISION JOUEUR 2 ---
+                // CORRECTION ICI : On utilise 'num_players' au lieu de 'mode'
+                if (m->num_players == 2 && m->player2.lives > 0 && alien_y >= m->player2.pos.y - 2) {
+                    if (m->player2.has_shield) {
+                        m->enemies[r][c].alive = false; 
+                        m->enemies_alive--; 
+                        m->events.alien_dead = true;
+                        model_spawn_explosion(m, alien_x, alien_y); 
+                    } else {
+                        // Le joueur 2 meurt
+                        m->player2.lives = 0;
+                        model_spawn_explosion(m, m->player2.pos.x, m->player2.pos.y);
+                        m->events.player_dead = true;
+                    }
+                }
+
+                // Détection des bords
+                if(m->enemy_direction > 0 && alien_x >= GAME_WIDTH - 4) descend = true;
+                if(m->enemy_direction < 0 && alien_x <= 1.0f) descend = true;
             }
         }
     }
     m->enemy_should_descend = descend;
+
+    // 5. Vérification Finale du GAME OVER
+    // Est-ce que le J1 est mort ?
+    bool p1_dead = (m->player.lives <= 0);
+    
+    // Est-ce que le J2 est mort (ou n'existe pas) ?
+    // CORRECTION ICI : On utilise 'num_players' pour savoir si J2 existe
+    bool p2_dead = (m->num_players != 2) || (m->player2.lives <= 0);
+
+    // Le jeu s'arrête uniquement si tout le monde est mort
+    if (p1_dead && p2_dead) {
+        m->state = GAME_OVER;
+        m->events.game_over = true;
+    }
 }
 
 /**

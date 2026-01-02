@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['🚀_20space_20invaders_20ultimate_0',['🚀 Space Invaders Ultimate',['../index.html',1,'']]]
+  ['📦_20installation_0',['📦 Installation',['../index.html#autotoc_md24',1,'']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['📦_20installation_0',['📦 Installation',['../index.html#autotoc_md23',1,'']]]
+  ['📄_20licence_0',['📄 Licence',['../index.html#autotoc_md35',1,'']]]
 ];

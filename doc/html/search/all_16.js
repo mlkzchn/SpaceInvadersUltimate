@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['séparément_20_3a_0',['Ou séparément :',['../index.html#autotoc_md28',1,'']]],
+  ['séparément_20_3a_0',['Ou séparément :',['../index.html#autotoc_md29',1,'']]],
   ['score_1',['score',['../structAdventureProgress.html#ac0ed1d48f8ab9f783f1564119d3c94a6',1,'AdventureProgress::score'],['../structGameModel.html#a1992b7ef0f4a923278a61dce8d43992c',1,'GameModel::score']]],
   ['score_5fboss_5fkill_2',['SCORE_BOSS_KILL',['../config_8h.html#a7143b13d666122a5148d045b3fb282cd',1,'config.h']]],
   ['score_5fenemy_5fhit_3',['SCORE_ENEMY_HIT',['../config_8h.html#a6ebec734094ec9f2d901871c38cae4bc',1,'config.h']]],
@@ -8,8 +8,8 @@ var searchData=
   ['score_5fmultiplier_5',['score_multiplier',['../structAdventureLevel.html#a139ec08069e2fa7fce1145ff7b3711e6',1,'AdventureLevel']]],
   ['screen_5fheight_6',['SCREEN_HEIGHT',['../config_8h.html#a6974d08a74da681b3957b2fead2608b8',1,'config.h']]],
   ['screen_5fwidth_7',['SCREEN_WIDTH',['../config_8h.html#a2cd109632a6dcccaa80b43561b1ab700',1,'config.h']]],
-  ['sdl_8',['Analyse complète (Ncurses + SDL)',['../index.html#autotoc_md27',1,'']]],
-  ['sdl3_9',['Pour la version Graphique (SDL3)',['../index.html#autotoc_md19',1,'']]],
+  ['sdl_8',['Analyse complète (Ncurses + SDL)',['../index.html#autotoc_md28',1,'']]],
+  ['sdl3_9',['Pour la version Graphique (SDL3)',['../index.html#autotoc_md20',1,'']]],
   ['sdldata_10',['SDLData',['../structSDLData.html',1,'']]],
   ['set_5fkeybinding_11',['set_keybinding',['../structView.html#ac089d82a34c46fb048ddad9236917be1',1,'View']]],
   ['set_5fkeybinding_5ffn_12',['set_keybinding_fn',['../structController.html#a3c8d89fce7caefdcccf7f58380018e97',1,'Controller']]],
@@ -19,7 +19,7 @@ var searchData=
   ['shield_16',['Shield',['../structShield.html',1,'']]],
   ['shield_5factive_17',['shield_active',['../structAdventureBoss.html#a4d466784ea93037dc1cf21c8276fe488',1,'AdventureBoss']]],
   ['shield_5fend_18',['shield_end',['../structPlayer.html#a0fdf2f71f3a2041050e6179eefe00b7d',1,'Player']]],
-  ['shield_5fhealth_19',['shield_health',['../structAdventureBoss.html#afe8bb3f1f01468a218049a68b908721a',1,'AdventureBoss::shield_health'],['../config_8h.html#a9979b033655d082cecdda9e2b16bae50',1,'SHIELD_HEALTH:&#160;config.h']]],
+  ['shield_5fhealth_19',['shield_health',['../config_8h.html#a9979b033655d082cecdda9e2b16bae50',1,'SHIELD_HEALTH:&#160;config.h'],['../structAdventureBoss.html#afe8bb3f1f01468a218049a68b908721a',1,'AdventureBoss::shield_health']]],
   ['shield_5fheight_20',['SHIELD_HEIGHT',['../config_8h.html#a23116ff0bc8e8491b996d9cded09ae11',1,'config.h']]],
   ['shield_5fwidth_21',['SHIELD_WIDTH',['../config_8h.html#a097b0832578b9387d980e72814b0e81d',1,'config.h']]],
   ['shield_5fy_22',['SHIELD_Y',['../config_8h.html#ae272c4421ea50acc446dc622bb5da83d',1,'config.h']]],
@@ -38,7 +38,7 @@ var searchData=
   ['skin_5fselection_35',['skin_selection',['../structGameModel.html#ac7b2bd5265c48b34fb26cb5032994b33',1,'GameModel']]],
   ['skin_5fstealth_36',['SKIN_STEALTH',['../config_8h.html#a132f797212c3cb97adedc86763d9c9e8afb1d2575400a5ea09f6c139073a04574',1,'config.h']]],
   ['sleep_5fms_37',['sleep_ms',['../utils_8c.html#aee676a0db05f841af250fd890083775a',1,'sleep_ms(uint64_t ms):&#160;utils.c'],['../utils_8h.html#aee676a0db05f841af250fd890083775a',1,'sleep_ms(uint64_t ms):&#160;utils.c']]],
-  ['sonores_38',['Ressources sonores',['../index.html#autotoc_md31',1,'']]],
+  ['sonores_38',['Ressources sonores',['../index.html#autotoc_md32',1,'']]],
   ['sound_5falien_5fdead_39',['SOUND_ALIEN_DEAD',['../audio_8h.html#ad2af16bf27c1b83797f1c32686caf1a3a5ce5d8f9408d6b4f515b3c8a497ac8a2',1,'audio.h']]],
   ['sound_5falien_5fmove_40',['SOUND_ALIEN_MOVE',['../audio_8h.html#ad2af16bf27c1b83797f1c32686caf1a3a56fdf300a1dd440469069568b5c5587e',1,'audio.h']]],
   ['sound_5fboss_5fdead_41',['SOUND_BOSS_DEAD',['../audio_8h.html#ad2af16bf27c1b83797f1c32686caf1a3adc58a21f713ecb169dfc59e94ba7c3c9',1,'audio.h']]],
@@ -60,7 +60,7 @@ var searchData=
   ['sound_5fshoot_5fplayer_57',['SOUND_SHOOT_PLAYER',['../audio_8h.html#ad2af16bf27c1b83797f1c32686caf1a3ababde7868bec2e59fa05b860e5910d6f',1,'audio.h']]],
   ['soundtype_58',['SoundType',['../audio_8h.html#ad2af16bf27c1b83797f1c32686caf1a3',1,'audio.h']]],
   ['space_20invaders_20ultimate_59',['🚀 Space Invaders Ultimate',['../index.html',1,'']]],
-  ['spacecinematic_60',['spacecinematic',['../adventure_8h.html#a091ce3c27b217bd2884a5915b4b239f0',1,'SpaceCinematic:&#160;adventure.h'],['../structSpaceCinematic.html',1,'SpaceCinematic']]],
+  ['spacecinematic_60',['spacecinematic',['../structSpaceCinematic.html',1,'SpaceCinematic'],['../adventure_8h.html#a091ce3c27b217bd2884a5915b4b239f0',1,'SpaceCinematic:&#160;adventure.h']]],
   ['spawn_5fnuke_61',['spawn_nuke',['../structGameEvents.html#ad3ebfce1b4a2c19b222be287110d643a',1,'GameEvents']]],
   ['spawn_5ftime_62',['spawn_time',['../structPowerUp.html#a57c6f8ed82165f8ac2bc386abe8b0da9',1,'PowerUp']]],
   ['speed_63',['speed',['../structStar.html#a22b838e08d9ce04c7545c71bb60d195e',1,'Star']]],
@@ -70,6 +70,7 @@ var searchData=
   ['stars_67',['stars',['../structSDLData.html#ab2ce6561e47ed32db2519fb7cda3e188',1,'SDLData']]],
   ['state_68',['state',['../structGameModel.html#a2a23b04caf4d9267e4b119b7e0938d77',1,'GameModel']]],
   ['stats_69',['stats',['../structGameModel.html#ae4d5bb8cf6b7a82cb1d6ea5904c6d1a5',1,'GameModel']]],
-  ['subtitle_70',['subtitle',['../structSpaceCinematic.html#aef89c6a96b039d0bda56845e71fcfa06',1,'SpaceCinematic']]],
-  ['système_20d_20exploitation_71',['Système d&apos;exploitation',['../index.html#autotoc_md15',1,'']]]
+  ['structure_20du_20projet_70',['📁 Structure du projet',['../index.html#autotoc_md5',1,'']]],
+  ['subtitle_71',['subtitle',['../structSpaceCinematic.html#aef89c6a96b039d0bda56845e71fcfa06',1,'SpaceCinematic']]],
+  ['système_20d_20exploitation_72',['Système d&apos;exploitation',['../index.html#autotoc_md16',1,'']]]
 ];

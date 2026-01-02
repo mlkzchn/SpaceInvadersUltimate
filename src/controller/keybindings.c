@@ -22,7 +22,7 @@
 
 #ifdef USE_NCURSES
     #include <ncurses.h>
-    #include <ctype.h> // Pour toupper()
+    #include <ctype.h>
 #endif
 
 

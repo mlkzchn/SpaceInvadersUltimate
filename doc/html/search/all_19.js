@@ -1,11 +1,11 @@
 var searchData=
 [
-  ['vérification_20des_20dépendances_0',['Vérification des dépendances',['../index.html#autotoc_md20',1,'']]],
+  ['vérification_20des_20dépendances_0',['Vérification des dépendances',['../index.html#autotoc_md21',1,'']]],
   ['vel_1',['vel',['../structParticle.html#a310e744339e2960e05ff91ff6d436070',1,'Particle']]],
   ['velocity_2',['Velocity',['../structVelocity.html',1,'']]],
-  ['version_20graphique_20sdl3_3',['Pour la version Graphique (SDL3)',['../index.html#autotoc_md19',1,'']]],
-  ['version_20terminal_20ncurses_4',['Pour la version Terminal (Ncurses)',['../index.html#autotoc_md18',1,'']]],
-  ['versions_5',['2. Compiler les deux versions',['../index.html#autotoc_md25',1,'']]],
+  ['version_20graphique_20sdl3_3',['Pour la version Graphique (SDL3)',['../index.html#autotoc_md20',1,'']]],
+  ['version_20terminal_20ncurses_4',['Pour la version Terminal (Ncurses)',['../index.html#autotoc_md19',1,'']]],
+  ['versions_5',['2. Compiler les deux versions',['../index.html#autotoc_md26',1,'']]],
   ['view_6',['view',['../structView.html',1,'View'],['../view_8h.html#a5375fb36a449d2445b3fc4475137fcf0',1,'View:&#160;view.h'],['../structController.html#a1a295a441eb94a67212948c3694a25b2',1,'Controller::view']]],
   ['view_2eh_7',['view.h',['../view_8h.html',1,'']]],
   ['view_5fncurses_8',['VIEW_NCURSES',['../controller_8h.html#a467386d41067b285e13551fd3becd60fa54f6c01d4894fba30431f0195cd48fa2',1,'controller.h']]],

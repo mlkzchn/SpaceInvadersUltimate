@@ -24,7 +24,7 @@
 
 #define MAX_TRAILS 500
 
-/** * @brief Structure pour une traînée de particule (réacteur vaisseau, explosions).
+/** * @brief Structure pour une traînée de particule.
  * Utilisée pour créer des effets de mouvement fluides.
  */
 typedef struct {
@@ -39,7 +39,6 @@ typedef struct {
 #define MAX_GLOWS 100
 
 /** * @brief Structure pour un effet de lueur (Glow) autour des objets.
- * Simule un halo lumineux autour des tirs et des bonus.
  */
 typedef struct {
     float x, y;         /**< Centre du halo */
@@ -613,9 +612,9 @@ static void draw_warp_effect(SDL_Renderer *r, int w, int h, float intensity) {
 // RENDU DE LA TERRE (EARTH)
 // ============================================================
 
-/** @brief Carte ASCII simplifiée de la Terre pour la texture sphérique (Hack procédural). */
+/** @brief Carte ASCII simplifiée de la Terre pour la texture sphérique. */
 static const char *EARTH_MAP_DATA[] = {
-    "2222222222222222222222222222222222222222222222222222222222222222", // Pôle Nord (Glace)
+    "2222222222222222222222222222222222222222222222222222222222222222",
     "0000000000000000000000000000000000000000000000000000000000000000",
     "0000000000000100000000000000001000000000000000000000000000000000",
     "0000000000001110000000000000011100000000000000000000000000000000",
@@ -632,7 +631,7 @@ static const char *EARTH_MAP_DATA[] = {
     "0000000000111111111111000111111111111111111111111111000000000000",
     "0000000000001111000000000011111111111100000000000000000000000000", 
     "0000000000000000000000000000111111110000000000000000000000000000",
-    "2222222222222222222222222222222222222222222222222222222222222222"  // Pôle Sud
+    "2222222222222222222222222222222222222222222222222222222222222222" 
 };
 
 /**
@@ -2211,9 +2210,9 @@ static void render_difficulty_select(SDL_Renderer *r, int w, int h, int selectio
         "More enemies better aim"
     };
     const char* desc_line3[] = {
-        "5 LIVES   50% POWERUP DROP",
-        "3 LIVES   25% POWERUP DROP",
-        "2 LIVES   12% POWERUP DROP"
+        "5 LIVES  50 PER POWERUP DROP",
+        "4 LIVES  30 PER POWERUP DROP",
+        "3 LIVES  20 PER POWERUP DROP"
     };
     
     int title_colors[][3] = {

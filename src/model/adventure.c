@@ -450,6 +450,8 @@ bool adventure_is_boss_level(int level) {
 void adventure_start_level(GameModel *model, int level) {
     // Vérification des bornes
     if (!model || level < 1 || level > MAX_ADVENTURE_LEVELS) return;
+
+    memset(&current_cinematic, 0, sizeof(SpaceCinematic));
     
     const AdventureLevel *config = adventure_get_level_config(level);
     if (!config) {
@@ -1114,21 +1116,21 @@ void adventure_boss_init(AdventureBoss *boss, BossType type, int level) {
     // Ajustements spécifiques selon le type de Boss
     switch (type) {
         case BOSS_COMMANDER:
-            boss->base.health = base_health;
+            boss->base.health = (int)(base_health);
             break;
-        case BOSS_EXTRACTOR:
+        case BOSS_EXTRACTOR:    
             boss->base.health = (int)(base_health * 1.2f); 
             boss->shield_active = true;                    
             boss->shield_health = boss->base.health / 5;
             break;
         case BOSS_DESTROYER:
-            boss->base.health = (int)(base_health * 1.4f); 
+            boss->base.health = (int)(base_health * 1.3f); 
             break;
         case BOSS_GUARDIAN:
-            boss->base.health = (int)(base_health * 1.0f);
+            boss->base.health = (int)(base_health * 1.3f);
             break;
         case BOSS_EMPEROR:
-            boss->base.health = (int)(base_health * 1.0f);
+            boss->base.health = (int)(base_health * 1.5f);
     }
 }
 

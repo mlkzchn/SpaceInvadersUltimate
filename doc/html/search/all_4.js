@@ -34,9 +34,9 @@ var searchData=
   ['alien_5fdead_31',['alien_dead',['../structGameEvents.html#a09cf865b18a511ae2223d43145520691',1,'GameEvents']]],
   ['alien_5fmove_32',['alien_move',['../structGameEvents.html#add1eb4b6c103bbc187bf0a5ecd5a1750',1,'GameEvents']]],
   ['alive_33',['alive',['../structBoss.html#aeac8d237df22fe556ce7b5821c5ef117',1,'Boss::alive'],['../structEnemy.html#a26c34811424e665a6c2efb9100cae0d8',1,'Enemy::alive']]],
-  ['analyse_20complète_20ncurses_20sdl_34',['Analyse complète (Ncurses + SDL)',['../index.html#autotoc_md27',1,'']]],
+  ['analyse_20complète_20ncurses_20sdl_34',['Analyse complète (Ncurses + SDL)',['../index.html#autotoc_md28',1,'']]],
   ['animation_5fframe_35',['animation_frame',['../structEnemy.html#a38754f246fd22b077e741cc5d597a5b1',1,'Enemy::animation_frame'],['../structBoss.html#a73a751822bdc445213681cc45263cedf',1,'Boss::animation_frame']]],
-  ['arcade_36',['🎯 Mode Arcade',['../index.html#autotoc_md8',1,'']]],
+  ['arcade_36',['🎯 Mode Arcade',['../index.html#autotoc_md9',1,'']]],
   ['architecture_37',['🏗️ Architecture',['../index.html#autotoc_md4',1,'']]],
   ['attack_5fpattern_38',['attack_pattern',['../structAdventureBoss.html#a1c34a10a61707b5bea2945278e5fc04b',1,'AdventureBoss']]],
   ['audio_2ec_39',['audio.c',['../audio_8c.html',1,'']]],
@@ -50,5 +50,5 @@ var searchData=
   ['audio_5fplay_5fmusic_47',['audio_play_music',['../audio_8c.html#afef404edac031e74233f9dc0541a2ea8',1,'audio.c']]],
   ['audio_5fplay_5fsound_48',['audio_play_sound',['../audio_8c.html#a9cf507c0eb2b983f5009c503e1c73cbc',1,'audio.c']]],
   ['audio_5fset_5fvolume_49',['audio_set_volume',['../audio_8c.html#a1c8b27cc3d9fee7c7fb663476e1be0e6',1,'audio.c']]],
-  ['aventure_50',['🗺️ Mode Aventure',['../index.html#autotoc_md9',1,'']]]
+  ['aventure_50',['🗺️ Mode Aventure',['../index.html#autotoc_md10',1,'']]]
 ];

@@ -5,7 +5,7 @@ Une implémentation moderne et complète du classique Space Invaders en C, avec 
 
 ## 🎮 Présentation
 
-**Space Invaders Ultimate** est une adaptation poussée du jeu d'arcade légendaire de 1978, développée en langage C avec une architecture MVC (Modèle-Vue-Contrôleur). 
+**Space Invaders Ultimate** est une adaptation du jeu d'arcade de 1978, développée en langage C avec une architecture MVC (Modèle-Vue-Contrôleur). 
 Le projet propose deux interfaces utilisateur interchangeables:
 
 - 🖥️ **Interface Terminal (Ncurses)** : Rendu ASCII/couleurs pour une expérience rétro dans le terminal
@@ -56,43 +56,65 @@ include/ : Interfaces et configurations globales.
 assets/ : Ressources audio, configurations de touches et sauvegardes
 
 
-┌──────────────────────────────────────────────────────────────┐
-│                       CONTRÔLEUR                             │
-│  ┌────────────────────────────────────────────────────────┐ │
-│  │  • Capture des événements (SDL/Ncurses)               │ │
-│  │  • Traduction : Input → Commande abstraite            │ │
-│  │  • Injection de dépendances (Callbacks void*)         │ │
-│  │  • Débouncing et gestion des timers                   │ │
-│  └────────────────────────────────────────────────────────┘ │
-└───────────────┬──────────────────────────┬──────────────────┘
-                │                          │
-          Commandes                   Observation
-          (write)                      (read-only)
-                │                          │
-                ▼                          ▼
-┌───────────────────────────┐    ┌─────────────────────────────┐
-│         MODÈLE            │    │          VUES               │
-│  ┌─────────────────────┐  │    │  ┌───────────────────────┐ │
-│  │ Physique (pure)     │  │    │  │  View Ncurses         │ │
-│  │ Collisions          │  │    │  │  ┌─────────────────┐  │ │
-│  │ États de jeu        │  │    │  │  │ Rendu ASCII     │  │ │
-│  │ Mode Aventure       │  │    │  │  │ Input Terminal  │  │ │
-│  │ Systèmes bonus      │  │    │  │  └─────────────────┘  │ │
-│  │ Événements (flags)  │  │    │  └───────────────────────┘ │
-│  └─────────────────────┘  │    │  ┌───────────────────────┐ │
-│                           │    │  │  View SDL             │ │
-│  NO DEPENDENCIES:         │    │  │  ┌─────────────────┐  │ │
-│  ✗ SDL.h                  │    │  │  │ Rendu 2D        │  │ │
-│  ✗ ncurses.h              │    │  │  │ Input Clavier   │  │ │
-│  ✗ audio.h                │    │  │  │ Input Manette   │  │ │
-│                           │    │  │  │ Effets visuels  │  │ │
-└───────────────────────────┘    │  │  └─────────────────┘  │ │
-                                 │  │  ┌─────────────────┐  │ │
-                                 │  │  │ Audio           │  │ │
-                                 │  │  │ (SDL_mixer)     │  │ │
-                                 │  │  └─────────────────┘  │ │
-                                 │  └───────────────────────┘ │
-                                 └─────────────────────────────┘
+
+
+## 📁 Structure du projet
+
+
+SpaceInvadersUltimate/
+├── assets/ # Ressources (sons, configs, saves)
+│ ├── sounds/ # Effets sonores et musiques (WAV/OGG/MP3)
+│ ├── keybindings.cfg # Config touches SDL
+│ ├── keybindings_ncurses.cfg # Config touches Ncurses
+│ ├── scores.txt# High scores (mode arcade)
+│ └── adventure_progress.dat# Sauvegarde aventure (binaire)
+│
+├── include/# En-têtes (.h)
+│ ├── model.h # Interface du modèle
+│ ├── adventure.h # Système du mode aventure
+│ ├── controller.h# Interface du contrôleur
+│ ├── view.h# Interface générique des vues
+│ ├── audio.h # Système audio
+│ ├── keybindings.h # Gestion des touches
+│ ├── config.h# Constantes globales
+│ ├── view_sdl.h# vue sdl
+│ ├── view_ncurses.h# vue ncurses
+│ └── utils.h # Fonctions utilitaires (temps)
+│
+├── src/# Sources (.c)
+│ ├── main.c# Point d'entrée + injection dépendances
+│ ├── utils.c # Implémentation utils (get_time_ms, sleep_ms)
+│ │
+│ ├── model/
+│ │ ├── model.c # Logique métier pure
+│ │ └── adventure.c # Boss, niveaux
+│ │
+│ ├── controller/
+│ │ ├── controller.c# Traduction Input → Commande
+│ │ └── keybindings.c # Chargement/Sauvegarde touches
+│ │
+│ └── view/
+│ ├── view_sdl.c# Rendu SDL3 + Inputs + cinématiques + design alien
+│ ├── view_ncurses.c# Rendu Ncurses + Inputs
+│ └── audio.c # Moteur audio (SDL_mixer)
+│
+├── build/# Fichiers objets (.o) générés
+│ ├── sdl/# Objets version SDL
+│ └── ncurses/# Objets version Ncurses
+│
+├── bin/# Exécutables générés
+│ ├── space_invaders_sdl
+│ └── space_invaders_ncurses
+│
+├── Makefile# Système de build
+├── sdl_valgrind.supp # Suppressions Valgrind (SDL)
+├── README.md # Readme
+├── rapportSpaceInvadersUltimate.pdf # Rapport
+└── LICENSE # Licence MIT
+
+
+
+
 ### Principes respectés
 
 - ✅ Le **Modèle** ne dépend d'aucune bibliothèque graphique (pas d'includes SDL/Ncurses)
@@ -398,62 +420,6 @@ La progression est automatiquement sauvegardée dans `assets/adventure_progress.
 
 ---
 
-## 📁 Structure du projet
-
-
-space-invaders-ultimate/
-├── assets/ # Ressources (sons, configs, saves)
-│ ├── sounds/ # Effets sonores et musiques (WAV/OGG/MP3)
-│ ├── keybindings.cfg # Config touches SDL
-│ ├── keybindings_ncurses.cfg # Config touches Ncurses
-│ ├── scores.txt# High scores (mode arcade)
-│ └── adventure_progress.dat# Sauvegarde aventure (binaire)
-│
-├── include/# En-têtes (.h)
-│ ├── model.h # Interface du modèle
-│ ├── adventure.h # Système du mode aventure
-│ ├── controller.h# Interface du contrôleur
-│ ├── view.h# Interface générique des vues
-│ ├── audio.h # Système audio
-│ ├── keybindings.h # Gestion des touches
-│ ├── config.h# Constantes globales
-│ ├── view_sdl.h# vue sdl
-│ ├── view_ncurses.h# vue ncurses
-│ └── utils.h # Fonctions utilitaires (temps)
-│
-├── src/# Sources (.c)
-│ ├── main.c# Point d'entrée + injection dépendances
-│ ├── utils.c # Implémentation utils (get_time_ms, sleep_ms)
-│ │
-│ ├── model/
-│ │ ├── model.c # Logique métier pure
-│ │ └── adventure.c # Boss, niveaux, cinématiques
-│ │
-│ ├── controller/
-│ │ ├── controller.c# Traduction Input → Commande
-│ │ └── keybindings.c # Chargement/Sauvegarde touches
-│ │
-│ └── view/
-│ ├── view_sdl.c# Rendu SDL3 + Inputs
-│ ├── view_ncurses.c# Rendu Ncurses + Inputs
-│ └── audio.c # Moteur audio (SDL_mixer)
-│
-├── build/# Fichiers objets (.o) générés
-│ ├── sdl/# Objets version SDL
-│ └── ncurses/# Objets version Ncurses
-│
-├── bin/# Exécutables générés
-│ ├── space_invaders_sdl
-│ └── space_invaders_ncurses
-│
-├── Makefile# Système de build
-├── sdl_valgrind.supp # Suppressions Valgrind (SDL)
-├── README.md # Ce fichier
-└── LICENSE # Licence MIT
-
-
----
-
 ## 🧪 Tests mémoire
 
 Le projet a été validé **sans fuite mémoire** avec Valgrind.
@@ -480,8 +446,9 @@ make valgrind-sdl# Génère valgrind-sdl.txt
 - [Ncurses] Interface terminal avancée
 
 ### Ressources sonores
-- Effets sonores et musiques : opengameart, freesound et bfxr
+- Effets sonores et musiques (modifiée par nos soins avec Audacity) : opengameart, freesound et bfxr
 
+## 📖 Documentation disponible (doc/)
 
 ---
 

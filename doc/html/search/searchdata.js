@@ -1,6 +1,6 @@
 var indexSectionsWithContent =
 {
-  0: "123:abcdefghijklmnopqrstuvwxyz🌟🎮🎯🏗💻📄📦🗺🚀",
+  0: "123:abcdefghijklmnopqrstuvwxyz🌟🎮🎯🏗💻📁📄📖📦🗺🚀",
   1: "abcdegkmnpstvw",
   2: "ackmruv",
   3: "acdgmsw",

@@ -1,10 +1,10 @@
 var searchData=
 [
   ['b_0',['b',['../structTrail.html#a86a8b12e81df6c393b0fb63f07bfbd4d',1,'Trail::b'],['../structGlow.html#a79163d092de7c5518d784e53ec64cce6',1,'Glow::b'],['../structParticle.html#a8a3d44182587e0cfd9e5a99215d1d45c',1,'Particle::b']]],
-  ['base_1',['base',['../structAdventureBoss.html#ac22d75545e93df8be408910c20ddaae4',1,'AdventureBoss::base'],['../index.html#autotoc_md16',1,'Outils de compilation et de base']]],
+  ['base_1',['base',['../structAdventureBoss.html#ac22d75545e93df8be408910c20ddaae4',1,'AdventureBoss::base'],['../index.html#autotoc_md17',1,'Outils de compilation et de base']]],
   ['bg_5fmusic_5fduration_5fms_2',['BG_MUSIC_DURATION_MS',['../audio_8c.html#ab8f087b3a6593e1672aa97b31405025e',1,'audio.c']]],
-  ['bibliothèques_20requises_3',['Bibliothèques requises',['../index.html#autotoc_md17',1,'']]],
-  ['bibliothèques_20utilisées_4',['Bibliothèques utilisées',['../index.html#autotoc_md30',1,'']]],
+  ['bibliothèques_20requises_3',['Bibliothèques requises',['../index.html#autotoc_md18',1,'']]],
+  ['bibliothèques_20utilisées_4',['Bibliothèques utilisées',['../index.html#autotoc_md31',1,'']]],
   ['boss_5',['boss',['../structBoss.html',1,'Boss'],['../structAdventureMode.html#afb10637b533b65d632c75047b1cc328d',1,'AdventureMode::boss'],['../structGameModel.html#ac320024aea5d4bb4ed0d0e325ee88b1a',1,'GameModel::boss']]],
   ['boss_5fabilities_6',['boss_abilities',['../structAdventureLevel.html#a5ba44d2e77ad537295a96ce62ab6019e',1,'AdventureLevel']]],
   ['boss_5fability_5flaser_7',['BOSS_ABILITY_LASER',['../adventure_8h.html#ad57ff51e75cc491d89e7ea90d42d4c27a049e7d6a265c920868d5f9293d7848c4',1,'adventure.h']]],
