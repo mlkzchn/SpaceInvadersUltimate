@@ -34,12 +34,18 @@ struct \mbox{\hyperlink{structVelocity}{Velocity}}
 \begin{DoxyCompactList}\small\item\em Représente un vecteur vitesse 2D. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structGameStats}{Game\+Stats}}
 \begin{DoxyCompactList}\small\item\em Statistiques de la partie en cours. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structExplosionEvent}{Explosion\+Event}}
+\begin{DoxyCompactList}\small\item\em Événement d\textquotesingle{}explosion transitoire (envoyé à la vue) \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structParticleEvent}{Particle\+Event}}
+\begin{DoxyCompactList}\small\item\em Événement de particules transitoire. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structShakeEvent}{Shake\+Event}}
+\begin{DoxyCompactList}\small\item\em Événement de secousse caméra. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structFlashEvent}{Flash\+Event}}
+\begin{DoxyCompactList}\small\item\em Événement de flash blanc sur l\textquotesingle{}écran. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structMushroomEvent}{Mushroom\+Event}}
+\begin{DoxyCompactList}\small\item\em Événement de champignon nucléaire. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structDifficultySettings}{Difficulty\+Settings}}
 \begin{DoxyCompactList}\small\item\em Paramètres ajustables selon la difficulté choisie. \end{DoxyCompactList}\item 
-struct \mbox{\hyperlink{structExplosion}{Explosion}}
-\begin{DoxyCompactList}\small\item\em Représente une explosion active. \end{DoxyCompactList}\item 
-struct \mbox{\hyperlink{structParticle}{Particle}}
-\begin{DoxyCompactList}\small\item\em Représente une particule (système SDL). \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structPowerUp}{Power\+Up}}
 \begin{DoxyCompactList}\small\item\em Représente un bonus (\doxylink{structPowerUp}{Power\+Up}) au sol ou en chute. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structPlayer}{Player}}
@@ -125,10 +131,6 @@ bool \mbox{\hyperlink{model_8h_ab04610f414e9c7eeea44712342143186}{model\+\_\+pla
 \begin{DoxyCompactList}\small\item\em Tente de faire tirer le joueur 1. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{model_8h_a137f1d93f8bf9e3924a3014989dad6d4}{model\+\_\+player2\+\_\+shoot}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model, uint64\+\_\+t current\+\_\+time)
 \begin{DoxyCompactList}\small\item\em Tente de faire tirer le joueur 2. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{model_8h_a7a8069e25f3f970b6c82be60887b79c7}{model\+\_\+spawn\+\_\+explosion}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model, float x, float y)
-\begin{DoxyCompactList}\small\item\em Crée une explosion visuelle à une position donnée. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{model_8h_ab3a426b2726cd800c7433a24d73de27d}{model\+\_\+spawn\+\_\+particles}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model, float x, float y, int count, uint8\+\_\+t r, uint8\+\_\+t g, uint8\+\_\+t b)
-\begin{DoxyCompactList}\small\item\em Génère un groupe de particules colorées. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{model_8h_ac1717cbea4bc70db79c287352ea2b9b2}{model\+\_\+spawn\+\_\+powerup}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model, float x, float y)
 \begin{DoxyCompactList}\small\item\em Fait apparaître un bonus à la position donnée. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{model_8h_a62cc63c6fb61c0d869df8e1f3c55a739}{model\+\_\+spawn\+\_\+projectile}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}model, float x, float y, bool from\+\_\+player, bool from\+\_\+boss)
@@ -246,7 +248,17 @@ bool \mbox{\hyperlink{model_8h_a2cda2364f049641b4d7cbc19c4a85d35}{model\+\_\+has
 float \mbox{\hyperlink{model_8h_a829d7bb9c8c8f1668e663111836317d4}{model\+\_\+get\+\_\+volume}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
 \begin{DoxyCompactList}\small\item\em Récupère le volume global stocké dans le modèle. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{model_8h_a3de62ef58358d2206a255c93d1d712cb}{model\+\_\+set\+\_\+volume}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float vol)
-\begin{DoxyCompactList}\small\item\em Définit le volume global dans le modèle avec bornage de sécurité. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Définit le volume global dans le modèle avec bornage de sécurité. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8h_ace97099eca2dd4ec05ed1bb0c8507fed}{model\+\_\+emit\+\_\+explosion}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y, int intensity, uint8\+\_\+t r, uint8\+\_\+t g, uint8\+\_\+t b)
+\item 
+void \mbox{\hyperlink{model_8h_a6dc26cf2b886ef0df5f3e15bfed2b29d}{model\+\_\+emit\+\_\+particles}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y, int count, uint8\+\_\+t r, uint8\+\_\+t g, uint8\+\_\+t b)
+\item 
+void \mbox{\hyperlink{model_8h_a1434921ce24e7209e179cfe57dd975d7}{model\+\_\+emit\+\_\+shake}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, int duration, float intensity)
+\item 
+void \mbox{\hyperlink{model_8h_a1d450a51cd2d312d02ac6877f076c21e}{model\+\_\+emit\+\_\+flash}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, int duration, uint8\+\_\+t r, uint8\+\_\+t g, uint8\+\_\+t b)
+\item 
+void \mbox{\hyperlink{model_8h_a177ab216443aa40312f366524b2878fd}{model\+\_\+emit\+\_\+mushroom}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y, int duration)
+\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -478,6 +490,36 @@ Libère toute la mémoire associée au modèle.
 {\em m} & Le modèle à détruire. \\
 \hline
 \end{DoxyParams}
+\Hypertarget{model_8h_ace97099eca2dd4ec05ed1bb0c8507fed}\label{model_8h_ace97099eca2dd4ec05ed1bb0c8507fed} 
+\index{model.h@{model.h}!model\_emit\_explosion@{model\_emit\_explosion}}
+\index{model\_emit\_explosion@{model\_emit\_explosion}!model.h@{model.h}}
+\doxysubsubsection{\texorpdfstring{model\_emit\_explosion()}{model\_emit\_explosion()}}
+{\footnotesize\ttfamily void model\+\_\+emit\+\_\+explosion (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y,  }\item[{int}]{intensity,  }\item[{uint8\+\_\+t}]{r,  }\item[{uint8\+\_\+t}]{g,  }\item[{uint8\+\_\+t}]{b }\end{DoxyParamCaption})}
+
+\Hypertarget{model_8h_a1d450a51cd2d312d02ac6877f076c21e}\label{model_8h_a1d450a51cd2d312d02ac6877f076c21e} 
+\index{model.h@{model.h}!model\_emit\_flash@{model\_emit\_flash}}
+\index{model\_emit\_flash@{model\_emit\_flash}!model.h@{model.h}}
+\doxysubsubsection{\texorpdfstring{model\_emit\_flash()}{model\_emit\_flash()}}
+{\footnotesize\ttfamily void model\+\_\+emit\+\_\+flash (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{int}]{duration,  }\item[{uint8\+\_\+t}]{r,  }\item[{uint8\+\_\+t}]{g,  }\item[{uint8\+\_\+t}]{b }\end{DoxyParamCaption})}
+
+\Hypertarget{model_8h_a177ab216443aa40312f366524b2878fd}\label{model_8h_a177ab216443aa40312f366524b2878fd} 
+\index{model.h@{model.h}!model\_emit\_mushroom@{model\_emit\_mushroom}}
+\index{model\_emit\_mushroom@{model\_emit\_mushroom}!model.h@{model.h}}
+\doxysubsubsection{\texorpdfstring{model\_emit\_mushroom()}{model\_emit\_mushroom()}}
+{\footnotesize\ttfamily void model\+\_\+emit\+\_\+mushroom (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y,  }\item[{int}]{duration }\end{DoxyParamCaption})}
+
+\Hypertarget{model_8h_a6dc26cf2b886ef0df5f3e15bfed2b29d}\label{model_8h_a6dc26cf2b886ef0df5f3e15bfed2b29d} 
+\index{model.h@{model.h}!model\_emit\_particles@{model\_emit\_particles}}
+\index{model\_emit\_particles@{model\_emit\_particles}!model.h@{model.h}}
+\doxysubsubsection{\texorpdfstring{model\_emit\_particles()}{model\_emit\_particles()}}
+{\footnotesize\ttfamily void model\+\_\+emit\+\_\+particles (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y,  }\item[{int}]{count,  }\item[{uint8\+\_\+t}]{r,  }\item[{uint8\+\_\+t}]{g,  }\item[{uint8\+\_\+t}]{b }\end{DoxyParamCaption})}
+
+\Hypertarget{model_8h_a1434921ce24e7209e179cfe57dd975d7}\label{model_8h_a1434921ce24e7209e179cfe57dd975d7} 
+\index{model.h@{model.h}!model\_emit\_shake@{model\_emit\_shake}}
+\index{model\_emit\_shake@{model\_emit\_shake}!model.h@{model.h}}
+\doxysubsubsection{\texorpdfstring{model\_emit\_shake()}{model\_emit\_shake()}}
+{\footnotesize\ttfamily void model\+\_\+emit\+\_\+shake (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{int}]{duration,  }\item[{float}]{intensity }\end{DoxyParamCaption})}
+
 \Hypertarget{model_8h_ae795afcd6016298928a7d0c5b65cc2cf}\label{model_8h_ae795afcd6016298928a7d0c5b65cc2cf} 
 \index{model.h@{model.h}!model\_get\_adventure\_current\_level@{model\_get\_adventure\_current\_level}}
 \index{model\_get\_adventure\_current\_level@{model\_get\_adventure\_current\_level}!model.h@{model.h}}
@@ -1695,62 +1737,7 @@ Définit l\textquotesingle{}état d\textquotesingle{}attente d\textquotesingle{}
 {\em waiting} & true si le jeu attend une pression de touche brute, false sinon.\\
 \hline
 \end{DoxyParams}
-Définit l\textquotesingle{}état d\textquotesingle{}attente d\textquotesingle{}une touche (pour le remapping). \Hypertarget{model_8h_a7a8069e25f3f970b6c82be60887b79c7}\label{model_8h_a7a8069e25f3f970b6c82be60887b79c7} 
-\index{model.h@{model.h}!model\_spawn\_explosion@{model\_spawn\_explosion}}
-\index{model\_spawn\_explosion@{model\_spawn\_explosion}!model.h@{model.h}}
-\doxysubsubsection{\texorpdfstring{model\_spawn\_explosion()}{model\_spawn\_explosion()}}
-{\footnotesize\ttfamily void model\+\_\+spawn\+\_\+explosion (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y }\end{DoxyParamCaption})}
-
-
-
-Crée une explosion visuelle à une position donnée. 
-
-
-\begin{DoxyParams}{Parameters}
-{\em model} & Le modèle du jeu. \\
-\hline
-{\em x} & \doxylink{structPosition}{Position} X de l\textquotesingle{}explosion. \\
-\hline
-{\em y} & \doxylink{structPosition}{Position} Y de l\textquotesingle{}explosion.\\
-\hline
-\end{DoxyParams}
-Crée une explosion visuelle à une position donnée. \Hypertarget{model_8h_ab3a426b2726cd800c7433a24d73de27d}\label{model_8h_ab3a426b2726cd800c7433a24d73de27d} 
-\index{model.h@{model.h}!model\_spawn\_particles@{model\_spawn\_particles}}
-\index{model\_spawn\_particles@{model\_spawn\_particles}!model.h@{model.h}}
-\doxysubsubsection{\texorpdfstring{model\_spawn\_particles()}{model\_spawn\_particles()}}
-{\footnotesize\ttfamily void model\+\_\+spawn\+\_\+particles (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y,  }\item[{int}]{count,  }\item[{uint8\+\_\+t}]{r,  }\item[{uint8\+\_\+t}]{g,  }\item[{uint8\+\_\+t}]{b }\end{DoxyParamCaption})}
-
-
-
-Génère un groupe de particules colorées. 
-
-
-\begin{DoxyParams}{Parameters}
-{\em model} & Le modèle du jeu. \\
-\hline
-{\em x} & \doxylink{structPosition}{Position} X d\textquotesingle{}émission. \\
-\hline
-{\em y} & \doxylink{structPosition}{Position} Y d\textquotesingle{}émission. \\
-\hline
-{\em count} & Nombre de particules à générer. \\
-\hline
-{\em r} & Composante Rouge (0-\/255). \\
-\hline
-{\em g} & Composante Verte (0-\/255). \\
-\hline
-{\em b} & Composante Bleue (0-\/255).\\
-\hline
-\end{DoxyParams}
-Génère un groupe de particules colorées.
-
-
-\begin{DoxyParams}{Parameters}
-{\em count} & Nombre de particules à émettre. \\
-\hline
-{\em r,g,b} & Couleur RGB. \\
-\hline
-\end{DoxyParams}
-\Hypertarget{model_8h_ac1717cbea4bc70db79c287352ea2b9b2}\label{model_8h_ac1717cbea4bc70db79c287352ea2b9b2} 
+Définit l\textquotesingle{}état d\textquotesingle{}attente d\textquotesingle{}une touche (pour le remapping). \Hypertarget{model_8h_ac1717cbea4bc70db79c287352ea2b9b2}\label{model_8h_ac1717cbea4bc70db79c287352ea2b9b2} 
 \index{model.h@{model.h}!model\_spawn\_powerup@{model\_spawn\_powerup}}
 \index{model\_spawn\_powerup@{model\_spawn\_powerup}!model.h@{model.h}}
 \doxysubsubsection{\texorpdfstring{model\_spawn\_powerup()}{model\_spawn\_powerup()}}

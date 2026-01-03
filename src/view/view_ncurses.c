@@ -418,9 +418,7 @@ static void render_game(WINDOW *game_win, WINDOW *info_win, const GameModel *mod
     werase(game_win);
     box(game_win, 0, 0);
 
-    // Effet de flash (écran blanc) lors d'un impact critique (Nuke)
-    if (model->flash_timer > 0) wbkgd(game_win, COLOR_PAIR(5) | A_REVERSE);
-    else wbkgd(game_win, COLOR_PAIR(0));
+
 
     // --- 1. Affichage du Boss (HUD spécifique) ---
     if (model->boss.alive && model->boss.active) {

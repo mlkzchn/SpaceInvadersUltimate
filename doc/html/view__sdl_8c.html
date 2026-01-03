@@ -148,6 +148,10 @@ Data Structures</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structTrail.html">Trail</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure pour une traînée de particule. Utilisée pour créer des effets de mouvement fluides.  <a href="structTrail.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structVisualParticle.html">VisualParticle</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structVisualExplosion.html">VisualExplosion</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structGlow.html">Glow</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure pour un effet de lueur (<a class="el" href="structGlow.html" title="Structure pour un effet de lueur (Glow) autour des objets.">Glow</a>) autour des objets.  <a href="structGlow.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -169,6 +173,10 @@ Data Structures</h2></td></tr>
 Macros</h2></td></tr>
 <tr class="memitem:a4fc750d2070de67ed5d7262eaadf4c3a" id="r_a4fc750d2070de67ed5d7262eaadf4c3a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="view__sdl_8c.html#a4fc750d2070de67ed5d7262eaadf4c3a">MAX_TRAILS</a>&#160;&#160;&#160;500</td></tr>
 <tr class="separator:a4fc750d2070de67ed5d7262eaadf4c3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13058eacd583d1069c56c575e78f62ae" id="r_a13058eacd583d1069c56c575e78f62ae"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="view__sdl_8c.html#a13058eacd583d1069c56c575e78f62ae">MAX_VISUAL_PARTICLES</a>&#160;&#160;&#160;1000</td></tr>
+<tr class="separator:a13058eacd583d1069c56c575e78f62ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c5006378176cc3e7899405f6cbbe724" id="r_a4c5006378176cc3e7899405f6cbbe724"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="view__sdl_8c.html#a4c5006378176cc3e7899405f6cbbe724">MAX_VISUAL_EXPLOSIONS</a>&#160;&#160;&#160;50</td></tr>
+<tr class="separator:a4c5006378176cc3e7899405f6cbbe724"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6a422324575f083eb85642563d55b38e" id="r_a6a422324575f083eb85642563d55b38e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="view__sdl_8c.html#a6a422324575f083eb85642563d55b38e">MAX_GLOWS</a>&#160;&#160;&#160;100</td></tr>
 <tr class="separator:a6a422324575f083eb85642563d55b38e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3d64e02a909639b0d9d38b20f6ac45de" id="r_a3d64e02a909639b0d9d38b20f6ac45de"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="view__sdl_8c.html#a3d64e02a909639b0d9d38b20f6ac45de">NUM_STARS</a>&#160;&#160;&#160;200</td></tr>
@@ -224,6 +232,34 @@ Functions</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">#define MAX_TRAILS&#160;&#160;&#160;500</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4c5006378176cc3e7899405f6cbbe724" name="a4c5006378176cc3e7899405f6cbbe724"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c5006378176cc3e7899405f6cbbe724">&#9670;&#160;</a></span>MAX_VISUAL_EXPLOSIONS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_VISUAL_EXPLOSIONS&#160;&#160;&#160;50</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a13058eacd583d1069c56c575e78f62ae" name="a13058eacd583d1069c56c575e78f62ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13058eacd583d1069c56c575e78f62ae">&#9670;&#160;</a></span>MAX_VISUAL_PARTICLES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_VISUAL_PARTICLES&#160;&#160;&#160;1000</td>
         </tr>
       </table>
 </div><div class="memdoc">

@@ -80,6 +80,42 @@ typedef enum {
     DIFFICULTY_HARD = 2
 } Difficulty;
 
+
+/** @brief Événement d'explosion transitoire (envoyé à la vue) */
+typedef struct {
+    float x, y;
+    uint8_t r, g, b;
+    int intensity; // 1=petit, 2=moyen, 3=grand
+} ExplosionEvent;
+
+/** @brief Événement de particules transitoire */
+typedef struct {
+    float x, y;
+    int count;
+    uint8_t r, g, b;
+} ParticleEvent;
+
+/** @brief Événement de secousse caméra */
+typedef struct {
+    int duration;
+    float intensity;
+} ShakeEvent;
+
+/** @brief Événement de flash blanc sur l'écran */
+typedef struct {
+    int duration;
+    uint8_t r, g, b;
+} FlashEvent;
+
+/** @brief Événement de champignon nucléaire */
+typedef struct {
+    float x, y;
+    int duration;
+} MushroomEvent;
+
+
+
+
 /**
  * @brief Paramètres ajustables selon la difficulté choisie.
  */
@@ -97,25 +133,6 @@ typedef struct {
     int player_starting_lives;   /**< Vies de départ */
 } DifficultySettings;
 
-/**
- * @brief Représente une explosion active.
- */
-typedef struct {
-    Position pos;
-    int timer;      /**< Compteur décrémenté à chaque frame */
-    bool active;    /**< Si false, l'emplacement est libre */
-} Explosion;
-
-/**
- * @brief Représente une particule (système SDL).
- */
-typedef struct {
-    Position pos;
-    Velocity vel;
-    int lifetime;   /**< Durée de vie restante */
-    bool active;
-    uint8_t r, g, b; /**< Couleur de la particule */
-} Particle;
 
 /**
  * @brief Représente un bonus (PowerUp) au sol ou en chute.
@@ -217,6 +234,21 @@ typedef struct {
     bool menu_move;
     bool menu_select;
     bool alien_move;
+
+    ExplosionEvent explosions[20];
+    int explosion_count;
+
+    ParticleEvent particles[20];
+    int particle_count;
+
+    ShakeEvent shake;
+    bool has_shake;
+
+    FlashEvent flash;
+    bool has_flash;
+
+    MushroomEvent mushroom;
+    bool has_mushroom;
 } GameEvents;
 
 /**
@@ -231,18 +263,12 @@ typedef struct GameModel {
     Shield shields[NUM_SHIELDS];
     int num_players;                    /**< 1 ou 2 */
     
-    Explosion explosions[MAX_EXPLOSIONS];
-    Particle particles[MAX_PARTICLES];
-    int flash_timer;                    
-    int shake_timer;                   
-    float shake_intensity;
-    int mushroom_timer;               
-    float mushroom_scale;
     
     PowerUp powerups[MAX_POWERUPS];
     Boss boss;
     GameEvents events;                  /**< Flags d'événements pour l'audio/vue */
     GameStats stats;
+    float level_cooldown;
     
     int score;
     int level;
@@ -272,6 +298,9 @@ typedef struct GameModel {
 
     float volume;
 } GameModel;
+
+
+
 
 // --- FONCTIONS DU MODÈLE (model.c) ---
 
@@ -349,25 +378,7 @@ bool model_player2_shoot(GameModel *model, uint64_t current_time);
 // SPAWNERS (GÉNÉRATEURS D'OBJETS)
 // ============================================================
 
-/**
- * @brief Crée une explosion visuelle à une position donnée.
- * @param model Le modèle du jeu.
- * @param x Position X de l'explosion.
- * @param y Position Y de l'explosion.
- */
-void model_spawn_explosion(GameModel *model, float x, float y);
 
-/**
- * @brief Génère un groupe de particules colorées.
- * @param model Le modèle du jeu.
- * @param x Position X d'émission.
- * @param y Position Y d'émission.
- * @param count Nombre de particules à générer.
- * @param r Composante Rouge (0-255).
- * @param g Composante Verte (0-255).
- * @param b Composante Bleue (0-255).
- */
-void model_spawn_particles(GameModel *model, float x, float y, int count, uint8_t r, uint8_t g, uint8_t b);
 
 /**
  * @brief Fait apparaître un bonus à la position donnée.
@@ -805,5 +816,13 @@ float model_get_volume(const GameModel *m);
  * @param vol La nouvelle valeur de volume (typiquement calculée par le contrôleur).
  */
 void model_set_volume(GameModel *m, float vol);
+
+
+void model_emit_explosion(GameModel *m, float x, float y, int intensity, uint8_t r, uint8_t g, uint8_t b);
+void model_emit_particles(GameModel *m, float x, float y, int count, uint8_t r, uint8_t g, uint8_t b);
+void model_emit_shake(GameModel *m, int duration, float intensity);
+void model_emit_flash(GameModel *m, int duration, uint8_t r, uint8_t g, uint8_t b);
+void model_emit_mushroom(GameModel *m, float x, float y, int duration);
+
 
 #endif // MODEL_H

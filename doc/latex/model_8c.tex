@@ -45,16 +45,22 @@ bool \mbox{\hyperlink{model_8c_adf0fd24ad57733b9ad83934ee132dfc2}{model\+\_\+pla
 \begin{DoxyCompactList}\small\item\em Tente d\textquotesingle{}effectuer un tir pour le joueur 1. Appelle le helper interne {\ttfamily perform\+\_\+shoot}. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{model_8c_ae0dd9c31b00a167ede7176406677993a}{model\+\_\+player2\+\_\+shoot}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, uint64\+\_\+t current\+\_\+time)
 \begin{DoxyCompactList}\small\item\em Tente d\textquotesingle{}effectuer un tir pour le joueur 2. Appelle le helper interne {\ttfamily perform\+\_\+shoot}. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{model_8c_ace12752ec8bfe10eed548134842664cf}{model\+\_\+spawn\+\_\+particles}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y, int count, uint8\+\_\+t r, uint8\+\_\+t g, uint8\+\_\+t b)
-\begin{DoxyCompactList}\small\item\em Génère des particules visuelles. Cherche des slots libres dans le tableau de particules. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{model_8c_aac6ab0ee1bd19f6652984707b419f271}{model\+\_\+spawn\+\_\+explosion}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y)
-\begin{DoxyCompactList}\small\item\em Crée une explosion visuelle à une position donnée. Combine un objet explosion (sprite) et des particules (éclats). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{model_8c_ace97099eca2dd4ec05ed1bb0c8507fed}{model\+\_\+emit\+\_\+explosion}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y, int intensity, uint8\+\_\+t r, uint8\+\_\+t g, uint8\+\_\+t b)
+\item 
+void \mbox{\hyperlink{model_8c_a6dc26cf2b886ef0df5f3e15bfed2b29d}{model\+\_\+emit\+\_\+particles}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y, int count, uint8\+\_\+t r, uint8\+\_\+t g, uint8\+\_\+t b)
+\item 
+void \mbox{\hyperlink{model_8c_a1434921ce24e7209e179cfe57dd975d7}{model\+\_\+emit\+\_\+shake}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, int duration, float intensity)
+\item 
+void \mbox{\hyperlink{model_8c_a1d450a51cd2d312d02ac6877f076c21e}{model\+\_\+emit\+\_\+flash}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, int duration, uint8\+\_\+t r, uint8\+\_\+t g, uint8\+\_\+t b)
+\item 
+void \mbox{\hyperlink{model_8c_a177ab216443aa40312f366524b2878fd}{model\+\_\+emit\+\_\+mushroom}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y, int duration)
+\item 
 void \mbox{\hyperlink{model_8c_a3dc27316623d4064d8a168599d71a19a}{model\+\_\+spawn\+\_\+powerup}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float x, float y)
 \begin{DoxyCompactList}\small\item\em Tente de faire apparaître un bonus aléatoire. Appelé lorsqu\textquotesingle{}un ennemi meurt. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{model_8c_ac75fdf8738896b9b030cc17536a6db18}{model\+\_\+set\+\_\+difficulty}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, \mbox{\hyperlink{model_8h_a43efb0a2e61815a66134dfa5ccea0a83}{Difficulty}} diff)
 \begin{DoxyCompactList}\small\item\em Applique un niveau de difficulté au modèle. Met à jour les statistiques globales et réinitialise les vies. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{model_8c_a6e328016f442d92fa9a9a7e73a3e9fa6}{model\+\_\+update}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, uint64\+\_\+t current\+\_\+time)
-\begin{DoxyCompactList}\small\item\em Boucle principale de mise à jour du modèle (appelée à chaque frame). Gère l\textquotesingle{}intégralité de la logique de jeu \+: physique, collisions, timers, mode aventure, changements d\textquotesingle{}état. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Boucle principale de mise à jour du modèle (appelée à chaque frame). Gère l\textquotesingle{}intégralité de la logique de jeu \+: physique, collisions, timers logiques, mode aventure, changements d\textquotesingle{}état. \end{DoxyCompactList}\item 
 float \mbox{\hyperlink{model_8c_a829d7bb9c8c8f1668e663111836317d4}{model\+\_\+get\+\_\+volume}} (const \mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m)
 \begin{DoxyCompactList}\small\item\em Accesseur pour le volume global. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{model_8c_a3de62ef58358d2206a255c93d1d712cb}{model\+\_\+set\+\_\+volume}} (\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}m, float vol)
@@ -245,6 +251,36 @@ Libère toute la mémoire associée au modèle.
 {\em m} & Le modèle à détruire. \\
 \hline
 \end{DoxyParams}
+\Hypertarget{model_8c_ace97099eca2dd4ec05ed1bb0c8507fed}\label{model_8c_ace97099eca2dd4ec05ed1bb0c8507fed} 
+\index{model.c@{model.c}!model\_emit\_explosion@{model\_emit\_explosion}}
+\index{model\_emit\_explosion@{model\_emit\_explosion}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_emit\_explosion()}{model\_emit\_explosion()}}
+{\footnotesize\ttfamily void model\+\_\+emit\+\_\+explosion (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y,  }\item[{int}]{intensity,  }\item[{uint8\+\_\+t}]{r,  }\item[{uint8\+\_\+t}]{g,  }\item[{uint8\+\_\+t}]{b }\end{DoxyParamCaption})}
+
+\Hypertarget{model_8c_a1d450a51cd2d312d02ac6877f076c21e}\label{model_8c_a1d450a51cd2d312d02ac6877f076c21e} 
+\index{model.c@{model.c}!model\_emit\_flash@{model\_emit\_flash}}
+\index{model\_emit\_flash@{model\_emit\_flash}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_emit\_flash()}{model\_emit\_flash()}}
+{\footnotesize\ttfamily void model\+\_\+emit\+\_\+flash (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{int}]{duration,  }\item[{uint8\+\_\+t}]{r,  }\item[{uint8\+\_\+t}]{g,  }\item[{uint8\+\_\+t}]{b }\end{DoxyParamCaption})}
+
+\Hypertarget{model_8c_a177ab216443aa40312f366524b2878fd}\label{model_8c_a177ab216443aa40312f366524b2878fd} 
+\index{model.c@{model.c}!model\_emit\_mushroom@{model\_emit\_mushroom}}
+\index{model\_emit\_mushroom@{model\_emit\_mushroom}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_emit\_mushroom()}{model\_emit\_mushroom()}}
+{\footnotesize\ttfamily void model\+\_\+emit\+\_\+mushroom (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y,  }\item[{int}]{duration }\end{DoxyParamCaption})}
+
+\Hypertarget{model_8c_a6dc26cf2b886ef0df5f3e15bfed2b29d}\label{model_8c_a6dc26cf2b886ef0df5f3e15bfed2b29d} 
+\index{model.c@{model.c}!model\_emit\_particles@{model\_emit\_particles}}
+\index{model\_emit\_particles@{model\_emit\_particles}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_emit\_particles()}{model\_emit\_particles()}}
+{\footnotesize\ttfamily void model\+\_\+emit\+\_\+particles (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y,  }\item[{int}]{count,  }\item[{uint8\+\_\+t}]{r,  }\item[{uint8\+\_\+t}]{g,  }\item[{uint8\+\_\+t}]{b }\end{DoxyParamCaption})}
+
+\Hypertarget{model_8c_a1434921ce24e7209e179cfe57dd975d7}\label{model_8c_a1434921ce24e7209e179cfe57dd975d7} 
+\index{model.c@{model.c}!model\_emit\_shake@{model\_emit\_shake}}
+\index{model\_emit\_shake@{model\_emit\_shake}!model.c@{model.c}}
+\doxysubsubsection{\texorpdfstring{model\_emit\_shake()}{model\_emit\_shake()}}
+{\footnotesize\ttfamily void model\+\_\+emit\+\_\+shake (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{int}]{duration,  }\item[{float}]{intensity }\end{DoxyParamCaption})}
+
 \Hypertarget{model_8c_ae795afcd6016298928a7d0c5b65cc2cf}\label{model_8c_ae795afcd6016298928a7d0c5b65cc2cf} 
 \index{model.c@{model.c}!model\_get\_adventure\_current\_level@{model\_get\_adventure\_current\_level}}
 \index{model\_get\_adventure\_current\_level@{model\_get\_adventure\_current\_level}!model.c@{model.c}}
@@ -1269,36 +1305,7 @@ Définit le volume global dans le modèle avec bornage de sécurité.
 
 Définit manuellement l\textquotesingle{}état d\textquotesingle{}attente de touche. Utilisé par le contrôleur une fois la touche capturée pour débloquer le modèle. 
 
-Définit l\textquotesingle{}état d\textquotesingle{}attente d\textquotesingle{}une touche (pour le remapping). \Hypertarget{model_8c_aac6ab0ee1bd19f6652984707b419f271}\label{model_8c_aac6ab0ee1bd19f6652984707b419f271} 
-\index{model.c@{model.c}!model\_spawn\_explosion@{model\_spawn\_explosion}}
-\index{model\_spawn\_explosion@{model\_spawn\_explosion}!model.c@{model.c}}
-\doxysubsubsection{\texorpdfstring{model\_spawn\_explosion()}{model\_spawn\_explosion()}}
-{\footnotesize\ttfamily void model\+\_\+spawn\+\_\+explosion (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y }\end{DoxyParamCaption})}
-
-
-
-Crée une explosion visuelle à une position donnée. Combine un objet explosion (sprite) et des particules (éclats). 
-
-Crée une explosion visuelle à une position donnée. \Hypertarget{model_8c_ace12752ec8bfe10eed548134842664cf}\label{model_8c_ace12752ec8bfe10eed548134842664cf} 
-\index{model.c@{model.c}!model\_spawn\_particles@{model\_spawn\_particles}}
-\index{model\_spawn\_particles@{model\_spawn\_particles}!model.c@{model.c}}
-\doxysubsubsection{\texorpdfstring{model\_spawn\_particles()}{model\_spawn\_particles()}}
-{\footnotesize\ttfamily void model\+\_\+spawn\+\_\+particles (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGameModel}{Game\+Model}} \texorpdfstring{$\ast$}{*}}]{m,  }\item[{float}]{x,  }\item[{float}]{y,  }\item[{int}]{count,  }\item[{uint8\+\_\+t}]{r,  }\item[{uint8\+\_\+t}]{g,  }\item[{uint8\+\_\+t}]{b }\end{DoxyParamCaption})}
-
-
-
-Génère des particules visuelles. Cherche des slots libres dans le tableau de particules. 
-
-Génère un groupe de particules colorées.
-
-
-\begin{DoxyParams}{Parameters}
-{\em count} & Nombre de particules à émettre. \\
-\hline
-{\em r,g,b} & Couleur RGB. \\
-\hline
-\end{DoxyParams}
-\Hypertarget{model_8c_a3dc27316623d4064d8a168599d71a19a}\label{model_8c_a3dc27316623d4064d8a168599d71a19a} 
+Définit l\textquotesingle{}état d\textquotesingle{}attente d\textquotesingle{}une touche (pour le remapping). \Hypertarget{model_8c_a3dc27316623d4064d8a168599d71a19a}\label{model_8c_a3dc27316623d4064d8a168599d71a19a} 
 \index{model.c@{model.c}!model\_spawn\_powerup@{model\_spawn\_powerup}}
 \index{model\_spawn\_powerup@{model\_spawn\_powerup}!model.c@{model.c}}
 \doxysubsubsection{\texorpdfstring{model\_spawn\_powerup()}{model\_spawn\_powerup()}}
@@ -1344,7 +1351,7 @@ Crée un projectile.
 
 
 
-Boucle principale de mise à jour du modèle (appelée à chaque frame). Gère l\textquotesingle{}intégralité de la logique de jeu \+: physique, collisions, timers, mode aventure, changements d\textquotesingle{}état. 
+Boucle principale de mise à jour du modèle (appelée à chaque frame). Gère l\textquotesingle{}intégralité de la logique de jeu \+: physique, collisions, timers logiques, mode aventure, changements d\textquotesingle{}état. 
 
 Met à jour la logique du jeu pour une frame.
 

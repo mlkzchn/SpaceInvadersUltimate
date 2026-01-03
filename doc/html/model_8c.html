@@ -153,12 +153,16 @@ Functions</h2></td></tr>
 <tr class="memitem:ae0dd9c31b00a167ede7176406677993a" id="r_ae0dd9c31b00a167ede7176406677993a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="model_8c.html#ae0dd9c31b00a167ede7176406677993a">model_player2_shoot</a> (<a class="el" href="structGameModel.html">GameModel</a> *m, uint64_t current_time)</td></tr>
 <tr class="memdesc:ae0dd9c31b00a167ede7176406677993a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tente d'effectuer un tir pour le joueur 2. Appelle le helper interne <code>perform_shoot</code>.  <br /></td></tr>
 <tr class="separator:ae0dd9c31b00a167ede7176406677993a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ace12752ec8bfe10eed548134842664cf" id="r_ace12752ec8bfe10eed548134842664cf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="model_8c.html#ace12752ec8bfe10eed548134842664cf">model_spawn_particles</a> (<a class="el" href="structGameModel.html">GameModel</a> *m, float x, float y, int count, uint8_t r, uint8_t g, uint8_t b)</td></tr>
-<tr class="memdesc:ace12752ec8bfe10eed548134842664cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Génère des particules visuelles. Cherche des slots libres dans le tableau de particules.  <br /></td></tr>
-<tr class="separator:ace12752ec8bfe10eed548134842664cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aac6ab0ee1bd19f6652984707b419f271" id="r_aac6ab0ee1bd19f6652984707b419f271"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="model_8c.html#aac6ab0ee1bd19f6652984707b419f271">model_spawn_explosion</a> (<a class="el" href="structGameModel.html">GameModel</a> *m, float x, float y)</td></tr>
-<tr class="memdesc:aac6ab0ee1bd19f6652984707b419f271"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crée une explosion visuelle à une position donnée. Combine un objet explosion (sprite) et des particules (éclats).  <br /></td></tr>
-<tr class="separator:aac6ab0ee1bd19f6652984707b419f271"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace97099eca2dd4ec05ed1bb0c8507fed" id="r_ace97099eca2dd4ec05ed1bb0c8507fed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="model_8c.html#ace97099eca2dd4ec05ed1bb0c8507fed">model_emit_explosion</a> (<a class="el" href="structGameModel.html">GameModel</a> *m, float x, float y, int intensity, uint8_t r, uint8_t g, uint8_t b)</td></tr>
+<tr class="separator:ace97099eca2dd4ec05ed1bb0c8507fed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6dc26cf2b886ef0df5f3e15bfed2b29d" id="r_a6dc26cf2b886ef0df5f3e15bfed2b29d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="model_8c.html#a6dc26cf2b886ef0df5f3e15bfed2b29d">model_emit_particles</a> (<a class="el" href="structGameModel.html">GameModel</a> *m, float x, float y, int count, uint8_t r, uint8_t g, uint8_t b)</td></tr>
+<tr class="separator:a6dc26cf2b886ef0df5f3e15bfed2b29d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1434921ce24e7209e179cfe57dd975d7" id="r_a1434921ce24e7209e179cfe57dd975d7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="model_8c.html#a1434921ce24e7209e179cfe57dd975d7">model_emit_shake</a> (<a class="el" href="structGameModel.html">GameModel</a> *m, int duration, float intensity)</td></tr>
+<tr class="separator:a1434921ce24e7209e179cfe57dd975d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d450a51cd2d312d02ac6877f076c21e" id="r_a1d450a51cd2d312d02ac6877f076c21e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="model_8c.html#a1d450a51cd2d312d02ac6877f076c21e">model_emit_flash</a> (<a class="el" href="structGameModel.html">GameModel</a> *m, int duration, uint8_t r, uint8_t g, uint8_t b)</td></tr>
+<tr class="separator:a1d450a51cd2d312d02ac6877f076c21e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a177ab216443aa40312f366524b2878fd" id="r_a177ab216443aa40312f366524b2878fd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="model_8c.html#a177ab216443aa40312f366524b2878fd">model_emit_mushroom</a> (<a class="el" href="structGameModel.html">GameModel</a> *m, float x, float y, int duration)</td></tr>
+<tr class="separator:a177ab216443aa40312f366524b2878fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3dc27316623d4064d8a168599d71a19a" id="r_a3dc27316623d4064d8a168599d71a19a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="model_8c.html#a3dc27316623d4064d8a168599d71a19a">model_spawn_powerup</a> (<a class="el" href="structGameModel.html">GameModel</a> *m, float x, float y)</td></tr>
 <tr class="memdesc:a3dc27316623d4064d8a168599d71a19a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tente de faire apparaître un bonus aléatoire. Appelé lorsqu'un ennemi meurt.  <br /></td></tr>
 <tr class="separator:a3dc27316623d4064d8a168599d71a19a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -166,7 +170,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:ac75fdf8738896b9b030cc17536a6db18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applique un niveau de difficulté au modèle. Met à jour les statistiques globales et réinitialise les vies.  <br /></td></tr>
 <tr class="separator:ac75fdf8738896b9b030cc17536a6db18"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6e328016f442d92fa9a9a7e73a3e9fa6" id="r_a6e328016f442d92fa9a9a7e73a3e9fa6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="model_8c.html#a6e328016f442d92fa9a9a7e73a3e9fa6">model_update</a> (<a class="el" href="structGameModel.html">GameModel</a> *m, uint64_t current_time)</td></tr>
-<tr class="memdesc:a6e328016f442d92fa9a9a7e73a3e9fa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Boucle principale de mise à jour du modèle (appelée à chaque frame). Gère l'intégralité de la logique de jeu : physique, collisions, timers, mode aventure, changements d'état.  <br /></td></tr>
+<tr class="memdesc:a6e328016f442d92fa9a9a7e73a3e9fa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Boucle principale de mise à jour du modèle (appelée à chaque frame). Gère l'intégralité de la logique de jeu : physique, collisions, timers logiques, mode aventure, changements d'état.  <br /></td></tr>
 <tr class="separator:a6e328016f442d92fa9a9a7e73a3e9fa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a829d7bb9c8c8f1668e663111836317d4" id="r_a829d7bb9c8c8f1668e663111836317d4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="model_8c.html#a829d7bb9c8c8f1668e663111836317d4">model_get_volume</a> (const <a class="el" href="structGameModel.html">GameModel</a> *m)</td></tr>
 <tr class="memdesc:a829d7bb9c8c8f1668e663111836317d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accesseur pour le volume global.  <br /></td></tr>
@@ -457,6 +461,242 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ace97099eca2dd4ec05ed1bb0c8507fed" name="ace97099eca2dd4ec05ed1bb0c8507fed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace97099eca2dd4ec05ed1bb0c8507fed">&#9670;&#160;</a></span>model_emit_explosion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void model_emit_explosion </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structGameModel.html">GameModel</a> *&#160;</td>
+          <td class="paramname"><em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>intensity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>g</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1d450a51cd2d312d02ac6877f076c21e" name="a1d450a51cd2d312d02ac6877f076c21e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d450a51cd2d312d02ac6877f076c21e">&#9670;&#160;</a></span>model_emit_flash()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void model_emit_flash </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structGameModel.html">GameModel</a> *&#160;</td>
+          <td class="paramname"><em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>duration</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>g</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a177ab216443aa40312f366524b2878fd" name="a177ab216443aa40312f366524b2878fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a177ab216443aa40312f366524b2878fd">&#9670;&#160;</a></span>model_emit_mushroom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void model_emit_mushroom </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structGameModel.html">GameModel</a> *&#160;</td>
+          <td class="paramname"><em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>duration</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6dc26cf2b886ef0df5f3e15bfed2b29d" name="a6dc26cf2b886ef0df5f3e15bfed2b29d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dc26cf2b886ef0df5f3e15bfed2b29d">&#9670;&#160;</a></span>model_emit_particles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void model_emit_particles </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structGameModel.html">GameModel</a> *&#160;</td>
+          <td class="paramname"><em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>g</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1434921ce24e7209e179cfe57dd975d7" name="a1434921ce24e7209e179cfe57dd975d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1434921ce24e7209e179cfe57dd975d7">&#9670;&#160;</a></span>model_emit_shake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void model_emit_shake </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structGameModel.html">GameModel</a> *&#160;</td>
+          <td class="paramname"><em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>duration</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>intensity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -2123,111 +2363,6 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="aac6ab0ee1bd19f6652984707b419f271" name="aac6ab0ee1bd19f6652984707b419f271"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac6ab0ee1bd19f6652984707b419f271">&#9670;&#160;</a></span>model_spawn_explosion()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void model_spawn_explosion </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structGameModel.html">GameModel</a> *&#160;</td>
-          <td class="paramname"><em>m</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float&#160;</td>
-          <td class="paramname"><em>x</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float&#160;</td>
-          <td class="paramname"><em>y</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Crée une explosion visuelle à une position donnée. Combine un objet explosion (sprite) et des particules (éclats). </p>
-<p>Crée une explosion visuelle à une position donnée. </p>
-
-</div>
-</div>
-<a id="ace12752ec8bfe10eed548134842664cf" name="ace12752ec8bfe10eed548134842664cf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ace12752ec8bfe10eed548134842664cf">&#9670;&#160;</a></span>model_spawn_particles()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void model_spawn_particles </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structGameModel.html">GameModel</a> *&#160;</td>
-          <td class="paramname"><em>m</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float&#160;</td>
-          <td class="paramname"><em>x</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float&#160;</td>
-          <td class="paramname"><em>y</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>count</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t&#160;</td>
-          <td class="paramname"><em>r</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t&#160;</td>
-          <td class="paramname"><em>g</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t&#160;</td>
-          <td class="paramname"><em>b</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Génère des particules visuelles. Cherche des slots libres dans le tableau de particules. </p>
-<p>Génère un groupe de particules colorées.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">count</td><td>Nombre de particules à émettre. </td></tr>
-    <tr><td class="paramname">r,g,b</td><td>Couleur RGB. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="a3dc27316623d4064d8a168599d71a19a" name="a3dc27316623d4064d8a168599d71a19a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3dc27316623d4064d8a168599d71a19a">&#9670;&#160;</a></span>model_spawn_powerup()</h2>
 
@@ -2353,7 +2488,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Boucle principale de mise à jour du modèle (appelée à chaque frame). Gère l'intégralité de la logique de jeu : physique, collisions, timers, mode aventure, changements d'état. </p>
+<p>Boucle principale de mise à jour du modèle (appelée à chaque frame). Gère l'intégralité de la logique de jeu : physique, collisions, timers logiques, mode aventure, changements d'état. </p>
 <p>Met à jour la logique du jeu pour une frame.</p>
 <ul>
 <li><dl class="params"><dt>Parameters</dt><dd>

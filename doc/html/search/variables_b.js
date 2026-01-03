@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['max_5fframes_0',['max_frames',['../structSpaceCinematic.html#a9dc1d230e0562e1638458042cbed07bf',1,'SpaceCinematic::max_frames'],['../structWorldTransition.html#af0d9ed492d66be4d1706392fe9e9f616',1,'WorldTransition::max_frames']]],
+  ['max_5fframes_0',['max_frames',['../structWorldTransition.html#af0d9ed492d66be4d1706392fe9e9f616',1,'WorldTransition::max_frames'],['../structSpaceCinematic.html#a9dc1d230e0562e1638458042cbed07bf',1,'SpaceCinematic::max_frames'],['../structVisualExplosion.html#a69afce93e475bf6016c17405e2db80db',1,'VisualExplosion::max_frames']]],
   ['max_5fhealth_1',['max_health',['../structBoss.html#a370c0893f7b064a3e53431e8484cf12c',1,'Boss']]],
   ['max_5flifetime_2',['max_lifetime',['../structTrail.html#a09ec4c159cb762f2b20c748fcba64e1d',1,'Trail']]],
   ['menu_5fanimation_5ftime_3',['menu_animation_time',['../structSDLData.html#a71956af7afae68cac6731780ea4f4274',1,'SDLData']]],
@@ -14,6 +14,9 @@ var searchData=
   ['mode_5f2d_11',['mode_2D',['../structGameModel.html#ad1ed708ce76c65f8f8232a3e29d886bb',1,'GameModel']]],
   ['model_12',['model',['../structController.html#a5b629327276443cd39ab44a7b5d8e542',1,'Controller']]],
   ['multi_5fshot_5fend_13',['multi_shot_end',['../structPlayer.html#a8c78bbce46e722b68943071ccc44261e',1,'Player']]],
-  ['mushroom_5fscale_14',['mushroom_scale',['../structGameModel.html#a2799c85f76b88328222b99bea90e0077',1,'GameModel']]],
-  ['mushroom_5ftimer_15',['mushroom_timer',['../structGameModel.html#a141ed72e7e83b608f8189c3514bec44e',1,'GameModel']]]
+  ['mushroom_14',['mushroom',['../structGameEvents.html#aedb7f1d36333d2b04a3f9604f5446f62',1,'GameEvents']]],
+  ['mushroom_5fscale_15',['mushroom_scale',['../structSDLData.html#a09aa2cf455ef96970a5b1e8ce821d0bf',1,'SDLData']]],
+  ['mushroom_5ftimer_16',['mushroom_timer',['../structSDLData.html#a4932b2425b2f277252ec2829cfe58735',1,'SDLData']]],
+  ['mushroom_5fx_17',['mushroom_x',['../structSDLData.html#ae8108d14bba87f75c403599ab7a85d56',1,'SDLData']]],
+  ['mushroom_5fy_18',['mushroom_y',['../structSDLData.html#a260b7ba6b78f5abc4f145b3765daec92',1,'SDLData']]]
 ];

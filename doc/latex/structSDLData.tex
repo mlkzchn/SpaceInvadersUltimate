@@ -12,7 +12,7 @@ Collaboration diagram for SDLData\+:
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=326pt]{structSDLData__coll__graph}
+\includegraphics[width=350pt]{structSDLData__coll__graph}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Data Fields}
@@ -43,6 +43,26 @@ bool \mbox{\hyperlink{structSDLData_a613511271648d2d59687791f299e2f48}{waiting\+
 SDL\+\_\+\+Scancode \mbox{\hyperlink{structSDLData_a10ee231b310b5e4380ee2ee0d2962c47}{pending\+\_\+scancode}}
 \item 
 bool \mbox{\hyperlink{structSDLData_a3f7a489b12425c7a63dedc314b6c1263}{keybind\+\_\+ready}}
+\item 
+\mbox{\hyperlink{structVisualParticle}{Visual\+Particle}} \mbox{\hyperlink{structSDLData_a2cb444520f8989fbf530da7a73d58489}{particles}} \mbox{[}\mbox{\hyperlink{view__sdl_8c_a13058eacd583d1069c56c575e78f62ae}{MAX\+\_\+\+VISUAL\+\_\+\+PARTICLES}}\mbox{]}
+\item 
+\mbox{\hyperlink{structVisualExplosion}{Visual\+Explosion}} \mbox{\hyperlink{structSDLData_a60ecd5f17709c12754dc8320253d352c}{explosions}} \mbox{[}\mbox{\hyperlink{view__sdl_8c_a4c5006378176cc3e7899405f6cbbe724}{MAX\+\_\+\+VISUAL\+\_\+\+EXPLOSIONS}}\mbox{]}
+\item 
+int \mbox{\hyperlink{structSDLData_a61f3cc288ed8adf5a897ef529a7d8c97}{shake\+\_\+timer}}
+\item 
+float \mbox{\hyperlink{structSDLData_adce6977b3cee549ea9738ef03e6e52f0}{shake\+\_\+intensity}}
+\item 
+int \mbox{\hyperlink{structSDLData_adc32c0770149d91434822a540251eba0}{flash\+\_\+timer}}
+\item 
+SDL\+\_\+\+Color \mbox{\hyperlink{structSDLData_a0dbc6a9f4fb7d11fe26944207c871ebe}{flash\+\_\+color}}
+\item 
+int \mbox{\hyperlink{structSDLData_a4932b2425b2f277252ec2829cfe58735}{mushroom\+\_\+timer}}
+\item 
+float \mbox{\hyperlink{structSDLData_ae8108d14bba87f75c403599ab7a85d56}{mushroom\+\_\+x}}
+\item 
+float \mbox{\hyperlink{structSDLData_a260b7ba6b78f5abc4f145b3765daec92}{mushroom\+\_\+y}}
+\item 
+float \mbox{\hyperlink{structSDLData_a09aa2cf455ef96970a5b1e8ce821d0bf}{mushroom\+\_\+scale}}
 \end{DoxyCompactItemize}
 
 
@@ -50,6 +70,24 @@ bool \mbox{\hyperlink{structSDLData_a3f7a489b12425c7a63dedc314b6c1263}{keybind\+
 Structure principale contenant les données SDL. Stockée dans {\ttfamily view-\/\texorpdfstring{$>$}{>}data} pour accès persistant. 
 
 \doxysubsection{Field Documentation}
+\Hypertarget{structSDLData_a60ecd5f17709c12754dc8320253d352c}\label{structSDLData_a60ecd5f17709c12754dc8320253d352c} 
+\index{SDLData@{SDLData}!explosions@{explosions}}
+\index{explosions@{explosions}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{explosions}{explosions}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVisualExplosion}{Visual\+Explosion}} SDLData\+::explosions\mbox{[}\mbox{\hyperlink{view__sdl_8c_a4c5006378176cc3e7899405f6cbbe724}{MAX\+\_\+\+VISUAL\+\_\+\+EXPLOSIONS}}\mbox{]}}
+
+\Hypertarget{structSDLData_a0dbc6a9f4fb7d11fe26944207c871ebe}\label{structSDLData_a0dbc6a9f4fb7d11fe26944207c871ebe} 
+\index{SDLData@{SDLData}!flash\_color@{flash\_color}}
+\index{flash\_color@{flash\_color}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{flash\_color}{flash\_color}}
+{\footnotesize\ttfamily SDL\+\_\+\+Color SDLData\+::flash\+\_\+color}
+
+\Hypertarget{structSDLData_adc32c0770149d91434822a540251eba0}\label{structSDLData_adc32c0770149d91434822a540251eba0} 
+\index{SDLData@{SDLData}!flash\_timer@{flash\_timer}}
+\index{flash\_timer@{flash\_timer}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{flash\_timer}{flash\_timer}}
+{\footnotesize\ttfamily int SDLData\+::flash\+\_\+timer}
+
 \Hypertarget{structSDLData_a375d86d2b7a84f221445b2a8b34f1127}\label{structSDLData_a375d86d2b7a84f221445b2a8b34f1127} 
 \index{SDLData@{SDLData}!gamepad1@{gamepad1}}
 \index{gamepad1@{gamepad1}!SDLData@{SDLData}}
@@ -92,6 +130,36 @@ Mapping des touches \Hypertarget{structSDLData_a71956af7afae68cac6731780ea4f4274
 \doxysubsubsection{\texorpdfstring{menu\_pulse}{menu\_pulse}}
 {\footnotesize\ttfamily float SDLData\+::menu\+\_\+pulse}
 
+\Hypertarget{structSDLData_a09aa2cf455ef96970a5b1e8ce821d0bf}\label{structSDLData_a09aa2cf455ef96970a5b1e8ce821d0bf} 
+\index{SDLData@{SDLData}!mushroom\_scale@{mushroom\_scale}}
+\index{mushroom\_scale@{mushroom\_scale}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{mushroom\_scale}{mushroom\_scale}}
+{\footnotesize\ttfamily float SDLData\+::mushroom\+\_\+scale}
+
+\Hypertarget{structSDLData_a4932b2425b2f277252ec2829cfe58735}\label{structSDLData_a4932b2425b2f277252ec2829cfe58735} 
+\index{SDLData@{SDLData}!mushroom\_timer@{mushroom\_timer}}
+\index{mushroom\_timer@{mushroom\_timer}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{mushroom\_timer}{mushroom\_timer}}
+{\footnotesize\ttfamily int SDLData\+::mushroom\+\_\+timer}
+
+\Hypertarget{structSDLData_ae8108d14bba87f75c403599ab7a85d56}\label{structSDLData_ae8108d14bba87f75c403599ab7a85d56} 
+\index{SDLData@{SDLData}!mushroom\_x@{mushroom\_x}}
+\index{mushroom\_x@{mushroom\_x}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{mushroom\_x}{mushroom\_x}}
+{\footnotesize\ttfamily float SDLData\+::mushroom\+\_\+x}
+
+\Hypertarget{structSDLData_a260b7ba6b78f5abc4f145b3765daec92}\label{structSDLData_a260b7ba6b78f5abc4f145b3765daec92} 
+\index{SDLData@{SDLData}!mushroom\_y@{mushroom\_y}}
+\index{mushroom\_y@{mushroom\_y}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{mushroom\_y}{mushroom\_y}}
+{\footnotesize\ttfamily float SDLData\+::mushroom\+\_\+y}
+
+\Hypertarget{structSDLData_a2cb444520f8989fbf530da7a73d58489}\label{structSDLData_a2cb444520f8989fbf530da7a73d58489} 
+\index{SDLData@{SDLData}!particles@{particles}}
+\index{particles@{particles}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{particles}{particles}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structVisualParticle}{Visual\+Particle}} SDLData\+::particles\mbox{[}\mbox{\hyperlink{view__sdl_8c_a13058eacd583d1069c56c575e78f62ae}{MAX\+\_\+\+VISUAL\+\_\+\+PARTICLES}}\mbox{]}}
+
 \Hypertarget{structSDLData_a10ee231b310b5e4380ee2ee0d2962c47}\label{structSDLData_a10ee231b310b5e4380ee2ee0d2962c47} 
 \index{SDLData@{SDLData}!pending\_scancode@{pending\_scancode}}
 \index{pending\_scancode@{pending\_scancode}!SDLData@{SDLData}}
@@ -103,6 +171,18 @@ Mapping des touches \Hypertarget{structSDLData_a71956af7afae68cac6731780ea4f4274
 \index{renderer@{renderer}!SDLData@{SDLData}}
 \doxysubsubsection{\texorpdfstring{renderer}{renderer}}
 {\footnotesize\ttfamily SDL\+\_\+\+Renderer\texorpdfstring{$\ast$}{*} SDLData\+::renderer}
+
+\Hypertarget{structSDLData_adce6977b3cee549ea9738ef03e6e52f0}\label{structSDLData_adce6977b3cee549ea9738ef03e6e52f0} 
+\index{SDLData@{SDLData}!shake\_intensity@{shake\_intensity}}
+\index{shake\_intensity@{shake\_intensity}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{shake\_intensity}{shake\_intensity}}
+{\footnotesize\ttfamily float SDLData\+::shake\+\_\+intensity}
+
+\Hypertarget{structSDLData_a61f3cc288ed8adf5a897ef529a7d8c97}\label{structSDLData_a61f3cc288ed8adf5a897ef529a7d8c97} 
+\index{SDLData@{SDLData}!shake\_timer@{shake\_timer}}
+\index{shake\_timer@{shake\_timer}!SDLData@{SDLData}}
+\doxysubsubsection{\texorpdfstring{shake\_timer}{shake\_timer}}
+{\footnotesize\ttfamily int SDLData\+::shake\+\_\+timer}
 
 \Hypertarget{structSDLData_ab2ce6561e47ed32db2519fb7cda3e188}\label{structSDLData_ab2ce6561e47ed32db2519fb7cda3e188} 
 \index{SDLData@{SDLData}!stars@{stars}}

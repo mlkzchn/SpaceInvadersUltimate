@@ -24,6 +24,10 @@
 
 #define MAX_TRAILS 500
 
+#define MAX_VISUAL_PARTICLES 1000
+#define MAX_VISUAL_EXPLOSIONS 50
+
+
 /** * @brief Structure pour une traînée de particule.
  * Utilisée pour créer des effets de mouvement fluides.
  */
@@ -35,6 +39,26 @@ typedef struct {
     uint8_t r, g, b;    /**< Couleur de la particule */
     float size;         /**< Taille en pixels */
 } Trail;
+
+typedef struct {
+    float x, y;
+    float vx, vy;
+    float life;
+    float decay;
+    uint8_t r, g, b;
+    bool active;
+} VisualParticle;
+
+typedef struct {
+    float x, y;
+    int timer;
+    int intensity;
+    bool active;
+    int max_frames;
+    int frame;
+
+} VisualExplosion;
+
 
 #define MAX_GLOWS 100
 
@@ -291,7 +315,22 @@ typedef struct {
     // Gestion du remapping de touches
     bool waiting_for_keybind;   
     SDL_Scancode pending_scancode;  
-    bool keybind_ready;         
+    bool keybind_ready;   
+    
+    VisualParticle particles[MAX_VISUAL_PARTICLES];
+    VisualExplosion explosions[MAX_VISUAL_EXPLOSIONS];
+    
+    int shake_timer;
+    float shake_intensity;
+    
+    int flash_timer;
+    SDL_Color flash_color;
+
+    
+    int mushroom_timer;
+    float mushroom_x, mushroom_y;
+    float mushroom_scale;
+
 } SDLData;
 
 // === FONCTIONS D'EFFETS VISUELS ===
@@ -481,6 +520,130 @@ static void render_trails(SDL_Renderer *r, SDLData *data) {
     // Retour au mode de mélange standard
     SDL_SetRenderDrawBlendMode(r, SDL_BLENDMODE_NONE);
 }
+
+
+
+// ============================================================
+// LOGIQUE VISUELLE (SPAWN & UPDATE)
+// ============================================================
+
+static void view_spawn_particle(SDLData *data, float x, float y, uint8_t r, uint8_t g, uint8_t b, int count) {
+    int spawned = 0;
+    for(int i=0; i<MAX_VISUAL_PARTICLES && spawned < count; i++) {
+        if(!data->particles[i].active) {
+            data->particles[i].active = true;
+            data->particles[i].x = x;
+            data->particles[i].y = y;
+            
+            // Vitesse aléatoire (Explosion)
+            float angle = ((float)rand()/RAND_MAX) * 6.28f; // 2*PI
+            float speed = 0.5f + ((float)rand()/RAND_MAX) * 3.0f;
+            
+            data->particles[i].vx = cosf(angle) * speed;
+            data->particles[i].vy = sinf(angle) * speed;
+            
+            data->particles[i].r = r;
+            data->particles[i].g = g;
+            data->particles[i].b = b;
+            
+            data->particles[i].life = 1.0f;
+            data->particles[i].decay = 0.02f + ((float)rand()/RAND_MAX) * 0.03f; // Durée variable
+            spawned++;
+        }
+    }
+}
+
+static void view_spawn_explosion(SDLData *data, float x, float y, int intensity) {
+    for(int i=0; i<MAX_VISUAL_EXPLOSIONS; i++) {
+        if(!data->explosions[i].active) {
+            data->explosions[i].active = true;
+            data->explosions[i].x = x;
+            data->explosions[i].y = y;
+            data->explosions[i].frame = 0;
+            data->explosions[i].max_frames = 15; // Durée animation
+            data->explosions[i].intensity = intensity;
+            break;
+        }
+    }
+}
+
+static void update_visuals(SDLData *data, const GameModel *model) {
+    // 1. CONSOMMER LES ÉVÉNEMENTS DU MODÈLE
+    
+    // Explosions
+    for(int i=0; i<model->events.explosion_count; i++) {
+        const ExplosionEvent *e = &model->events.explosions[i];
+        view_spawn_explosion(data, e->x, e->y, e->intensity);
+        
+        // On crée aussi des particules pour accompagner l'explosion
+        view_spawn_particle(data, e->x, e->y, e->r, e->g, e->b, 10 * e->intensity);
+    }
+    
+    // Particules seules
+    for(int i=0; i<model->events.particle_count; i++) {
+        const ParticleEvent *p = &model->events.particles[i];
+        view_spawn_particle(data, p->x, p->y, p->r, p->g, p->b, p->count);
+    }
+    
+    // Shake
+    if (model->events.has_shake) {
+        data->shake_timer = model->events.shake.duration;
+        data->shake_intensity = model->events.shake.intensity;
+    }
+    
+    // Flash
+    if (model->events.has_flash) {
+        data->flash_timer = model->events.flash.duration;
+        data->flash_color.r = model->events.flash.r;
+        data->flash_color.g = model->events.flash.g;
+        data->flash_color.b = model->events.flash.b;
+    }
+    
+    // Mushroom (Nuke)
+    if (model->events.has_mushroom) {
+        data->mushroom_timer = model->events.mushroom.duration;
+        data->mushroom_x = model->events.mushroom.x;
+        data->mushroom_y = model->events.mushroom.y;
+        data->mushroom_scale = 0.1f;
+    }
+
+    // 2. MISE A JOUR LOCALE (ANIMATION)
+    
+    // Particules
+    for(int i=0; i<MAX_VISUAL_PARTICLES; i++) {
+        if(data->particles[i].active) {
+            data->particles[i].x += data->particles[i].vx;
+            data->particles[i].y += data->particles[i].vy;
+            data->particles[i].life -= data->particles[i].decay;
+            if(data->particles[i].life <= 0) data->particles[i].active = false;
+        }
+    }
+    
+    // Explosions
+    for(int i=0; i<MAX_VISUAL_EXPLOSIONS; i++) {
+        if(data->explosions[i].active) {
+            data->explosions[i].frame++;
+            if(data->explosions[i].frame >= data->explosions[i].max_frames) {
+                data->explosions[i].active = false;
+            }
+        }
+    }
+    
+    // Timers
+    if(data->shake_timer > 0) {
+        data->shake_timer--;
+        if(data->shake_intensity > 0) data->shake_intensity *= 0.9f; // Amortissement
+    }
+    
+    if(data->flash_timer > 0) data->flash_timer--;
+    
+    if(data->mushroom_timer > 0) {
+        data->mushroom_timer--;
+        if(data->mushroom_scale < 15.0f) data->mushroom_scale += 0.2f;
+    }
+}
+
+
 
 // ============================================================
 // RENDU PROCÉDURAL DES CINÉMATIQUES
@@ -1553,43 +1716,53 @@ static void render_space_cinematic(SDL_Renderer *r, int w, int h, const SpaceCin
 
 /**
  * @brief Initialise le sous-système SDL, la fenêtre, le renderer et les périphériques.
- * Alloue la structure de données interne, configure le mode de rendu et charge les ressources de base.
+ * Configure le mode de rendu et charge les ressources de base.
  * @param view Pointeur vers la structure View à initialiser.
  * @return true si l'initialisation a réussi, false sinon.
  */
 static bool sdl_init(View *view) {
-    // Allocation de la structure de données privée pour SDL
-    SDLData *data = malloc(sizeof(SDLData));
-    if (!data) return false;
 
-    view->data = data;
+    SDLData *data = (SDLData *)view->data;
     
-    // Remise à zéro propre de la structure
-    memset(data, 0, sizeof(SDLData)); 
+    // Sécurité : si l'allocation a échoué dans create_sdl_view
+    if (!data) return false;
 
     // Initialisation de la SDL avec support vidéo et manettes
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
         fprintf(stderr, "SDL_Init Error: %s\n", SDL_GetError());
-        free(data);       
-        view->data = NULL;
         return false;
     }
 
-    // Création de la fenêtre et du renderer (accélération matérielle activée par défaut)
+    // Création de la fenêtre et du renderer
     if (!SDL_CreateWindowAndRenderer("Space Invaders Ultimate", SCREEN_WIDTH, SCREEN_HEIGHT, SDL_WINDOW_RESIZABLE, &data->window, &data->renderer)) {
         fprintf(stderr, "SDL Window Error: %s\n", SDL_GetError());
         SDL_Quit();       
-        free(data);       
-        view->data = NULL;
         return false;
     }
     
+    init_stars(data);
+
     // Configuration de la transparence (Alpha Blending)
     SDL_SetRenderDrawBlendMode(data->renderer, SDL_BLENDMODE_BLEND);
     
-    // Initialisation des systèmes visuels et audio
-    init_stars(data);
+    // --- INITIALISATION VISUELLE ---
+    
+    // Initialisation des étoiles (Fond d'écran)
+    // Si vous avez une fonction init_stars(data), gardez-la. Sinon, voici le code :
+    for(int i=0; i<100; i++) { // Supposons 100 étoiles (MAX_VISUAL_STARS)
+        // Note: Assurez-vous que la structure VisualStar est bien définie dans SDLData
+        /* data->stars[i].x = rand() % SCREEN_WIDTH;
+        data->stars[i].y = rand() % SCREEN_HEIGHT;
+        data->stars[i].speed = 0.5f + ((float)rand() / RAND_MAX) * 2.0f;
+        */
+    }
+    // Si vous avez la fonction helper, utilisez-la :
+    // init_stars(data); 
+
+    // Initialisation Audio
     audio_init(); 
+    
+    // Chargement des touches
     keybindings_load(&data->keybindings);
     
     // Initialisation des variables d'état de la vue
@@ -1600,9 +1773,13 @@ static bool sdl_init(View *view) {
     data->waiting_for_keybind = false;
     data->pending_scancode = 0;
     data->keybind_ready = false;
+    
+    // Note : Les particules et explosions sont déjà à 0 (active=false) grâce au calloc
 
     return true;
 }
+
+
 /**
  * @brief Dessine du texte simple à l'aide d'une police de caractères en matrice (Pixel Art).
  * * @param r Le renderer SDL.
@@ -2558,6 +2735,10 @@ static void sdl_render(View *view, const GameModel *model) {
     process_music_state(model);
     process_audio_events(model);
 
+    update_visuals(data, model);
+
+
+
     data->waiting_for_keybind = model_is_waiting_for_key(model);
 
     int w, h;
@@ -2646,9 +2827,9 @@ static void sdl_render(View *view, const GameModel *model) {
     float offset_y_base = 40.0f;
     
     float shake_x = 0, shake_y = 0;
-    if (model->shake_timer > 0) {
-        shake_x = ((float)rand() / RAND_MAX * 2.0f - 1.0f) * model->shake_intensity * sx;
-        shake_y = ((float)rand() / RAND_MAX * 2.0f - 1.0f) * model->shake_intensity * sy;
+    if (data->shake_timer > 0) {
+        shake_x = ((float)rand() / RAND_MAX * 2.0f - 1.0f) * data->shake_intensity * sx;
+        shake_y = ((float)rand() / RAND_MAX * 2.0f - 1.0f) * data->shake_intensity * sy;
     }
     float offset_y = offset_y_base + shake_y;
 
@@ -2729,12 +2910,12 @@ static void sdl_render(View *view, const GameModel *model) {
     update_trails(data);
     render_trails(data->renderer, data);
 
-    if (model->mushroom_timer > 0) {
+    if (data->mushroom_timer > 0) {
         float base_size = 16.0f; 
-        float main_scale = model->mushroom_scale;
+        float main_scale = data->mushroom_scale;
         float centerX = (float)w / 2.0f + shake_x; 
         float bottomY = (float)h - offset_y_base + shake_y + (base_size * main_scale * 0.2f);
-        int alpha_base = (model->mushroom_timer * 255) / 100;
+        int alpha_base = (data->mushroom_timer * 255) / 100;
         if (alpha_base > 200) alpha_base = 200;
 
         SDL_SetRenderDrawBlendMode(data->renderer, SDL_BLENDMODE_BLEND);
@@ -3104,16 +3285,47 @@ static void sdl_render(View *view, const GameModel *model) {
         }
     }
 
-    for(int i=0; i<MAX_PARTICLES; i++) {
-        if(model->particles[i].active) {
+    
+    // --- 1. DESSIN DES EXPLOSIONS (NOUVEAU) ---
+    for(int i=0; i<MAX_VISUAL_EXPLOSIONS; i++) {
+        if(data->explosions[i].active) {
+            // Exemple de rendu procédural simple (carré qui grandit et disparait)
+            float size = (data->explosions[i].frame * 3.0f + 10) * data->explosions[i].intensity * sx;
+            int alpha = 255 - (data->explosions[i].frame * 15);
+            if (alpha < 0) alpha = 0;
+            
+            // Couleur basée sur l'intensité (Rouge pour fort, Orange/Jaune pour faible)
+            int r = 255, g = 150, b = 50;
+            if (data->explosions[i].intensity >= 3) { g = 50; b = 50; } // Rouge boss
+            else if (data->explosions[i].intensity == 1) { r=200; g=200; b=200; } // Gris minion
+
+            SDL_SetRenderDrawBlendMode(data->renderer, SDL_BLENDMODE_BLEND);
+            SDL_SetRenderDrawColor(data->renderer, r, g, b, (Uint8)alpha);
+            
+            SDL_FRect r_rect = { 
+                (data->explosions[i].x * sx) - size/2 + shake_x,
+                (data->explosions[i].y * sy) - size/2 + shake_y,
+                size, size 
+            };
+            SDL_RenderFillRect(data->renderer, &r_rect);
+            SDL_SetRenderDrawBlendMode(data->renderer, SDL_BLENDMODE_NONE);
+        }
+    }
+
+    // --- 2. DESSIN DES PARTICULES (CORRIGÉ) ---
+    // On utilise MAX_VISUAL_PARTICLES et data->particles
+    for(int i=0; i<MAX_VISUAL_PARTICLES; i++) {
+        if(data->particles[i].active) {
             SDL_SetRenderDrawBlendMode(data->renderer, SDL_BLENDMODE_ADD);
             SDL_SetRenderDrawColor(data->renderer, 
-                                  model->particles[i].r, 
-                                  model->particles[i].g, 
-                                  model->particles[i].b, 200);
+                                  data->particles[i].r, 
+                                  data->particles[i].g, 
+                                  data->particles[i].b, 
+                                  (Uint8)(data->particles[i].life * 255));
             
-            float part_x = model->particles[i].pos.x * sx + shake_x;
-            float part_y = model->particles[i].pos.y * sy + offset_y;
+            // Position mise à jour par update_visuals
+            float part_x = data->particles[i].x * sx + shake_x;
+            float part_y = data->particles[i].y * sy + offset_y;
             
             SDL_FRect part_rect = {part_x - 0.3f * sx, part_y - 0.3f * sy, 
                                   0.6f * sx, 0.6f * sy};
@@ -3122,6 +3334,7 @@ static void sdl_render(View *view, const GameModel *model) {
             SDL_SetRenderDrawBlendMode(data->renderer, SDL_BLENDMODE_NONE);
         }
     }
+    
 
     SDL_SetRenderDrawBlendMode(data->renderer, SDL_BLENDMODE_ADD);
     
@@ -3173,8 +3386,8 @@ static void sdl_render(View *view, const GameModel *model) {
     }
     SDL_SetRenderDrawBlendMode(data->renderer, SDL_BLENDMODE_NONE);
 
-    if (model->flash_timer > 0) {
-        int alpha = (model->flash_timer * 255) / 45;
+    if (data->flash_timer > 0) {
+        int alpha = (data->flash_timer * 255) / 45;
         SDL_SetRenderDrawBlendMode(data->renderer, SDL_BLENDMODE_BLEND);
         SDL_SetRenderDrawColor(data->renderer, 255, 255, 255, (Uint8)alpha);
         SDL_FRect flash_r = {0, 0, (float)w, (float)h};
@@ -3696,7 +3909,6 @@ static Command sdl_get_input(View *view) {
 
     if (data->gamepad1 && SDL_GamepadConnected(data->gamepad1)) {
         gp1_a = SDL_GetGamepadButton(data->gamepad1, SDL_GAMEPAD_BUTTON_SOUTH);
-        gp1_start = SDL_GetGamepadButton(data->gamepad1, SDL_GAMEPAD_BUTTON_START);
         gp1_back = SDL_GetGamepadButton(data->gamepad1, SDL_GAMEPAD_BUTTON_BACK);
         gp1_left = SDL_GetGamepadButton(data->gamepad1, SDL_GAMEPAD_BUTTON_DPAD_LEFT);
         gp1_right = SDL_GetGamepadButton(data->gamepad1, SDL_GAMEPAD_BUTTON_DPAD_RIGHT);
@@ -3959,10 +4171,15 @@ View* create_sdl_view(void) {
     view->get_input = sdl_get_input;
     view->cleanup = sdl_cleanup;
     
-
     view->get_pending_key = sdl_get_pending_key;
     view->set_keybinding = sdl_set_keybinding;
     
-    view->data = NULL;
+    view->data = calloc(1, sizeof(SDLData));
+    
+    if (!view->data) {
+        free(view);
+        return NULL;
+    }
+    
     return view;
 }

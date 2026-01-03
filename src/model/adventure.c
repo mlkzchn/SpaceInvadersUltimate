@@ -600,8 +600,6 @@ void adventure_start_level(GameModel *model, int level) {
     // 7. Nettoyage final (Projectiles, Explosions, Particules)
     for (int i = 0; i < MAX_PROJECTILES; i++) model->projectiles[i].active = false;
     for (int i = 0; i < MAX_POWERUPS; i++) model->powerups[i].active = false;
-    for (int i = 0; i < MAX_EXPLOSIONS; i++) model->explosions[i].active = false;
-    for (int i = 0; i < MAX_PARTICLES; i++) model->particles[i].active = false;
 }
 
 /**
@@ -624,8 +622,6 @@ void adventure_complete_level(GameModel *model) {
     
     // Nettoyage visuel immédiat
     for (int i = 0; i < MAX_PROJECTILES; i++) model->projectiles[i].active = false;
-    for (int i = 0; i < MAX_EXPLOSIONS; i++) model->explosions[i].active = false;
-    for (int i = 0; i < MAX_PARTICLES; i++) model->particles[i].active = false;
     
     // Cas : Fin du jeu (Victoire finale)
     if (level >= MAX_ADVENTURE_LEVELS) {
@@ -821,7 +817,7 @@ static void boss_destroyer_update(GameModel *model, uint64_t current_time) {
             boss->last_teleport = current_time;
             
             // Effet de particules à l'arrivée de la téléportation
-            model_spawn_particles(model, boss->base.pos.x + BOSS_WIDTH/2, 
+            model_emit_particles(model, boss->base.pos.x + BOSS_WIDTH/2, 
                                  boss->base.pos.y + BOSS_HEIGHT/2, 20, 255, 0, 255);
         }
     }
@@ -953,7 +949,7 @@ static void boss_emperor_update(GameModel *model, uint64_t current_time) {
         if (current_time - boss->last_teleport > 2000) {
             boss->base.pos.x = 5.0f + (rand() % (int)(GAME_WIDTH - BOSS_WIDTH - 10));
             boss->last_teleport = current_time;
-            model_spawn_particles(model, boss->base.pos.x + BOSS_WIDTH/2, 
+            model_emit_particles(model, boss->base.pos.x + BOSS_WIDTH/2, 
                                  boss->base.pos.y + BOSS_HEIGHT/2, 15, 150, 0, 255);
         }
         
@@ -1065,8 +1061,12 @@ void adventure_boss_take_damage(GameModel *model, int damage) {
         model->score += 500 * model->level;
         model->events.boss_dead = true;
         
-        model_spawn_explosion(model, boss->base.pos.x + BOSS_WIDTH/2, 
-                             boss->base.pos.y + BOSS_HEIGHT/2);
+        // --- MVC UPDATE ---
+        // On émet l'événement : Position X, Y, Intensité 3 (Max), Couleur Rouge (255, 0, 0)
+        model_emit_explosion(model, 
+                             boss->base.pos.x + BOSS_WIDTH/2, 
+                             boss->base.pos.y + BOSS_HEIGHT/2, 
+                             3, 255, 0, 0);
         
         adventure_complete_level(model);
     }

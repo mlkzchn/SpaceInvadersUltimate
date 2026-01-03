@@ -9,7 +9,7 @@ var searchData=
   ['enemy_5fdirection_6',['enemy_direction',['../structGameModel.html#abc3a2ca58214abd21e3878775a39777c',1,'GameModel']]],
   ['enemy_5ffire_5frate_5fmult_7',['enemy_fire_rate_mult',['../structAdventureLevel.html#adeff09c3e98e9fe9db068ec298c94c7e',1,'AdventureLevel']]],
   ['enemy_5fmove_5fdelay_8',['ENEMY_MOVE_DELAY',['../config_8h.html#a21b68313576e8c163c52a7bfe279dd7b',1,'config.h']]],
-  ['enemy_5frows_9',['enemy_rows',['../config_8h.html#a65c447e91240f5367f697a7a32263cae',1,'ENEMY_ROWS:&#160;config.h'],['../structAdventureLevel.html#a32a2a00661b6bcf166b4f9de60d89003',1,'AdventureLevel::enemy_rows'],['../structDifficultySettings.html#af01e5d566ff070729c2a14ee18544ed6',1,'DifficultySettings::enemy_rows']]],
+  ['enemy_5frows_9',['enemy_rows',['../structAdventureLevel.html#a32a2a00661b6bcf166b4f9de60d89003',1,'AdventureLevel::enemy_rows'],['../structDifficultySettings.html#af01e5d566ff070729c2a14ee18544ed6',1,'DifficultySettings::enemy_rows'],['../config_8h.html#a65c447e91240f5367f697a7a32263cae',1,'ENEMY_ROWS:&#160;config.h']]],
   ['enemy_5fshoot_5fchance_10',['ENEMY_SHOOT_CHANCE',['../config_8h.html#aada7f7de41eef53bd89d3cf0c53dc2d6',1,'config.h']]],
   ['enemy_5fshould_5fdescend_11',['enemy_should_descend',['../structGameModel.html#a3aad67d4531d1795b462e5e81e6ab27c',1,'GameModel']]],
   ['enemy_5fspacing_5fx_12',['ENEMY_SPACING_X',['../config_8h.html#a54c92a9f41ec9450bc4ef76b30cdf65b',1,'config.h']]],
@@ -24,7 +24,8 @@ var searchData=
   ['et_20de_20base_21',['Outils de compilation et de base',['../index.html#autotoc_md17',1,'']]],
   ['events_22',['events',['../structGameModel.html#aff52315b1a000b650e3c1223958b963e',1,'GameModel']]],
   ['exploitation_23',['Système d&apos;exploitation',['../index.html#autotoc_md16',1,'']]],
-  ['explosion_24',['Explosion',['../structExplosion.html',1,'']]],
+  ['explosion_5fcount_24',['explosion_count',['../structGameEvents.html#a1e5e10c0f98e5f50b8d0b8bad28724b1',1,'GameEvents']]],
   ['explosion_5fduration_25',['EXPLOSION_DURATION',['../config_8h.html#aedfb1ad430a057b1a0021f1b1d865029',1,'config.h']]],
-  ['explosions_26',['explosions',['../structGameModel.html#acb6ac05ed48554ea5075d4c87f9e6038',1,'GameModel']]]
+  ['explosionevent_26',['ExplosionEvent',['../structExplosionEvent.html',1,'']]],
+  ['explosions_27',['explosions',['../structGameEvents.html#a470e596f8edf96febea7df5c6b2d98d1',1,'GameEvents::explosions'],['../structSDLData.html#a60ecd5f17709c12754dc8320253d352c',1,'SDLData::explosions']]]
 ];

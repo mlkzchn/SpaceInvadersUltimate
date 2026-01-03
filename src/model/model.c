@@ -126,6 +126,8 @@ void model_init(GameModel *m) {
         memset(m->adventure, 0, sizeof(AdventureMode));
         m->adventure->enabled = false;
     }
+
+    m->level_cooldown = 0.0f;
     
     // Configuration par défaut (Normal)
     m->difficulty = DIFFICULTY_NORMAL;
@@ -260,12 +262,14 @@ void model_reset_level(GameModel *m) {
     
     // Nettoyage des entités dynamiques pour éviter les "tirs fantômes"
     for (int i = 0; i < MAX_PROJECTILES; i++) m->projectiles[i].active = false;
-    for (int i = 0; i < MAX_EXPLOSIONS; i++) m->explosions[i].active = false;
+     
     for (int i = 0; i < MAX_POWERUPS; i++) m->powerups[i].active = false;
     
     // Reset des flags d'événements audio/visuels
     memset(&m->events, 0, sizeof(m->events));
 }
+
+
 /**
  * @brief Vérifie si la position cible du joueur est valide.
  * Prend en compte les limites de l'écran et les boucliers (bunkers).
@@ -459,52 +463,55 @@ bool model_player2_shoot(GameModel *m, uint64_t current_time) {
 }
 
 
-
-/**
- * @brief Génère des particules visuelles.
- * Cherche des slots libres dans le tableau de particules.
- * @param count Nombre de particules à émettre.
- * @param r, g, b Couleur RGB.
- */
-void model_spawn_particles(GameModel *m, float x, float y, int count, uint8_t r, uint8_t g, uint8_t b) {
-    int spawned = 0;
-    for (int i = 0; i < MAX_PARTICLES && spawned < count; i++) {
-        if (!m->particles[i].active) {
-            m->particles[i].active = true;
-            m->particles[i].pos.x = x;
-            m->particles[i].pos.y = y;
-            
-            // Vélocité aléatoire radiale
-            float angle = ((float)rand() / RAND_MAX) * 2.0f * 3.14159f;
-            float speed = 0.5f + ((float)rand() / RAND_MAX) * 2.0f;
-            m->particles[i].vel.vx = cos(angle) * speed;
-            m->particles[i].vel.vy = sin(angle) * speed;
-            
-            m->particles[i].lifetime = PARTICLE_LIFETIME;
-            m->particles[i].r = r; m->particles[i].g = g; m->particles[i].b = b;
-            spawned++;
-        }
-    }
+void model_emit_explosion(GameModel *m, float x, float y, int intensity, uint8_t r, uint8_t g, uint8_t b) {
+    // Sécurité : ne pas dépasser la taille du tableau d'événements (20)
+    if (!m || m->events.explosion_count >= 20) return;
+    
+    int idx = m->events.explosion_count++;
+    m->events.explosions[idx].x = x;
+    m->events.explosions[idx].y = y;
+    m->events.explosions[idx].intensity = intensity;
+    m->events.explosions[idx].r = r;
+    m->events.explosions[idx].g = g;
+    m->events.explosions[idx].b = b;
 }
 
-/**
- * @brief Crée une explosion visuelle à une position donnée.
- * Combine un objet explosion (sprite) et des particules (éclats).
- */
-void model_spawn_explosion(GameModel *m, float x, float y) {
-    // Création de l'objet explosion
-    for (int i = 0; i < MAX_EXPLOSIONS; i++) {
-        if (!m->explosions[i].active) {
-            m->explosions[i].active = true;
-            m->explosions[i].pos.x = x;
-            m->explosions[i].pos.y = y;
-            m->explosions[i].timer = EXPLOSION_DURATION;
-            break;
-        }
-    }
-    // Ajout de particules de feu
-    model_spawn_particles(m, x, y, 15, 255, 100, 0);
+void model_emit_particles(GameModel *m, float x, float y, int count, uint8_t r, uint8_t g, uint8_t b) {
+    if (!m || m->events.particle_count >= 20) return;
+    
+    int idx = m->events.particle_count++;
+    m->events.particles[idx].x = x;
+    m->events.particles[idx].y = y;
+    m->events.particles[idx].count = count;
+    m->events.particles[idx].r = r;
+    m->events.particles[idx].g = g;
+    m->events.particles[idx].b = b;
 }
+
+void model_emit_shake(GameModel *m, int duration, float intensity) {
+    if (!m) return;
+    m->events.has_shake = true;
+    m->events.shake.duration = duration;
+    m->events.shake.intensity = intensity;
+}
+
+void model_emit_flash(GameModel *m, int duration, uint8_t r, uint8_t g, uint8_t b) {
+    if (!m) return;
+    m->events.has_flash = true;
+    m->events.flash.duration = duration;
+    m->events.flash.r = r;
+    m->events.flash.g = g;
+    m->events.flash.b = b;
+}
+
+void model_emit_mushroom(GameModel *m, float x, float y, int duration) {
+    if (!m) return;
+    m->events.has_mushroom = true;
+    m->events.mushroom.x = x;
+    m->events.mushroom.y = y;
+    m->events.mushroom.duration = duration;
+}
+
 
 /**
  * @brief Tente de faire apparaître un bonus aléatoire.
@@ -607,16 +614,14 @@ static void collect_powerup(GameModel *m, Player *target, PowerUp *p, uint64_t c
             m->events.pickup_repair = true;
             break;
         case POWERUP_NUKE:
-            // Effet visuel "Nuke" (Flash + Shake)
-            m->flash_timer = 45; 
-            m->shake_timer = 45; 
-            m->shake_intensity = 15.0f;
-            m->mushroom_timer = 100; 
-            m->mushroom_scale = 0.1f;
-            // Supprime les autres bonus au sol
+
+            // On signale juste l'événement
+            model_emit_flash(m, 45, 255, 255, 255);
+            model_emit_shake(m, 45, 15.0f);
+            model_emit_mushroom(m, GAME_WIDTH/2, GAME_HEIGHT, 100);
+
             for (int i = 0; i < MAX_POWERUPS; i++) m->powerups[i].active = false;
             
-            // Destruction de tous les ennemis standards
             int killed_enemies = 0;
             for (int r = 0; r < ENEMY_ROWS; r++) {
                 for (int c = 0; c < ENEMY_COLS; c++) {
@@ -624,27 +629,13 @@ static void collect_powerup(GameModel *m, Player *target, PowerUp *p, uint64_t c
                         m->enemies[r][c].alive = false;
                         killed_enemies++;
                         m->score += m->enemies[r][c].type;
-                        model_spawn_explosion(m, m->enemies[r][c].pos.x, m->enemies[r][c].pos.y);
+
+                        model_emit_explosion(m, m->enemies[r][c].pos.x, m->enemies[r][c].pos.y, 1, 255, 100, 0);
                     }
                 }
             }
             m->enemies_alive -= killed_enemies; 
             
-            // Dégâts majeurs au boss (30 PV)
-            if (m->boss.alive && m->boss.active) {
-                if (m->adventure->enabled) {
-                    adventure_boss_take_damage(m, 30);
-                } else {
-                    m->boss.health -= 30;
-                    if(m->boss.health <= 0) {
-                        m->boss.alive = false;
-                        m->boss.health = 0;
-                        m->score += SCORE_BOSS_KILL;
-                        m->events.boss_dead = true;
-                        model_spawn_explosion(m, m->boss.pos.x + BOSS_WIDTH/2, m->boss.pos.y + BOSS_HEIGHT/2);
-                    }
-                }
-            }
             m->events.pickup_nuke = true;
             break;
         default: break;
@@ -716,38 +707,8 @@ static void update_powerups(GameModel *m, uint64_t current_time) {
     }
 }
 
-/**
- * @brief Met à jour la physique des particules (Mouvement, Durée de vie).
- * Gère l'évolution de la position selon la vélocité et décrémente la vie.
- * @param m Le modèle du jeu.
- */
-static void update_particles(GameModel *m) {
-    for(int i=0; i<MAX_PARTICLES; i++) {
-        if(m->particles[i].active) {
-            // Application du vecteur vitesse
-            m->particles[i].pos.x += m->particles[i].vel.vx; 
-            m->particles[i].pos.y += m->particles[i].vel.vy;
-            
-            // Gestion de la durée de vie
-            m->particles[i].lifetime--; 
-            if(m->particles[i].lifetime <= 0) m->particles[i].active = false;
-        }
-    }
-}
 
-/**
- * @brief Met à jour les explosions (Animation).
- * Décrémente le timer d'affichage des explosions.
- * @param m Le modèle du jeu.
- */
-static void update_explosions(GameModel *m) {
-    for(int i=0; i<MAX_EXPLOSIONS; i++) {
-        if(m->explosions[i].active) {
-            m->explosions[i].timer--; 
-            if(m->explosions[i].timer <= 0) m->explosions[i].active = false;
-        }
-    }
-}
+
 
 /**
  * @brief Logique de mouvement des ennemis (Space Invaders classique).
@@ -757,7 +718,6 @@ static void update_explosions(GameModel *m) {
  */
 static void update_enemies(GameModel *m, uint64_t current_time) {
     // 1. Calcul de la vitesse adaptative (Rage mode)
-    // On utilise les macros ENEMY_ROWS/COLS définies dans config.h
     float total = (float)(ENEMY_ROWS * ENEMY_COLS);
     float ratio = (float)m->enemies_alive / total;
     float rage_multiplier = 1.0f + (1.0f - ratio) * 3.0f;
@@ -769,8 +729,8 @@ static void update_enemies(GameModel *m, uint64_t current_time) {
     m->events.alien_move = true; // Déclenche le son de marche
     
     // 2. Animation des sprites
-    for(int r=0; r<ENEMY_ROWS; r++) {
-        for(int c=0; c<ENEMY_COLS; c++) {
+    for(int r = 0; r < ENEMY_ROWS; r++) {
+        for(int c = 0; c < ENEMY_COLS; c++) {
             if(m->enemies[r][c].alive) {
                 m->enemies[r][c].animation_frame = 1 - m->enemies[r][c].animation_frame;
             }
@@ -779,8 +739,8 @@ static void update_enemies(GameModel *m, uint64_t current_time) {
     
     // 3. Phase de Descente
     if (m->enemy_should_descend) {
-        for(int r=0; r<ENEMY_ROWS; r++)
-            for(int c=0; c<ENEMY_COLS; c++)
+        for(int r = 0; r < ENEMY_ROWS; r++)
+            for(int c = 0; c < ENEMY_COLS; c++)
                 if(m->enemies[r][c].alive) m->enemies[r][c].pos.y += 1.0f;
         
         m->enemy_should_descend = false; 
@@ -790,8 +750,8 @@ static void update_enemies(GameModel *m, uint64_t current_time) {
     
     // 4. Phase de Déplacement Horizontal + Collisions Joueurs
     bool descend = false;
-    for(int r=0; r<ENEMY_ROWS; r++) {
-        for(int c=0; c<ENEMY_COLS; c++) {
+    for(int r = 0; r < ENEMY_ROWS; r++) {
+        for(int c = 0; c < ENEMY_COLS; c++) {
             if(m->enemies[r][c].alive) {
                 // Déplacement
                 m->enemies[r][c].pos.x += m->enemy_direction;
@@ -800,38 +760,38 @@ static void update_enemies(GameModel *m, uint64_t current_time) {
                 float alien_y = m->enemies[r][c].pos.y;
 
                 // --- GESTION COLLISION JOUEUR 1 ---
-                // On vérifie collision SEULEMENT si le joueur est vivant
                 if (m->player.lives > 0 && alien_y >= m->player.pos.y - 2) {
                     if (m->player.has_shield) {
                         m->enemies[r][c].alive = false; 
                         m->enemies_alive--; 
                         m->events.alien_dead = true;
-                        model_spawn_explosion(m, alien_x, alien_y); 
+                        // Explosion de l'ALIEN (Vert)
+                        model_emit_explosion(m, alien_x, alien_y, 1, 255, 0, 0); 
                     } else {
-                        // Le joueur meurt, mais pas Game Over immédiat
                         m->player.lives = 0; 
-                        model_spawn_explosion(m, m->player.pos.x, m->player.pos.y);
+                        // Explosion du JOUEUR (Orange)
+                        model_emit_explosion(m, m->player.pos.x, m->player.pos.y, 2, 255, 128, 0);
                         m->events.player_dead = true;
                     }
                 }
 
                 // --- GESTION COLLISION JOUEUR 2 ---
-                // CORRECTION ICI : On utilise 'num_players' au lieu de 'mode'
                 if (m->num_players == 2 && m->player2.lives > 0 && alien_y >= m->player2.pos.y - 2) {
                     if (m->player2.has_shield) {
                         m->enemies[r][c].alive = false; 
                         m->enemies_alive--; 
                         m->events.alien_dead = true;
-                        model_spawn_explosion(m, alien_x, alien_y); 
+                        // Explosion de l'ALIEN (Vert)
+                        model_emit_explosion(m, alien_x, alien_y, 1, 255, 0, 0); 
                     } else {
-                        // Le joueur 2 meurt
                         m->player2.lives = 0;
-                        model_spawn_explosion(m, m->player2.pos.x, m->player2.pos.y);
+                        // Explosion du JOUEUR 2 (Orange)
+                        model_emit_explosion(m, m->player2.pos.x, m->player2.pos.y, 2, 255, 128, 0);
                         m->events.player_dead = true;
                     }
                 }
 
-                // Détection des bords
+                // Détection des bords pour la descente au prochain tour
                 if(m->enemy_direction > 0 && alien_x >= GAME_WIDTH - 4) descend = true;
                 if(m->enemy_direction < 0 && alien_x <= 1.0f) descend = true;
             }
@@ -840,14 +800,9 @@ static void update_enemies(GameModel *m, uint64_t current_time) {
     m->enemy_should_descend = descend;
 
     // 5. Vérification Finale du GAME OVER
-    // Est-ce que le J1 est mort ?
     bool p1_dead = (m->player.lives <= 0);
-    
-    // Est-ce que le J2 est mort (ou n'existe pas) ?
-    // CORRECTION ICI : On utilise 'num_players' pour savoir si J2 existe
     bool p2_dead = (m->num_players != 2) || (m->player2.lives <= 0);
 
-    // Le jeu s'arrête uniquement si tout le monde est mort
     if (p1_dead && p2_dead) {
         m->state = GAME_OVER;
         m->events.game_over = true;
@@ -925,7 +880,8 @@ static void player_take_damage(GameModel *m, Player *p) {
 
     p->lives--;
     m->events.player_dead = true;
-    model_spawn_explosion(m, p->pos.x, p->pos.y);
+    model_emit_explosion(m, p->pos.x, p->pos.y, 2, 255, 128, 0); // Orange
+    model_emit_shake(m, 20, 5.0f);
 
     // Vérification de la condition de défaite (Game Over)
     if (m->num_players == 1) {
@@ -981,7 +937,9 @@ static void check_collisions(GameModel *m) {
                         m->score += (m->enemies[r][c].type + 1) * 10;
                         m->enemies_alive--; 
                         m->events.alien_dead = true;
-                        model_spawn_explosion(m, ex, ey); 
+                        
+                        // Explosion Alien (Vert)
+                        model_emit_particles(m, ex, ey, 10, 255, 0, 0); 
                         model_spawn_powerup(m, ex, ey);
 
                         if(m->enemies_alive <= 0) trigger = true;
@@ -996,7 +954,7 @@ static void check_collisions(GameModel *m) {
                    py >= m->boss.pos.y && py <= m->boss.pos.y + BOSS_HEIGHT) {
                     
                     hit = true; 
-                    model_spawn_particles(m, px, py, 5, 255, 50, 50);
+                    model_emit_particles(m, px, py, 5, 255, 50, 50);
 
                     if (m->adventure->enabled) {
                         adventure_boss_take_damage(m, 1);
@@ -1007,7 +965,8 @@ static void check_collisions(GameModel *m) {
                             m->boss.alive = false; 
                             m->score += SCORE_BOSS_KILL; 
                             m->events.boss_dead = true;
-                            model_spawn_explosion(m, m->boss.pos.x + BOSS_WIDTH/2, m->boss.pos.y + BOSS_HEIGHT/2); 
+                            // Explosion Boss (Rouge intense)
+                            model_emit_explosion(m, m->boss.pos.x + BOSS_WIDTH/2, m->boss.pos.y + BOSS_HEIGHT/2, 3, 255, 0, 0);
                             trigger = true;
                         }
                     }
@@ -1028,7 +987,8 @@ static void check_collisions(GameModel *m) {
                         boss->active_minions--;
                         m->score += 50; 
                         m->events.alien_dead = true; 
-                        model_spawn_explosion(m, mx + 1.0f, my + 1.0f); 
+                        // Explosion Minion (Gris/Blanc)
+                        model_emit_explosion(m, mx + 1.0f, my + 1.0f, 1, 200, 200, 200);                        
                         hit = true;
                         goto end;
                     }
@@ -1045,7 +1005,8 @@ static void check_collisions(GameModel *m) {
                         
                         player_take_damage(m, p);
                         hit = true;
-                        model_spawn_explosion(m, px, py);
+                        // Explosion sur le joueur (Orange)
+                        model_emit_explosion(m, p->pos.x, p->pos.y, 2, 255, 128, 0);                        
                         goto end;
                     }
                 }
@@ -1061,6 +1022,7 @@ static void check_collisions(GameModel *m) {
                     
                     hit = true; 
                     player_take_damage(m, p);
+                    // Note: player_take_damage émet déjà l'explosion généralement
                     goto end;
                 }
             }
@@ -1110,7 +1072,7 @@ static void check_collisions(GameModel *m) {
     
     // Si tous les ennemis sont morts (Mode classique), passage au niveau suivant
     if (trigger && !m->adventure->enabled) {
-        if (m->mushroom_timer > 0) return; // Attente fin animation Nuke
+
         m->level++; 
         m->score += SCORE_LEVEL_COMPLETE; 
         model_reset_level(m); 
@@ -1125,7 +1087,7 @@ static void check_collisions(GameModel *m) {
 
 /**
  * @brief Boucle principale de mise à jour du modèle (appelée à chaque frame).
- * Gère l'intégralité de la logique de jeu : physique, collisions, timers, 
+ * Gère l'intégralité de la logique de jeu : physique, collisions, timers logiques, 
  * mode aventure, changements d'état.
  * * @param m Pointeur vers le modèle de jeu à mettre à jour.
  * @param current_time Timestamp actuel en millisecondes (pour la gestion du temps).
@@ -1155,20 +1117,8 @@ void model_update(GameModel *m, uint64_t current_time) {
 
     if (m->state == GAME_PAUSED) return;
 
-    // Mise à jour des timers d'effets visuels
-    if (m->flash_timer > 0) m->flash_timer--;
-    if (m->shake_timer > 0) {
-        m->shake_timer--;
-        if (m->shake_intensity > 0.0f) m->shake_intensity *= 0.92f;
-    } else {
-        m->shake_intensity = 0.0f;
-    }
-    if (m->mushroom_timer > 0) {
-         m->mushroom_timer--; 
-         if (m->mushroom_scale < 12.0f) m->mushroom_scale += (12.0f - m->mushroom_scale) * 0.05f;
-    }
 
-    // Gestion des Bonus Temporaires (Expiration)
+    // Gestion des Bonus Temporaires (Expiration logique)
     if (m->player.has_rapid_fire && current_time > m->player.rapid_fire_end) m->player.has_rapid_fire = false;
     if (m->player.has_shield && current_time > m->player.shield_end) m->player.has_shield = false;
     if (m->player.has_multi_shot && current_time > m->player.multi_shot_end) m->player.has_multi_shot = false;
@@ -1193,29 +1143,54 @@ void model_update(GameModel *m, uint64_t current_time) {
     // Mise à jour physique
     if (m->state == GAME_RUNNING || m->state == GAME_BOSS_FIGHT) {
         update_projectiles(m); 
-        check_collisions(m);
+        check_collisions(m); // Les collisions déclenchent maintenant model_emit_...
         update_powerups(m, current_time);
-        update_particles(m); 
-        update_explosions(m);
         
-        // Vérification fin de niveau
+
+        
+        bool level_cleared = false;
+
+        // 1. Détection si le niveau est terminé
         if (m->adventure->enabled) {
             const AdventureLevel *cfg = &m->adventure->current_level_config;
-            if (m->mushroom_timer > 0) return;
             if (!cfg->is_boss_level && m->enemies_alive <= 0) {
-                adventure_complete_level(m);
+                level_cleared = true;
             }
         } else {
+            // Mode Arcade classique
             if (m->state == GAME_RUNNING && m->enemies_alive <= 0) {
-                if (m->mushroom_timer > 0) return; 
-                m->level++; 
-                m->score += SCORE_LEVEL_COMPLETE; 
-                model_reset_level(m); 
-                m->events.level_complete = true;
+                level_cleared = true;
+            }
+        }
+
+        // 2. Si le niveau est vide, on gère le cooldown avant de changer
+        if (level_cleared) {
+            // Si le timer n'a pas encore démarré (il est à 0), on l'initialise
+            if (m->level_cooldown <= 0.0f) {
+                m->level_cooldown = 2.5f; // Attendre 2.5 secondes (laisser le temps aux explosions)
+            }
+
+            // On décrémente le timer (approx 60 FPS -> 0.016s par frame)
+            m->level_cooldown -= 0.016f;
+
+            // 3. SEULEMENT quand le timer est fini, on change de niveau
+            if (m->level_cooldown <= 0.0f) {
+                m->level_cooldown = 0.0f; // Reset pour le prochain niveau
+
+                if (m->adventure->enabled) {
+                    adventure_complete_level(m);
+                } else {
+                    // Mode Arcade : Passage au niveau suivant
+                    m->level++; 
+                    m->score += SCORE_LEVEL_COMPLETE; 
+                    model_reset_level(m); 
+                    m->events.level_complete = true;
+                }
             }
         }
     }
 }
+        
 
 /**
  * @brief Accesseur pour le volume global.
@@ -1708,4 +1683,9 @@ void model_clear_events(GameModel *m) {
     m->events.menu_move = false;
     m->events.menu_select = false;
     m->events.alien_move = false;
+    m->events.explosion_count = 0;
+    m->events.particle_count = 0;
+    m->events.has_shake = false;
+    m->events.has_flash = false;
+    m->events.has_mushroom = false;
 }

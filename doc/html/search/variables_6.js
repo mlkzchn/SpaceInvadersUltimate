@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['g_0',['g',['../structTrail.html#ac70eab536065eb047eab9d87e445ec8c',1,'Trail::g'],['../structGlow.html#a7da11c8ae7c906e22e1456531f225673',1,'Glow::g'],['../structParticle.html#a490a1f959ff769395c3c90a9b2d5f758',1,'Particle::g']]],
+  ['g_0',['g',['../structTrail.html#ac70eab536065eb047eab9d87e445ec8c',1,'Trail::g'],['../structVisualParticle.html#a658004f86bf1f59e90da49b4e637fb8d',1,'VisualParticle::g'],['../structGlow.html#a7da11c8ae7c906e22e1456531f225673',1,'Glow::g'],['../structExplosionEvent.html#a247e36933b9c4cb03e4b916ea27e6e17',1,'ExplosionEvent::g'],['../structParticleEvent.html#adefd57bed084f4940804afa4a8036d93',1,'ParticleEvent::g'],['../structFlashEvent.html#ad813b5c7346c0f3d359cd2f7c23d44cd',1,'FlashEvent::g']]],
   ['game_5fcompleted_1',['game_completed',['../structAdventureProgress.html#aa65245fca5de155d93ac2e59eec2667c',1,'AdventureProgress']]],
   ['game_5fover_2',['game_over',['../structGameEvents.html#a1fd228ba8dcc1d9e93b36e6751dcd96e',1,'GameEvents']]],
   ['game_5fstart_5ftime_3',['game_start_time',['../structGameModel.html#a3ce068fafb10ce8253d5d8c3bdfa9d49',1,'GameModel']]],

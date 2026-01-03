@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['r_0',['r',['../structTrail.html#a1e786f7dbd1d80aa57204c6976797610',1,'Trail::r'],['../structGlow.html#a924adf206af9c7d2dd69880fb7cda551',1,'Glow::r'],['../structMoonFeature.html#ad47e52159b4c8f193c46c13a3c7a5392',1,'MoonFeature::r'],['../structParticle.html#aa37d95166108af754c42a66c8126bebc',1,'Particle::r']]],
+  ['r_0',['r',['../structTrail.html#a1e786f7dbd1d80aa57204c6976797610',1,'Trail::r'],['../structVisualParticle.html#a59d38d957565f4024004c1c9bd65d5f2',1,'VisualParticle::r'],['../structGlow.html#a924adf206af9c7d2dd69880fb7cda551',1,'Glow::r'],['../structMoonFeature.html#ad47e52159b4c8f193c46c13a3c7a5392',1,'MoonFeature::r'],['../structExplosionEvent.html#a7796a295f0b3d5b429d6b28ea354866b',1,'ExplosionEvent::r'],['../structParticleEvent.html#a9392892593d7af49a5b5122a1e7d6aab',1,'ParticleEvent::r'],['../structFlashEvent.html#afa26d9a677f7c5907609ac2b0ef6a84a',1,'FlashEvent::r']]],
   ['radius_1',['radius',['../structGlow.html#ac2b9f9e33ca335236b3676a3fbb41617',1,'Glow']]],
   ['rapid_5ffire_5fend_2',['rapid_fire_end',['../structPlayer.html#af9eaf31304600b988d98fc0d4834bb37',1,'Player']]],
   ['render_3',['render',['../structView.html#a134cd828d2882b13c3f850aadb39a6ed',1,'View']]],

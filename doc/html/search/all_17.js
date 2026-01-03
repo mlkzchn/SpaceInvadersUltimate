@@ -4,7 +4,7 @@ var searchData=
   ['terminal_20ncurses_1',['Pour la version Terminal (Ncurses)',['../index.html#autotoc_md19',1,'']]],
   ['tests_20mémoire_20manette_2',['Optionnel : Tests mémoire, manette,...',['../index.html#autotoc_md22',1,'']]],
   ['text_5falpha_3',['text_alpha',['../structSpaceCinematic.html#a690dba07da603c38bf48c0ad263a474c',1,'SpaceCinematic']]],
-  ['timer_4',['timer',['../structExplosion.html#af20f202e89342f5f66fc1c9b413d345f',1,'Explosion']]],
+  ['timer_4',['timer',['../structVisualExplosion.html#a44552186bdd7e72e887c7258cfa0a0c7',1,'VisualExplosion']]],
   ['timer_5fability_5',['timer_ability',['../structAdventureBoss.html#a758b3490e6d8fd643047d28aad7e7124',1,'AdventureBoss']]],
   ['title_6',['title',['../structSpaceCinematic.html#abeb970372db7d09d5e74e6d4d223f447',1,'SpaceCinematic']]],
   ['to_5fworld_7',['to_world',['../structWorldTransition.html#a26b1f2549dc20bfdbca00fc673291c88',1,'WorldTransition']]],

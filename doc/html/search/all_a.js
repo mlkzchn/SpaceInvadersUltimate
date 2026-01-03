@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['g_0',['g',['../structTrail.html#ac70eab536065eb047eab9d87e445ec8c',1,'Trail::g'],['../structGlow.html#a7da11c8ae7c906e22e1456531f225673',1,'Glow::g'],['../structParticle.html#a490a1f959ff769395c3c90a9b2d5f758',1,'Particle::g']]],
+  ['g_0',['g',['../structTrail.html#ac70eab536065eb047eab9d87e445ec8c',1,'Trail::g'],['../structVisualParticle.html#a658004f86bf1f59e90da49b4e637fb8d',1,'VisualParticle::g'],['../structGlow.html#a7da11c8ae7c906e22e1456531f225673',1,'Glow::g'],['../structExplosionEvent.html#a247e36933b9c4cb03e4b916ea27e6e17',1,'ExplosionEvent::g'],['../structParticleEvent.html#adefd57bed084f4940804afa4a8036d93',1,'ParticleEvent::g'],['../structFlashEvent.html#ad813b5c7346c0f3d359cd2f7c23d44cd',1,'FlashEvent::g']]],
   ['game_5fadventure_5fselect_1',['GAME_ADVENTURE_SELECT',['../config_8h.html#a7899b65f1ea0f655e4bbf8d2a5714285a9f3ff2334c9898b0885720cd0a72340f',1,'config.h']]],
   ['game_5fboss_5ffight_2',['GAME_BOSS_FIGHT',['../config_8h.html#a7899b65f1ea0f655e4bbf8d2a5714285a6059fa6a14b0359b63e8bdf38a71b00c',1,'config.h']]],
   ['game_5fcompleted_3',['game_completed',['../structAdventureProgress.html#aa65245fca5de155d93ac2e59eec2667c',1,'AdventureProgress']]],

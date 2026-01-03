@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['ncursesdata_0',['NCursesData',['../structNCursesData.html',1,'']]],
-  ['ncurseskeybindings_1',['NCursesKeyBindings',['../structNCursesKeyBindings.html',1,'']]]
+  ['mooncrater_0',['MoonCrater',['../structMoonCrater.html',1,'']]],
+  ['moonfeature_1',['MoonFeature',['../structMoonFeature.html',1,'']]],
+  ['mushroomevent_2',['MushroomEvent',['../structMushroomEvent.html',1,'']]]
 ];

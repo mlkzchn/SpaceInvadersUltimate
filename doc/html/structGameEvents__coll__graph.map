@@ -1,0 +1,13 @@
+<map id="GameEvents" name="GameEvents">
+<area shape="rect" id="Node000001" title="Liste des événements survenus durant la frame courante. Utilisé par la Vue et l&#39;Audio pour déclencher..." alt="" coords="279,93,385,119"/>
+<area shape="rect" id="Node000002" href="$structExplosionEvent.html" title="Événement d&#39;explosion transitoire (envoyé à la vue)" alt="" coords="5,5,128,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,35,168,67,225,83,280,94,279,100,224,88,166,72,97,40"/>
+<area shape="rect" id="Node000003" href="$structParticleEvent.html" title="Événement de particules transitoire." alt="" coords="152,5,259,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="230,38,267,67,309,91,306,95,264,72,226,42"/>
+<area shape="rect" id="Node000004" href="$structShakeEvent.html" title="Événement de secousse caméra." alt="" coords="283,5,381,31"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="335,45,335,93,329,93,329,45"/>
+<area shape="rect" id="Node000005" href="$structFlashEvent.html" title="Événement de flash blanc sur l&#39;écran." alt="" coords="406,5,501,31"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="427,41,350,95,347,91,424,37"/>
+<area shape="rect" id="Node000006" href="$structMushroomEvent.html" title="Événement de champignon nucléaire." alt="" coords="525,5,653,31"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="544,38,441,72,368,96,366,91,439,67,542,32"/>
+</map>

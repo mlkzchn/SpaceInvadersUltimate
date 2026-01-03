@@ -29,6 +29,10 @@ Include dependency graph for view\+\_\+sdl.\+c\+:
 \item 
 struct \mbox{\hyperlink{structTrail}{Trail}}
 \begin{DoxyCompactList}\small\item\em Structure pour une traînée de particule. Utilisée pour créer des effets de mouvement fluides. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structVisualParticle}{Visual\+Particle}}
+\item 
+struct \mbox{\hyperlink{structVisualExplosion}{Visual\+Explosion}}
+\item 
 struct \mbox{\hyperlink{structGlow}{Glow}}
 \begin{DoxyCompactList}\small\item\em Structure pour un effet de lueur (\doxylink{structGlow}{Glow}) autour des objets. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structStar}{Star}}
@@ -45,6 +49,10 @@ struct \mbox{\hyperlink{structMoonFeature}{Moon\+Feature}}
 \begin{DoxyCompactItemize}
 \item 
 \#define \mbox{\hyperlink{view__sdl_8c_a4fc750d2070de67ed5d7262eaadf4c3a}{MAX\+\_\+\+TRAILS}}~500
+\item 
+\#define \mbox{\hyperlink{view__sdl_8c_a13058eacd583d1069c56c575e78f62ae}{MAX\+\_\+\+VISUAL\+\_\+\+PARTICLES}}~1000
+\item 
+\#define \mbox{\hyperlink{view__sdl_8c_a4c5006378176cc3e7899405f6cbbe724}{MAX\+\_\+\+VISUAL\+\_\+\+EXPLOSIONS}}~50
 \item 
 \#define \mbox{\hyperlink{view__sdl_8c_a6a422324575f083eb85642563d55b38e}{MAX\+\_\+\+GLOWS}}~100
 \item 
@@ -84,6 +92,18 @@ Implémentation de la Vue graphique avec SDL3. Gère le rendu haute définition,
 \index{MAX\_TRAILS@{MAX\_TRAILS}!view\_sdl.c@{view\_sdl.c}}
 \doxysubsubsection{\texorpdfstring{MAX\_TRAILS}{MAX\_TRAILS}}
 {\footnotesize\ttfamily \#define MAX\+\_\+\+TRAILS~500}
+
+\Hypertarget{view__sdl_8c_a4c5006378176cc3e7899405f6cbbe724}\label{view__sdl_8c_a4c5006378176cc3e7899405f6cbbe724} 
+\index{view\_sdl.c@{view\_sdl.c}!MAX\_VISUAL\_EXPLOSIONS@{MAX\_VISUAL\_EXPLOSIONS}}
+\index{MAX\_VISUAL\_EXPLOSIONS@{MAX\_VISUAL\_EXPLOSIONS}!view\_sdl.c@{view\_sdl.c}}
+\doxysubsubsection{\texorpdfstring{MAX\_VISUAL\_EXPLOSIONS}{MAX\_VISUAL\_EXPLOSIONS}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+VISUAL\+\_\+\+EXPLOSIONS~50}
+
+\Hypertarget{view__sdl_8c_a13058eacd583d1069c56c575e78f62ae}\label{view__sdl_8c_a13058eacd583d1069c56c575e78f62ae} 
+\index{view\_sdl.c@{view\_sdl.c}!MAX\_VISUAL\_PARTICLES@{MAX\_VISUAL\_PARTICLES}}
+\index{MAX\_VISUAL\_PARTICLES@{MAX\_VISUAL\_PARTICLES}!view\_sdl.c@{view\_sdl.c}}
+\doxysubsubsection{\texorpdfstring{MAX\_VISUAL\_PARTICLES}{MAX\_VISUAL\_PARTICLES}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+VISUAL\+\_\+\+PARTICLES~1000}
 
 \Hypertarget{view__sdl_8c_a3d64e02a909639b0d9d38b20f6ac45de}\label{view__sdl_8c_a3d64e02a909639b0d9d38b20f6ac45de} 
 \index{view\_sdl.c@{view\_sdl.c}!NUM\_STARS@{NUM\_STARS}}

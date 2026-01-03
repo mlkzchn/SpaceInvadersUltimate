@@ -34,20 +34,6 @@ Collaboration diagram for Game\+Model\+:
 \item 
 int \mbox{\hyperlink{structGameModel_ae472a3544c9cf0c0dd8fd2c21c3385c9}{num\+\_\+players}}
 \item 
-\mbox{\hyperlink{structExplosion}{Explosion}} \mbox{\hyperlink{structGameModel_acb6ac05ed48554ea5075d4c87f9e6038}{explosions}} \mbox{[}\mbox{\hyperlink{config_8h_a6c82cf7ac9ed0c4e5551f7722e87bc99}{MAX\+\_\+\+EXPLOSIONS}}\mbox{]}
-\item 
-\mbox{\hyperlink{structParticle}{Particle}} \mbox{\hyperlink{structGameModel_a464d4d303dc80fc87cd5b8a48981bc3f}{particles}} \mbox{[}\mbox{\hyperlink{config_8h_a43b318e80d2457f5ce3e00a6cf1543c8}{MAX\+\_\+\+PARTICLES}}\mbox{]}
-\item 
-int \mbox{\hyperlink{structGameModel_aa786dd15a25853bcd4e142f78bf69ea5}{flash\+\_\+timer}}
-\item 
-int \mbox{\hyperlink{structGameModel_af41e667f27f760f511ffb8b8d12d6509}{shake\+\_\+timer}}
-\item 
-float \mbox{\hyperlink{structGameModel_a08e3a20a99af6c4988821cb97c1b3362}{shake\+\_\+intensity}}
-\item 
-int \mbox{\hyperlink{structGameModel_a141ed72e7e83b608f8189c3514bec44e}{mushroom\+\_\+timer}}
-\item 
-float \mbox{\hyperlink{structGameModel_a2799c85f76b88328222b99bea90e0077}{mushroom\+\_\+scale}}
-\item 
 \mbox{\hyperlink{structPowerUp}{Power\+Up}} \mbox{\hyperlink{structGameModel_a47d62f33553292405deefa488d0d64a0}{powerups}} \mbox{[}\mbox{\hyperlink{config_8h_a5b4072f66deed0b4ee1f710541cd75b5}{MAX\+\_\+\+POWERUPS}}\mbox{]}
 \item 
 \mbox{\hyperlink{structBoss}{Boss}} \mbox{\hyperlink{structGameModel_ac320024aea5d4bb4ed0d0e325ee88b1a}{boss}}
@@ -55,6 +41,8 @@ float \mbox{\hyperlink{structGameModel_a2799c85f76b88328222b99bea90e0077}{mushro
 \mbox{\hyperlink{structGameEvents}{Game\+Events}} \mbox{\hyperlink{structGameModel_aff52315b1a000b650e3c1223958b963e}{events}}
 \item 
 \mbox{\hyperlink{structGameStats}{Game\+Stats}} \mbox{\hyperlink{structGameModel_ae4d5bb8cf6b7a82cb1d6ea5904c6d1a5}{stats}}
+\item 
+float \mbox{\hyperlink{structGameModel_a8be816ef87c567d56471ec8f99e4bfb5}{level\+\_\+cooldown}}
 \item 
 int \mbox{\hyperlink{structGameModel_a1992b7ef0f4a923278a61dce8d43992c}{score}}
 \item 
@@ -160,19 +148,7 @@ Pointeur vers les données du mode Aventure \Hypertarget{structGameModel_ac32002
 \doxysubsubsection{\texorpdfstring{events}{events}}
 {\footnotesize\ttfamily \mbox{\hyperlink{structGameEvents}{Game\+Events}} Game\+Model\+::events}
 
-Flags d\textquotesingle{}événements pour l\textquotesingle{}audio/vue \Hypertarget{structGameModel_acb6ac05ed48554ea5075d4c87f9e6038}\label{structGameModel_acb6ac05ed48554ea5075d4c87f9e6038} 
-\index{GameModel@{GameModel}!explosions@{explosions}}
-\index{explosions@{explosions}!GameModel@{GameModel}}
-\doxysubsubsection{\texorpdfstring{explosions}{explosions}}
-{\footnotesize\ttfamily \mbox{\hyperlink{structExplosion}{Explosion}} Game\+Model\+::explosions\mbox{[}\mbox{\hyperlink{config_8h_a6c82cf7ac9ed0c4e5551f7722e87bc99}{MAX\+\_\+\+EXPLOSIONS}}\mbox{]}}
-
-\Hypertarget{structGameModel_aa786dd15a25853bcd4e142f78bf69ea5}\label{structGameModel_aa786dd15a25853bcd4e142f78bf69ea5} 
-\index{GameModel@{GameModel}!flash\_timer@{flash\_timer}}
-\index{flash\_timer@{flash\_timer}!GameModel@{GameModel}}
-\doxysubsubsection{\texorpdfstring{flash\_timer}{flash\_timer}}
-{\footnotesize\ttfamily int Game\+Model\+::flash\+\_\+timer}
-
-\Hypertarget{structGameModel_a3ce068fafb10ce8253d5d8c3bdfa9d49}\label{structGameModel_a3ce068fafb10ce8253d5d8c3bdfa9d49} 
+Flags d\textquotesingle{}événements pour l\textquotesingle{}audio/vue \Hypertarget{structGameModel_a3ce068fafb10ce8253d5d8c3bdfa9d49}\label{structGameModel_a3ce068fafb10ce8253d5d8c3bdfa9d49} 
 \index{GameModel@{GameModel}!game\_start\_time@{game\_start\_time}}
 \index{game\_start\_time@{game\_start\_time}!GameModel@{GameModel}}
 \doxysubsubsection{\texorpdfstring{game\_start\_time}{game\_start\_time}}
@@ -202,6 +178,12 @@ Flags d\textquotesingle{}événements pour l\textquotesingle{}audio/vue \Hyperta
 \doxysubsubsection{\texorpdfstring{level}{level}}
 {\footnotesize\ttfamily int Game\+Model\+::level}
 
+\Hypertarget{structGameModel_a8be816ef87c567d56471ec8f99e4bfb5}\label{structGameModel_a8be816ef87c567d56471ec8f99e4bfb5} 
+\index{GameModel@{GameModel}!level\_cooldown@{level\_cooldown}}
+\index{level\_cooldown@{level\_cooldown}!GameModel@{GameModel}}
+\doxysubsubsection{\texorpdfstring{level\_cooldown}{level\_cooldown}}
+{\footnotesize\ttfamily float Game\+Model\+::level\+\_\+cooldown}
+
 \Hypertarget{structGameModel_ae2314f48d8d5022b7eda74dca4275590}\label{structGameModel_ae2314f48d8d5022b7eda74dca4275590} 
 \index{GameModel@{GameModel}!menu\_selection@{menu\_selection}}
 \index{menu\_selection@{menu\_selection}!GameModel@{GameModel}}
@@ -214,31 +196,13 @@ Index de l\textquotesingle{}option sélectionnée dans le menu \Hypertarget{stru
 \doxysubsubsection{\texorpdfstring{mode\_2D}{mode\_2D}}
 {\footnotesize\ttfamily bool Game\+Model\+::mode\+\_\+2D}
 
-false = Classique, true = Mouvements libres XY \Hypertarget{structGameModel_a2799c85f76b88328222b99bea90e0077}\label{structGameModel_a2799c85f76b88328222b99bea90e0077} 
-\index{GameModel@{GameModel}!mushroom\_scale@{mushroom\_scale}}
-\index{mushroom\_scale@{mushroom\_scale}!GameModel@{GameModel}}
-\doxysubsubsection{\texorpdfstring{mushroom\_scale}{mushroom\_scale}}
-{\footnotesize\ttfamily float Game\+Model\+::mushroom\+\_\+scale}
-
-\Hypertarget{structGameModel_a141ed72e7e83b608f8189c3514bec44e}\label{structGameModel_a141ed72e7e83b608f8189c3514bec44e} 
-\index{GameModel@{GameModel}!mushroom\_timer@{mushroom\_timer}}
-\index{mushroom\_timer@{mushroom\_timer}!GameModel@{GameModel}}
-\doxysubsubsection{\texorpdfstring{mushroom\_timer}{mushroom\_timer}}
-{\footnotesize\ttfamily int Game\+Model\+::mushroom\+\_\+timer}
-
-\Hypertarget{structGameModel_ae472a3544c9cf0c0dd8fd2c21c3385c9}\label{structGameModel_ae472a3544c9cf0c0dd8fd2c21c3385c9} 
+false = Classique, true = Mouvements libres XY \Hypertarget{structGameModel_ae472a3544c9cf0c0dd8fd2c21c3385c9}\label{structGameModel_ae472a3544c9cf0c0dd8fd2c21c3385c9} 
 \index{GameModel@{GameModel}!num\_players@{num\_players}}
 \index{num\_players@{num\_players}!GameModel@{GameModel}}
 \doxysubsubsection{\texorpdfstring{num\_players}{num\_players}}
 {\footnotesize\ttfamily int Game\+Model\+::num\+\_\+players}
 
-1 ou 2 \Hypertarget{structGameModel_a464d4d303dc80fc87cd5b8a48981bc3f}\label{structGameModel_a464d4d303dc80fc87cd5b8a48981bc3f} 
-\index{GameModel@{GameModel}!particles@{particles}}
-\index{particles@{particles}!GameModel@{GameModel}}
-\doxysubsubsection{\texorpdfstring{particles}{particles}}
-{\footnotesize\ttfamily \mbox{\hyperlink{structParticle}{Particle}} Game\+Model\+::particles\mbox{[}\mbox{\hyperlink{config_8h_a43b318e80d2457f5ce3e00a6cf1543c8}{MAX\+\_\+\+PARTICLES}}\mbox{]}}
-
-\Hypertarget{structGameModel_a6c9ffd6fe5eb8ad3515be604b3f0f8c6}\label{structGameModel_a6c9ffd6fe5eb8ad3515be604b3f0f8c6} 
+1 ou 2 \Hypertarget{structGameModel_a6c9ffd6fe5eb8ad3515be604b3f0f8c6}\label{structGameModel_a6c9ffd6fe5eb8ad3515be604b3f0f8c6} 
 \index{GameModel@{GameModel}!player@{player}}
 \index{player@{player}!GameModel@{GameModel}}
 \doxysubsubsection{\texorpdfstring{player}{player}}
@@ -267,18 +231,6 @@ Second joueur (si num\+\_\+players \texorpdfstring{$>$}{>} 1) \Hypertarget{struc
 \index{score@{score}!GameModel@{GameModel}}
 \doxysubsubsection{\texorpdfstring{score}{score}}
 {\footnotesize\ttfamily int Game\+Model\+::score}
-
-\Hypertarget{structGameModel_a08e3a20a99af6c4988821cb97c1b3362}\label{structGameModel_a08e3a20a99af6c4988821cb97c1b3362} 
-\index{GameModel@{GameModel}!shake\_intensity@{shake\_intensity}}
-\index{shake\_intensity@{shake\_intensity}!GameModel@{GameModel}}
-\doxysubsubsection{\texorpdfstring{shake\_intensity}{shake\_intensity}}
-{\footnotesize\ttfamily float Game\+Model\+::shake\+\_\+intensity}
-
-\Hypertarget{structGameModel_af41e667f27f760f511ffb8b8d12d6509}\label{structGameModel_af41e667f27f760f511ffb8b8d12d6509} 
-\index{GameModel@{GameModel}!shake\_timer@{shake\_timer}}
-\index{shake\_timer@{shake\_timer}!GameModel@{GameModel}}
-\doxysubsubsection{\texorpdfstring{shake\_timer}{shake\_timer}}
-{\footnotesize\ttfamily int Game\+Model\+::shake\+\_\+timer}
 
 \Hypertarget{structGameModel_adfe93653f65008399e8501912ece6a7b}\label{structGameModel_adfe93653f65008399e8501912ece6a7b} 
 \index{GameModel@{GameModel}!shields@{shields}}

@@ -9,6 +9,16 @@ Liste des événements survenus durant la frame courante. Utilisé par la Vue et
 
 {\ttfamily \#include $<$model.\+h$>$}
 
+
+
+Collaboration diagram for Game\+Events\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structGameEvents__coll__graph}
+\end{center}
+\end{figure}
 \doxysubsubsection*{Data Fields}
 \begin{DoxyCompactItemize}
 \item 
@@ -49,6 +59,26 @@ bool \mbox{\hyperlink{structGameEvents_a98bb095f4ec21ff0af2c963d0fa61934}{menu\+
 bool \mbox{\hyperlink{structGameEvents_a171d70838e2c6c6a66a6b7ea1d558832}{menu\+\_\+select}}
 \item 
 bool \mbox{\hyperlink{structGameEvents_add1eb4b6c103bbc187bf0a5ecd5a1750}{alien\+\_\+move}}
+\item 
+\mbox{\hyperlink{structExplosionEvent}{Explosion\+Event}} \mbox{\hyperlink{structGameEvents_a470e596f8edf96febea7df5c6b2d98d1}{explosions}} \mbox{[}20\mbox{]}
+\item 
+int \mbox{\hyperlink{structGameEvents_a1e5e10c0f98e5f50b8d0b8bad28724b1}{explosion\+\_\+count}}
+\item 
+\mbox{\hyperlink{structParticleEvent}{Particle\+Event}} \mbox{\hyperlink{structGameEvents_a5af8a7b2633864df843e18c63692de3e}{particles}} \mbox{[}20\mbox{]}
+\item 
+int \mbox{\hyperlink{structGameEvents_a346ba382f9e8a835fac51e4f9f6c788d}{particle\+\_\+count}}
+\item 
+\mbox{\hyperlink{structShakeEvent}{Shake\+Event}} \mbox{\hyperlink{structGameEvents_a10164e373103d84a9fb88c0061ce01bf}{shake}}
+\item 
+bool \mbox{\hyperlink{structGameEvents_af7b6074a15edcfcb846da03268cd04f1}{has\+\_\+shake}}
+\item 
+\mbox{\hyperlink{structFlashEvent}{Flash\+Event}} \mbox{\hyperlink{structGameEvents_a168fe476648c902a0bbd5ccac596361f}{flash}}
+\item 
+bool \mbox{\hyperlink{structGameEvents_a15a059f58c359e097388a73ad1857fb9}{has\+\_\+flash}}
+\item 
+\mbox{\hyperlink{structMushroomEvent}{Mushroom\+Event}} \mbox{\hyperlink{structGameEvents_aedb7f1d36333d2b04a3f9604f5446f62}{mushroom}}
+\item 
+bool \mbox{\hyperlink{structGameEvents_a06005fe66239aaddd66830da2f9e5bee}{has\+\_\+mushroom}}
 \end{DoxyCompactItemize}
 
 
@@ -74,11 +104,47 @@ Liste des événements survenus durant la frame courante. Utilisé par la Vue et
 \doxysubsubsection{\texorpdfstring{boss\_dead}{boss\_dead}}
 {\footnotesize\ttfamily bool Game\+Events\+::boss\+\_\+dead}
 
+\Hypertarget{structGameEvents_a1e5e10c0f98e5f50b8d0b8bad28724b1}\label{structGameEvents_a1e5e10c0f98e5f50b8d0b8bad28724b1} 
+\index{GameEvents@{GameEvents}!explosion\_count@{explosion\_count}}
+\index{explosion\_count@{explosion\_count}!GameEvents@{GameEvents}}
+\doxysubsubsection{\texorpdfstring{explosion\_count}{explosion\_count}}
+{\footnotesize\ttfamily int Game\+Events\+::explosion\+\_\+count}
+
+\Hypertarget{structGameEvents_a470e596f8edf96febea7df5c6b2d98d1}\label{structGameEvents_a470e596f8edf96febea7df5c6b2d98d1} 
+\index{GameEvents@{GameEvents}!explosions@{explosions}}
+\index{explosions@{explosions}!GameEvents@{GameEvents}}
+\doxysubsubsection{\texorpdfstring{explosions}{explosions}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structExplosionEvent}{Explosion\+Event}} Game\+Events\+::explosions\mbox{[}20\mbox{]}}
+
+\Hypertarget{structGameEvents_a168fe476648c902a0bbd5ccac596361f}\label{structGameEvents_a168fe476648c902a0bbd5ccac596361f} 
+\index{GameEvents@{GameEvents}!flash@{flash}}
+\index{flash@{flash}!GameEvents@{GameEvents}}
+\doxysubsubsection{\texorpdfstring{flash}{flash}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structFlashEvent}{Flash\+Event}} Game\+Events\+::flash}
+
 \Hypertarget{structGameEvents_a1fd228ba8dcc1d9e93b36e6751dcd96e}\label{structGameEvents_a1fd228ba8dcc1d9e93b36e6751dcd96e} 
 \index{GameEvents@{GameEvents}!game\_over@{game\_over}}
 \index{game\_over@{game\_over}!GameEvents@{GameEvents}}
 \doxysubsubsection{\texorpdfstring{game\_over}{game\_over}}
 {\footnotesize\ttfamily bool Game\+Events\+::game\+\_\+over}
+
+\Hypertarget{structGameEvents_a15a059f58c359e097388a73ad1857fb9}\label{structGameEvents_a15a059f58c359e097388a73ad1857fb9} 
+\index{GameEvents@{GameEvents}!has\_flash@{has\_flash}}
+\index{has\_flash@{has\_flash}!GameEvents@{GameEvents}}
+\doxysubsubsection{\texorpdfstring{has\_flash}{has\_flash}}
+{\footnotesize\ttfamily bool Game\+Events\+::has\+\_\+flash}
+
+\Hypertarget{structGameEvents_a06005fe66239aaddd66830da2f9e5bee}\label{structGameEvents_a06005fe66239aaddd66830da2f9e5bee} 
+\index{GameEvents@{GameEvents}!has\_mushroom@{has\_mushroom}}
+\index{has\_mushroom@{has\_mushroom}!GameEvents@{GameEvents}}
+\doxysubsubsection{\texorpdfstring{has\_mushroom}{has\_mushroom}}
+{\footnotesize\ttfamily bool Game\+Events\+::has\+\_\+mushroom}
+
+\Hypertarget{structGameEvents_af7b6074a15edcfcb846da03268cd04f1}\label{structGameEvents_af7b6074a15edcfcb846da03268cd04f1} 
+\index{GameEvents@{GameEvents}!has\_shake@{has\_shake}}
+\index{has\_shake@{has\_shake}!GameEvents@{GameEvents}}
+\doxysubsubsection{\texorpdfstring{has\_shake}{has\_shake}}
+{\footnotesize\ttfamily bool Game\+Events\+::has\+\_\+shake}
 
 \Hypertarget{structGameEvents_ae61a5c92bf76685e65609f1517867f69}\label{structGameEvents_ae61a5c92bf76685e65609f1517867f69} 
 \index{GameEvents@{GameEvents}!level\_complete@{level\_complete}}
@@ -97,6 +163,24 @@ Liste des événements survenus durant la frame courante. Utilisé par la Vue et
 \index{menu\_select@{menu\_select}!GameEvents@{GameEvents}}
 \doxysubsubsection{\texorpdfstring{menu\_select}{menu\_select}}
 {\footnotesize\ttfamily bool Game\+Events\+::menu\+\_\+select}
+
+\Hypertarget{structGameEvents_aedb7f1d36333d2b04a3f9604f5446f62}\label{structGameEvents_aedb7f1d36333d2b04a3f9604f5446f62} 
+\index{GameEvents@{GameEvents}!mushroom@{mushroom}}
+\index{mushroom@{mushroom}!GameEvents@{GameEvents}}
+\doxysubsubsection{\texorpdfstring{mushroom}{mushroom}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structMushroomEvent}{Mushroom\+Event}} Game\+Events\+::mushroom}
+
+\Hypertarget{structGameEvents_a346ba382f9e8a835fac51e4f9f6c788d}\label{structGameEvents_a346ba382f9e8a835fac51e4f9f6c788d} 
+\index{GameEvents@{GameEvents}!particle\_count@{particle\_count}}
+\index{particle\_count@{particle\_count}!GameEvents@{GameEvents}}
+\doxysubsubsection{\texorpdfstring{particle\_count}{particle\_count}}
+{\footnotesize\ttfamily int Game\+Events\+::particle\+\_\+count}
+
+\Hypertarget{structGameEvents_a5af8a7b2633864df843e18c63692de3e}\label{structGameEvents_a5af8a7b2633864df843e18c63692de3e} 
+\index{GameEvents@{GameEvents}!particles@{particles}}
+\index{particles@{particles}!GameEvents@{GameEvents}}
+\doxysubsubsection{\texorpdfstring{particles}{particles}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structParticleEvent}{Particle\+Event}} Game\+Events\+::particles\mbox{[}20\mbox{]}}
 
 \Hypertarget{structGameEvents_aa2d3405ab06ee2f163af922751f99490}\label{structGameEvents_aa2d3405ab06ee2f163af922751f99490} 
 \index{GameEvents@{GameEvents}!pickup\_life@{pickup\_life}}
@@ -145,6 +229,12 @@ Liste des événements survenus durant la frame courante. Utilisé par la Vue et
 \index{player\_dead@{player\_dead}!GameEvents@{GameEvents}}
 \doxysubsubsection{\texorpdfstring{player\_dead}{player\_dead}}
 {\footnotesize\ttfamily bool Game\+Events\+::player\+\_\+dead}
+
+\Hypertarget{structGameEvents_a10164e373103d84a9fb88c0061ce01bf}\label{structGameEvents_a10164e373103d84a9fb88c0061ce01bf} 
+\index{GameEvents@{GameEvents}!shake@{shake}}
+\index{shake@{shake}!GameEvents@{GameEvents}}
+\doxysubsubsection{\texorpdfstring{shake}{shake}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structShakeEvent}{Shake\+Event}} Game\+Events\+::shake}
 
 \Hypertarget{structGameEvents_a6e816c409a9a4dc44382b488a12f5dc5}\label{structGameEvents_a6e816c409a9a4dc44382b488a12f5dc5} 
 \index{GameEvents@{GameEvents}!shoot\_alien@{shoot\_alien}}

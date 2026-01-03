@@ -41,7 +41,7 @@ typedef enum {
     BOSS_COMMANDER, /**< Le Commandant : Premier boss */
     BOSS_EXTRACTOR, /**< L'Extracteur. */
     BOSS_DESTROYER, /**< Le Destructeur */
-    BOSS_GUARDIAN,  /**< Le Gardien : Protège le portail avec des boucliers. */
+    BOSS_GUARDIAN,  /**< Le Gardien : Protège le portail . */
     BOSS_EMPEROR    /**< L'Empereur : Boss final utilisant toutes les capacités. */
 } BossType;
 

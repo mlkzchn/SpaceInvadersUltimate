@@ -82,15 +82,19 @@ Collaboration diagram for SDLData:</div>
 <div class="dyncontent">
 <div class="center"><img src="structSDLData__coll__graph.png" border="0" usemap="#aSDLData_coll__map" alt="Collaboration graph"/></div>
 <map name="aSDLData_coll__map" id="aSDLData_coll__map">
-<area shape="rect" title="Structure principale contenant les données SDL. Stockée dans view&#45;&gt;data pour accès persistant." alt="" coords="101,93,179,119"/>
+<area shape="rect" title="Structure principale contenant les données SDL. Stockée dans view&#45;&gt;data pour accès persistant." alt="" coords="190,93,269,119"/>
 <area shape="rect" href="structStar.html" title="Structure pour une étoile de l&#39;arrière&#45;plan (Parallax)." alt="" coords="5,5,53,31"/>
-<area shape="poly" title=" " alt="" coords="44,41,66,67,85,81,107,91,104,96,83,85,62,71,40,44"/>
+<area shape="poly" title=" " alt="" coords="53,37,97,67,144,85,190,96,189,101,143,90,95,72,50,42"/>
 <area shape="rect" href="structTrail.html" title="Structure pour une traînée de particule. Utilisée pour créer des effets de mouvement fluides." alt="" coords="78,5,127,31"/>
-<area shape="poly" title=" " alt="" coords="107,44,114,68,131,92,126,95,110,70,102,45"/>
+<area shape="poly" title=" " alt="" coords="124,38,159,67,203,91,200,96,156,72,121,42"/>
 <area shape="rect" href="structGlow.html" title="Structure pour un effet de lueur (Glow) autour des objets." alt="" coords="151,5,206,31"/>
-<area shape="poly" title=" " alt="" coords="170,44,148,94,143,92,165,42"/>
+<area shape="poly" title=" " alt="" coords="195,41,225,91,220,94,190,44"/>
 <area shape="rect" href="structKeyBindings.html" title="Mapping des touches pour l&#39;interface SDL. Stocke les Scancodes SDL sous forme d&#39;entiers (int) pour év..." alt="" coords="230,5,333,31"/>
-<area shape="poly" title=" " alt="" coords="257,41,211,72,166,95,164,91,208,67,254,36"/>
+<area shape="poly" title=" " alt="" coords="270,44,254,71,239,94,235,92,250,68,265,42"/>
+<area shape="rect" href="structVisualParticle.html" title=" " alt="" coords="357,5,467,31"/>
+<area shape="poly" title=" " alt="" coords="392,42,349,72,309,88,269,99,268,94,307,83,347,67,389,38"/>
+<area shape="rect" href="structVisualExplosion.html" title=" " alt="" coords="492,5,617,31"/>
+<area shape="poly" title=" " alt="" coords="520,39,481,56,437,72,347,92,269,103,268,98,346,87,435,67,479,51,518,34"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -122,10 +126,72 @@ Data Fields</h2></td></tr>
 <tr class="separator:a10ee231b310b5e4380ee2ee0d2962c47"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3f7a489b12425c7a63dedc314b6c1263" id="r_a3f7a489b12425c7a63dedc314b6c1263"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSDLData.html#a3f7a489b12425c7a63dedc314b6c1263">keybind_ready</a></td></tr>
 <tr class="separator:a3f7a489b12425c7a63dedc314b6c1263"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2cb444520f8989fbf530da7a73d58489" id="r_a2cb444520f8989fbf530da7a73d58489"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structVisualParticle.html">VisualParticle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSDLData.html#a2cb444520f8989fbf530da7a73d58489">particles</a> [<a class="el" href="view__sdl_8c.html#a13058eacd583d1069c56c575e78f62ae">MAX_VISUAL_PARTICLES</a>]</td></tr>
+<tr class="separator:a2cb444520f8989fbf530da7a73d58489"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60ecd5f17709c12754dc8320253d352c" id="r_a60ecd5f17709c12754dc8320253d352c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structVisualExplosion.html">VisualExplosion</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSDLData.html#a60ecd5f17709c12754dc8320253d352c">explosions</a> [<a class="el" href="view__sdl_8c.html#a4c5006378176cc3e7899405f6cbbe724">MAX_VISUAL_EXPLOSIONS</a>]</td></tr>
+<tr class="separator:a60ecd5f17709c12754dc8320253d352c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61f3cc288ed8adf5a897ef529a7d8c97" id="r_a61f3cc288ed8adf5a897ef529a7d8c97"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSDLData.html#a61f3cc288ed8adf5a897ef529a7d8c97">shake_timer</a></td></tr>
+<tr class="separator:a61f3cc288ed8adf5a897ef529a7d8c97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adce6977b3cee549ea9738ef03e6e52f0" id="r_adce6977b3cee549ea9738ef03e6e52f0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSDLData.html#adce6977b3cee549ea9738ef03e6e52f0">shake_intensity</a></td></tr>
+<tr class="separator:adce6977b3cee549ea9738ef03e6e52f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc32c0770149d91434822a540251eba0" id="r_adc32c0770149d91434822a540251eba0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSDLData.html#adc32c0770149d91434822a540251eba0">flash_timer</a></td></tr>
+<tr class="separator:adc32c0770149d91434822a540251eba0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0dbc6a9f4fb7d11fe26944207c871ebe" id="r_a0dbc6a9f4fb7d11fe26944207c871ebe"><td class="memItemLeft" align="right" valign="top">SDL_Color&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSDLData.html#a0dbc6a9f4fb7d11fe26944207c871ebe">flash_color</a></td></tr>
+<tr class="separator:a0dbc6a9f4fb7d11fe26944207c871ebe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4932b2425b2f277252ec2829cfe58735" id="r_a4932b2425b2f277252ec2829cfe58735"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSDLData.html#a4932b2425b2f277252ec2829cfe58735">mushroom_timer</a></td></tr>
+<tr class="separator:a4932b2425b2f277252ec2829cfe58735"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8108d14bba87f75c403599ab7a85d56" id="r_ae8108d14bba87f75c403599ab7a85d56"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSDLData.html#ae8108d14bba87f75c403599ab7a85d56">mushroom_x</a></td></tr>
+<tr class="separator:ae8108d14bba87f75c403599ab7a85d56"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a260b7ba6b78f5abc4f145b3765daec92" id="r_a260b7ba6b78f5abc4f145b3765daec92"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSDLData.html#a260b7ba6b78f5abc4f145b3765daec92">mushroom_y</a></td></tr>
+<tr class="separator:a260b7ba6b78f5abc4f145b3765daec92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09aa2cf455ef96970a5b1e8ce821d0bf" id="r_a09aa2cf455ef96970a5b1e8ce821d0bf"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSDLData.html#a09aa2cf455ef96970a5b1e8ce821d0bf">mushroom_scale</a></td></tr>
+<tr class="separator:a09aa2cf455ef96970a5b1e8ce821d0bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Structure principale contenant les données SDL. Stockée dans <code>view-&gt;data</code> pour accès persistant. </p>
 </div><h2 class="groupheader">Field Documentation</h2>
+<a id="a60ecd5f17709c12754dc8320253d352c" name="a60ecd5f17709c12754dc8320253d352c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60ecd5f17709c12754dc8320253d352c">&#9670;&#160;</a></span>explosions</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structVisualExplosion.html">VisualExplosion</a> SDLData::explosions[<a class="el" href="view__sdl_8c.html#a4c5006378176cc3e7899405f6cbbe724">MAX_VISUAL_EXPLOSIONS</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0dbc6a9f4fb7d11fe26944207c871ebe" name="a0dbc6a9f4fb7d11fe26944207c871ebe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0dbc6a9f4fb7d11fe26944207c871ebe">&#9670;&#160;</a></span>flash_color</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SDL_Color SDLData::flash_color</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adc32c0770149d91434822a540251eba0" name="adc32c0770149d91434822a540251eba0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc32c0770149d91434822a540251eba0">&#9670;&#160;</a></span>flash_timer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int SDLData::flash_timer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a375d86d2b7a84f221445b2a8b34f1127" name="a375d86d2b7a84f221445b2a8b34f1127"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a375d86d2b7a84f221445b2a8b34f1127">&#9670;&#160;</a></span>gamepad1</h2>
 
@@ -228,6 +294,76 @@ Data Fields</h2></td></tr>
 
 </div>
 </div>
+<a id="a09aa2cf455ef96970a5b1e8ce821d0bf" name="a09aa2cf455ef96970a5b1e8ce821d0bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09aa2cf455ef96970a5b1e8ce821d0bf">&#9670;&#160;</a></span>mushroom_scale</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float SDLData::mushroom_scale</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4932b2425b2f277252ec2829cfe58735" name="a4932b2425b2f277252ec2829cfe58735"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4932b2425b2f277252ec2829cfe58735">&#9670;&#160;</a></span>mushroom_timer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int SDLData::mushroom_timer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae8108d14bba87f75c403599ab7a85d56" name="ae8108d14bba87f75c403599ab7a85d56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8108d14bba87f75c403599ab7a85d56">&#9670;&#160;</a></span>mushroom_x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float SDLData::mushroom_x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a260b7ba6b78f5abc4f145b3765daec92" name="a260b7ba6b78f5abc4f145b3765daec92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a260b7ba6b78f5abc4f145b3765daec92">&#9670;&#160;</a></span>mushroom_y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float SDLData::mushroom_y</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2cb444520f8989fbf530da7a73d58489" name="a2cb444520f8989fbf530da7a73d58489"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cb444520f8989fbf530da7a73d58489">&#9670;&#160;</a></span>particles</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structVisualParticle.html">VisualParticle</a> SDLData::particles[<a class="el" href="view__sdl_8c.html#a13058eacd583d1069c56c575e78f62ae">MAX_VISUAL_PARTICLES</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a10ee231b310b5e4380ee2ee0d2962c47" name="a10ee231b310b5e4380ee2ee0d2962c47"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a10ee231b310b5e4380ee2ee0d2962c47">&#9670;&#160;</a></span>pending_scancode</h2>
 
@@ -250,6 +386,34 @@ Data Fields</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">SDL_Renderer* SDLData::renderer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adce6977b3cee549ea9738ef03e6e52f0" name="adce6977b3cee549ea9738ef03e6e52f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adce6977b3cee549ea9738ef03e6e52f0">&#9670;&#160;</a></span>shake_intensity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float SDLData::shake_intensity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a61f3cc288ed8adf5a897ef529a7d8c97" name="a61f3cc288ed8adf5a897ef529a7d8c97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61f3cc288ed8adf5a897ef529a7d8c97">&#9670;&#160;</a></span>shake_timer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int SDLData::shake_timer</td>
         </tr>
       </table>
 </div><div class="memdoc">

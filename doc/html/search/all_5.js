@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['b_0',['b',['../structTrail.html#a86a8b12e81df6c393b0fb63f07bfbd4d',1,'Trail::b'],['../structGlow.html#a79163d092de7c5518d784e53ec64cce6',1,'Glow::b'],['../structParticle.html#a8a3d44182587e0cfd9e5a99215d1d45c',1,'Particle::b']]],
+  ['b_0',['b',['../structTrail.html#a86a8b12e81df6c393b0fb63f07bfbd4d',1,'Trail::b'],['../structVisualParticle.html#a61469c3c4cd17adad6fbd2185ae13a4f',1,'VisualParticle::b'],['../structGlow.html#a79163d092de7c5518d784e53ec64cce6',1,'Glow::b'],['../structExplosionEvent.html#a02211d5fe4d6b0cb0c34e1d2a820a004',1,'ExplosionEvent::b'],['../structParticleEvent.html#a4cbb8d980a3a3b440b64050d92724516',1,'ParticleEvent::b'],['../structFlashEvent.html#afd8527e57bd5d5b790504bf722a6ddf6',1,'FlashEvent::b']]],
   ['base_1',['base',['../structAdventureBoss.html#ac22d75545e93df8be408910c20ddaae4',1,'AdventureBoss::base'],['../index.html#autotoc_md17',1,'Outils de compilation et de base']]],
   ['bg_5fmusic_5fduration_5fms_2',['BG_MUSIC_DURATION_MS',['../audio_8c.html#ab8f087b3a6593e1672aa97b31405025e',1,'audio.c']]],
   ['bibliothèques_20requises_3',['Bibliothèques requises',['../index.html#autotoc_md18',1,'']]],

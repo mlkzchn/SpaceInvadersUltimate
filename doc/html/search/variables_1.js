@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['b_0',['b',['../structTrail.html#a86a8b12e81df6c393b0fb63f07bfbd4d',1,'Trail::b'],['../structGlow.html#a79163d092de7c5518d784e53ec64cce6',1,'Glow::b'],['../structParticle.html#a8a3d44182587e0cfd9e5a99215d1d45c',1,'Particle::b']]],
+  ['b_0',['b',['../structTrail.html#a86a8b12e81df6c393b0fb63f07bfbd4d',1,'Trail::b'],['../structVisualParticle.html#a61469c3c4cd17adad6fbd2185ae13a4f',1,'VisualParticle::b'],['../structGlow.html#a79163d092de7c5518d784e53ec64cce6',1,'Glow::b'],['../structExplosionEvent.html#a02211d5fe4d6b0cb0c34e1d2a820a004',1,'ExplosionEvent::b'],['../structParticleEvent.html#a4cbb8d980a3a3b440b64050d92724516',1,'ParticleEvent::b'],['../structFlashEvent.html#afd8527e57bd5d5b790504bf722a6ddf6',1,'FlashEvent::b']]],
   ['base_1',['base',['../structAdventureBoss.html#ac22d75545e93df8be408910c20ddaae4',1,'AdventureBoss']]],
   ['boss_2',['boss',['../structAdventureMode.html#afb10637b533b65d632c75047b1cc328d',1,'AdventureMode::boss'],['../structGameModel.html#ac320024aea5d4bb4ed0d0e325ee88b1a',1,'GameModel::boss']]],
   ['boss_5fabilities_3',['boss_abilities',['../structAdventureLevel.html#a5ba44d2e77ad537295a96ce62ab6019e',1,'AdventureLevel']]],
